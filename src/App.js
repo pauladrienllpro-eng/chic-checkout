@@ -180,6 +180,7 @@ function App() {
                 socialAppleServicesId: "",
                 guestCheckoutEnabled: config.guestCheckoutEnabled,
                 registrationEnabled: config.registrationEnabled,
+                guestFirst: false,
                 ctaLabels: config.ctaLabels,
                 onComplete: (result) => {
                   setEmail(result.email);

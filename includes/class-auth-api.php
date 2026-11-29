@@ -1,7 +1,7 @@
 <?php
 
 /**
- * API REST du checkout pour la connexion : login, création de compte et déconnexion
+ * API REST du checkout pour la connexion : login, création de compte, mot de passe oublié et déconnexion
  * (plus, en version Pro, la détection d'un compte existant). Accessible aux visiteurs anonymes (nécessaire pour un
  * checkout invité) : le permission_callback exige le nonce REST standard, pas d'être
  * déjà connecté.
@@ -43,6 +43,16 @@ class Auth_Api {
                     'required' => true,
                 ),
                 'password' => array(
+                    'required' => true,
+                ),
+            ),
+        ) );
+        register_rest_route( self::NAMESPACE_, '/lost-password', array(
+            'methods'             => 'POST',
+            'callback'            => array($this, 'lost_password'),
+            'permission_callback' => array(self::class, 'verify_nonce'),
+            'args'                => array(
+                'email' => array(
                     'required' => true,
                 ),
             ),
@@ -124,6 +134,13 @@ class Auth_Api {
                 'message' => __( 'Adresse email invalide.', 'chic-checkout' ),
             ), 400);
         }
+        $password_error = Password_Policy::validate( $password );
+        if ( '' !== $password_error ) {
+            return new \WP_REST_Response(array(
+                'success' => false,
+                'message' => $password_error,
+            ), 400);
+        }
         if ( email_exists( $email ) ) {
             return new \WP_REST_Response(array(
                 'success' => false,
@@ -148,6 +165,65 @@ class Auth_Api {
             'success' => true,
             'status'  => 'active',
         ), 200);
+    }
+
+    /**
+     * Mot de passe oublié, sans quitter le checkout : envoie le lien de réinitialisation
+     * par e-mail. Réponse identique que l'e-mail ait un compte ou non, pour ne pas
+     * révéler les clients de la boutique (la version gratuite ne le révèle nulle part).
+     *
+     * E-mail WooCommerce « Réinitialiser le mot de passe » quand il est actif (lien vers
+     * la page Mon compte, au style de la boutique), sinon e-mail standard de WordPress.
+     */
+    public function lost_password( \WP_REST_Request $request ) {
+        $limited = Rate_Limiter::hit( 'lost_password' );
+        if ( is_wp_error( $limited ) ) {
+            return $limited;
+        }
+        $email = sanitize_email( (string) $request->get_param( 'email' ) );
+        if ( !is_email( $email ) ) {
+            return new \WP_REST_Response(array(
+                'success' => false,
+                'message' => __( 'Adresse email invalide.', 'chic-checkout' ),
+            ), 400);
+        }
+        $user = get_user_by( 'email', $email );
+        if ( $user ) {
+            self::send_reset_link( $user );
+        }
+        return new \WP_REST_Response(array(
+            'success' => true,
+        ), 200);
+    }
+
+    /** Aussi utilisée par la page Chic « Mot de passe oublié » (Reset_Password). */
+    public static function send_reset_link( \WP_User $user ) : void {
+        $mailer = ( function_exists( 'WC' ) ? WC()->mailer() : null );
+        $wc_emails = ( $mailer ? $mailer->get_emails() : array() );
+        $wc_reset = $wc_emails['WC_Email_Customer_Reset_Password'] ?? null;
+        $use_wc_mail = $wc_reset && $wc_reset->is_enabled();
+        if ( !$use_wc_mail ) {
+            // Contrôles (lostpassword_post, allow_password_reset) et envoi par WordPress.
+            retrieve_password( $user->user_login );
+            return;
+        }
+        // Mêmes étapes que le formulaire « Mot de passe perdu » de Mon compte
+        // (WC_Shortcode_My_Account::retrieve_password), sans passer par $_POST ni les notices.
+        $errors = new \WP_Error();
+        do_action( 'lostpassword_post', $errors, $user );
+        if ( $errors->has_errors() ) {
+            return;
+        }
+        do_action( 'retrieve_password', $user->user_login );
+        $allow = apply_filters( 'allow_password_reset', true, $user->ID );
+        if ( !$allow || is_wp_error( $allow ) ) {
+            return;
+        }
+        $key = get_password_reset_key( $user );
+        if ( is_wp_error( $key ) ) {
+            return;
+        }
+        do_action( 'woocommerce_reset_password_notification', $user->user_login, $key );
     }
 
     public function logout( \WP_REST_Request $request ) {

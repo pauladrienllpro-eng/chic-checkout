@@ -196,6 +196,7 @@ class Cart_Assets {
             'storeApiNonce'               => wp_create_nonce( 'wc_store_api' ),
             'homeUrl'                     => esc_url_raw( home_url( '/' ) ),
             'checkoutUrl'                 => esc_url_raw( wc_get_checkout_url() ),
+            'passwordRules'               => Password_Policy::for_js(),
             'backUrl'                     => esc_url_raw( $back_url ),
             'backLabel'                   => Polylang_Strings::translate( $settings['cart_back_label'] ),
             'emptyCartText'               => Polylang_Strings::translate( $settings['empty_cart_text'] ),

@@ -15,6 +15,9 @@ async function request(path, body) {
 const authApi = {
   login: (email, password) => request("login", { email, password }),
   register: (email, password) => request("register", { email, password }),
+  // Envoie le lien de réinitialisation par e-mail. Réponse `success` que l'e-mail ait un
+  // compte ou non (rien ne révèle les clients de la boutique) ; `message` en cas de refus.
+  lostPassword: (email) => request("lost-password", { email }),
   logout: () => request("logout"),
   // `credential` est le jeton d'identité (JWT) renvoyé par le SDK JS du fournisseur —
   // vérifié côté serveur (signature, émetteur, audience) avant de faire confiance à

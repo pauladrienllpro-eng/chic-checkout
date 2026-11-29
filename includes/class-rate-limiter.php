@@ -23,6 +23,8 @@ final class Rate_Limiter {
 		'check_email'  => array( 30, 10 * MINUTE_IN_SECONDS ),
 		'login'        => array( 10, 10 * MINUTE_IN_SECONDS ),
 		'register'     => array( 5, HOUR_IN_SECONDS ),
+		// Mot de passe oublié : chaque appel envoie un e-mail, d'où une limite basse.
+		'lost_password' => array( 5, HOUR_IN_SECONDS ),
 		'social_login' => array( 10, 10 * MINUTE_IN_SECONDS ),
 		// Statistiques : un visiteur n'envoie que quelques balises par page (sortie,
 		// changement d'onglet). Au-delà, envois en boucle qui fausseraient les chiffres.
@@ -31,6 +33,8 @@ final class Rate_Limiter {
 		'support_access' => array( 10, 10 * MINUTE_IN_SECONDS ),
 		// Avis client (version Pro) : un envoi par commande, quelques nouvelles tentatives au plus.
 		'review'       => array( 10, 10 * MINUTE_IN_SECONDS ),
+		// Création de compte après l'achat (version Pro) : même limite que la création de compte.
+		'post_purchase_account' => array( 5, HOUR_IN_SECONDS ),
 	);
 
 	/**

@@ -239,6 +239,8 @@ if ( $chic_checkout_needs_login ) {
 				</section>
 
 				<div class="chic-thankyou-shell">
+					<?php 
+    ?>
 					<div class="chic-thankyou-layout">
 						<div class="chic-thankyou-layout__main">
 							<div class="chic-thankyou-card chic-thankyou-card--img-<?php 

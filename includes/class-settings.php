@@ -10,6 +10,7 @@ namespace ChicCheckout;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+require_once __DIR__ . '/class-password-policy.php';
 class Settings {
     const OPTION_KEY = 'chic_checkout_settings';
 
@@ -143,6 +144,7 @@ class Settings {
             'back_target'
         ),
         'checkout-login'    => array(
+            'post_purchase_account',
             'login_intro_title',
             'login_intro_text',
             'social_logins',
@@ -150,7 +152,8 @@ class Settings {
             'cta_login_password_label',
             'cta_login_guest_label',
             'cta_login_register_label',
-            'account_perks'
+            'account_perks',
+            'password_rules'
         ),
         'checkout-shipping' => array(
             'shipping_pickup_points_info',
@@ -258,7 +261,9 @@ class Settings {
         'cart_upsell_forced_tag_ids',
         'cart_upsell_excluded_tag_ids',
         'cart_upsell_excluded_category_ids',
-        'account_perks'
+        'account_perks',
+        'password_rules',
+        'post_purchase_account'
     );
 
     /** Anciens noms d'onglet (liens ?chic-tab=…) : page et sous-onglet actuels. */

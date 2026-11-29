@@ -642,3 +642,150 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* ---------- Page « Mot de passe oublié » (templates/reset-password-app.php) ---------- */
+#chic-checkout-root .chic-reset {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2.25rem 2rem 2rem;
+  background: var(--chic-surface);
+  border: 1px solid var(--chic-border);
+  border-radius: var(--chic-radius-lg);
+}
+
+#chic-checkout-root .chic-reset__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--chic-surface-2, #f5f4f2);
+  color: var(--chic-text);
+}
+
+#chic-checkout-root .chic-reset__icon--success {
+  background: var(--chic-success-bg, #e7ede4);
+  color: var(--chic-success, #4d6b4a);
+}
+
+#chic-checkout-root .chic-reset p strong {
+  color: var(--chic-text);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+#chic-checkout-root .chic-reset .chic-thankyou-verify {
+  margin-top: 0;
+}
+
+#chic-checkout-root .chic-reset .chic-thankyou-verify .chic-thankyou-hero__cta {
+  align-self: stretch;
+  justify-content: center;
+}
+
+#chic-checkout-root .chic-reset__password {
+  position: relative;
+  display: flex;
+}
+
+#chic-checkout-root .chic-reset__password input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 2.75rem;
+}
+
+#chic-checkout-root .chic-checkout .chic-reset__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--chic-text-muted);
+  cursor: pointer;
+}
+
+#chic-checkout-root .chic-checkout .chic-reset__toggle:hover,
+#chic-checkout-root .chic-checkout .chic-reset__toggle.is-visible {
+  color: var(--chic-text);
+}
+
+/* Exigences du mot de passe (Password_Policy), cochées au fil de la saisie. */
+#chic-checkout-root .chic-reset .chic-password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: -0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#chic-checkout-root .chic-reset .chic-password-rules li {
+  position: relative;
+  padding-left: 1.3rem;
+  font-size: 0.8rem;
+  color: var(--chic-text-muted);
+  transition: color 0.15s ease;
+}
+
+#chic-checkout-root .chic-reset .chic-password-rules li::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  top: 0.45em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+#chic-checkout-root .chic-reset .chic-password-rules li.is-met {
+  color: var(--chic-success, #4d6b4a);
+}
+
+#chic-checkout-root .chic-reset .chic-password-rules li.is-met::before {
+  top: 0.3em;
+  left: 0.15rem;
+  width: 8px;
+  height: 4px;
+  border-radius: 0;
+  background: none;
+  border-left: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 1;
+}
+
+#chic-checkout-root .chic-reset__secondary {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--chic-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#chic-checkout-root .chic-reset__secondary:hover {
+  color: var(--chic-text);
+}
+
+#chic-checkout-root .chic-reset .chic-thankyou-hero__cta[aria-busy='true'] {
+  cursor: default;
+  filter: none;
+}
+
+@media (max-width: 520px) {
+  #chic-checkout-root .chic-reset {
+    margin: 1.5rem auto;
+    padding: 1.75rem 1.25rem 1.5rem;
+    border: none;
+  }
+}

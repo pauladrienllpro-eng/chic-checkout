@@ -312,6 +312,14 @@
 
 #chic-checkout-root .chic-login-sheet .chic-forgot-password {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
   font-size: 0.8rem;
   color: var(--chic-text-muted);
   text-decoration: underline;
@@ -320,6 +328,29 @@
 
 #chic-checkout-root .chic-login-sheet .chic-forgot-password:hover {
   color: var(--chic-text);
+}
+
+#chic-checkout-root .chic-login-sheet .chic-forgot-password:disabled {
+  cursor: default;
+  text-decoration: none;
+}
+
+#chic-checkout-root .chic-login-sheet .chic-forgot-password .chic-spinner {
+  width: 12px;
+  height: 12px;
+  border-color: currentColor;
+  border-top-color: transparent;
+}
+
+#chic-checkout-root .chic-login-sheet .chic-reset-sent {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--chic-success);
+  background: var(--chic-success-bg);
+  border: 1px solid var(--chic-success-border);
+  border-radius: var(--chic-radius);
 }
 
 #chic-checkout-root .chic-login-sheet .chic-login-choice {
@@ -357,3 +388,53 @@
   }
 }
 
+
+/* Exigences du mot de passe à la création de compte (Password_Policy), cochées au fil
+   de la saisie. */
+#chic-checkout-root .chic-login-sheet .chic-password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#chic-checkout-root .chic-login-sheet .chic-password-rules li {
+  position: relative;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--chic-text-muted);
+  transition: color 0.15s ease;
+}
+
+#chic-checkout-root .chic-login-sheet .chic-password-rules li::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  top: 0.45em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+#chic-checkout-root .chic-login-sheet .chic-password-rules li.is-met {
+  color: var(--chic-success, #4d6b4a);
+}
+
+#chic-checkout-root .chic-login-sheet .chic-password-rules li.is-met::before {
+  top: 0.3em;
+  left: 0.12rem;
+  width: 8px;
+  height: 4px;
+  border-radius: 0;
+  background: none;
+  border-left: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 1;
+}

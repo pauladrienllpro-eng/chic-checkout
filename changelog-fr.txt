@@ -5,6 +5,20 @@ pour WordPress.org. Une ligne « * … » par amélioration, en langage marchand
 
 == Changelog ==
 
+= 1.16.1 =
+* Correction technique pour la publication sur WordPress.org.
+
+= 1.16.0 =
+* Pro : option « Privilégier la commande sans compte » (Checkout → Identification, désactivée par défaut, nécessite les commandes sans compte dans WooCommerce). Le client sans compte passe directement à la livraison ; le client qui a un compte peut se connecter ou continuer sans se connecter.
+* Pro : création de compte après l'achat sur la page de confirmation : le client choisit simplement un mot de passe ; e-mail et adresses sont repris de la commande, qui est rattachée au compte avec ses précédentes commandes sans compte.
+* Pro : nouvelle section « Comptes créés après l'achat » dans Performances : comptes créés sur la période, part des clients invités convertis et total depuis le début.
+
+= 1.15.0 =
+* Mot de passe oublié : le lien envoie l'e-mail de réinitialisation sans quitter le checkout, avec un chargement puis une confirmation (plus de nouvel onglet sur la page de connexion WordPress).
+* Nouvelle page « Mot de passe oublié » aux couleurs de la boutique : choix du nouveau mot de passe, lien expiré avec nouvel envoi, puis le client est connecté et peut reprendre sa commande.
+* Mot de passe des clients : 8 caractères au moins à la création de compte et à la réinitialisation, avec une liste sous le champ qui se coche au fil de la saisie.
+* Pro : exigences du mot de passe (Checkout → Identification) : longueur minimale, majuscule, minuscule, chiffre et caractère spécial.
+
 = 1.14.1 =
 * Produits recommandés du panier : le nombre de produits affichés (3 à 5) se règle aussi dans la version gratuite.
 * Compatibilité : les exclusions pour les plugins d'optimisation (WP Rocket, SiteGround Optimizer) ne s'appliquent plus qu'au panier et au checkout ; le reste du site reste optimisé normalement.

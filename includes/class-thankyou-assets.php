@@ -28,6 +28,15 @@ class Thankyou_Assets {
 			return;
 		}
 
+		self::enqueue_styles();
+	}
+
+	/**
+	 * Feuilles de la page de confirmation, réutilisées par la page « Mot de passe
+	 * oublié » (Reset_Password) : même en-tête, même carte centrée.
+	 */
+	public static function enqueue_styles(): void {
+
 		// Toujours le CSS du build (jamais le dev server Vite) : cette page n'importe
 		// aucun module JS qui déclencherait l'injection de style de Vite en dev, le
 		// fichier compilé est donc la seule source fiable dans les deux cas.

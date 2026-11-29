@@ -8,6 +8,7 @@ import { __ } from "../lib/i18n.js";
 import { useConfig } from "../lib/config.js";
 import { trackLogin, trackSignUp } from "../lib/ga4.js";
 import { useConsent } from "../lib/consent.js";
+import { checkPassword, resolvePasswordRules } from "../lib/password-rules.js";
 function EyeIcon({ open }) {
   return open ? /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsx(
@@ -40,12 +41,12 @@ function LoginStep({
   socialAppleServicesId,
   guestCheckoutEnabled,
   registrationEnabled = true,
+  guestFirst = false,
   noAccountText,
   ctaLabels,
   onComplete
 }) {
   const config = useConfig();
-  const { homeUrl } = config;
   const [phase, setPhase] = useState("email");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,6 +57,8 @@ function LoginStep({
   const [serverError, setServerError] = useState("");
   const [socialError, setSocialError] = useState("");
   const [appleSubmitting, setAppleSubmitting] = useState(false);
+  const [resetState, setResetState] = useState("idle");
+  const [resetError, setResetError] = useState("");
   useRef(null);
   const hasMarketingConsent = useConsent("marketing");
   useEffect(() => {
@@ -69,6 +72,26 @@ function LoginStep({
     setConfirmPassword("");
     setServerError("");
     setErrors({});
+    setResetState("idle");
+    setResetError("");
+  }
+  async function handleForgotPassword() {
+    if (resetState === "sending" || !email) {
+      return;
+    }
+    setResetError("");
+    setResetState("sending");
+    try {
+      const result = await authApi.lostPassword(email);
+      if (result.success) {
+        setResetState("sent");
+        return;
+      }
+      setResetError(result.message || __("Impossible d'envoyer le lien pour le moment. Merci de réessayer."));
+    } catch {
+      setResetError(__("Impossible d'envoyer le lien pour le moment. Merci de réessayer."));
+    }
+    setResetState("idle");
   }
   async function handleEmailSubmit(event) {
     event.preventDefault();
@@ -104,6 +127,9 @@ function LoginStep({
   async function handleRegisterSubmit(event) {
     event.preventDefault();
     const formErrors = validateForm(event.currentTarget);
+    if (!formErrors.password && passwordChecks.some((check) => !check.met)) {
+      formErrors.password = __("Votre mot de passe ne remplit pas encore toutes les conditions ci-dessous.");
+    }
     if (password !== confirmPassword) {
       formErrors.confirmPassword = __("Les mots de passe ne correspondent pas.");
     }
@@ -122,6 +148,7 @@ function LoginStep({
     setIsSubmitting(false);
     setServerError(result.message || __("Impossible de créer le compte."));
   }
+  const passwordChecks = checkPassword(password, resolvePasswordRules(config.passwordRules));
   const emailChip = /* @__PURE__ */ jsxs("p", { className: "chic-login-email-chip", children: [
     email,
     /* @__PURE__ */ jsx("button", { type: "button", onClick: resetToEmail, children: __("Modifier") })
@@ -195,17 +222,23 @@ function LoginStep({
           errors.password && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.password })
         ] }),
         serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-        /* @__PURE__ */ jsx(
-          "a",
+        resetState === "sent" ? /* @__PURE__ */ jsx("p", { className: "chic-reset-sent", role: "status", children: __("Si un compte existe pour cet e-mail, un lien pour réinitialiser votre mot de passe vient de vous être envoyé.") }) : /* @__PURE__ */ jsx(
+          "button",
           {
+            type: "button",
             className: "chic-forgot-password",
-            href: `${homeUrl}wp-login.php?action=lostpassword`,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            children: __("Mot de passe oublié ?")
+            onClick: handleForgotPassword,
+            disabled: resetState === "sending",
+            "aria-busy": resetState === "sending",
+            children: resetState === "sending" ? /* @__PURE__ */ jsxs(Fragment, { children: [
+              /* @__PURE__ */ jsx("span", { className: "chic-spinner", "aria-hidden": "true" }),
+              __("Envoi du lien…")
+            ] }) : __("Mot de passe oublié ?")
           }
         ),
-        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Connexion en cours") }) : toSentenceCase(ctaLabels.loginPassword) })
+        resetError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: resetError }),
+        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Connexion en cours") }) : toSentenceCase(ctaLabels.loginPassword) }),
+        false
       ] }),
       phase === "choice" && /* @__PURE__ */ jsxs("div", { className: "chic-login-choice", children: [
         /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -238,6 +271,7 @@ function LoginStep({
                 required: true,
                 value: password,
                 "aria-invalid": Boolean(errors.password),
+                "aria-describedby": "chic-password-rules",
                 onChange: (event) => {
                   setPassword(event.target.value);
                   if (errors.password) {
@@ -257,7 +291,14 @@ function LoginStep({
               }
             )
           ] }),
-          errors.password && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.password })
+          errors.password && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.password }),
+          /* @__PURE__ */ jsx("ul", { id: "chic-password-rules", className: "chic-password-rules", children: passwordChecks.map((check) => /* @__PURE__ */ jsxs("li", { className: check.met ? "is-met" : void 0, children: [
+            check.label,
+            check.met && /* @__PURE__ */ jsxs("span", { className: "chic-sr-only", children: [
+              " ",
+              __("(rempli)")
+            ] })
+          ] }, check.key)) })
         ] }),
         /* @__PURE__ */ jsxs("label", { children: [
           __("Confirmer le mot de passe"),

@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.14.1
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,19 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.16.1 =
+* Translator comment kept for the minimum password length label (Plugin Check).
+
+= 1.16.0 =
+* Pro: "Favor guest checkout" option (Checkout → Identification, off by default, requires guest checkout in WooCommerce). Customers without an account go straight to delivery; customers with an account can log in or continue without logging in. On the order confirmation page, the customer creates their account by choosing a password: email and addresses come from the order, which is linked to the new account along with their previous guest orders.
+* Pro: new "Accounts created after purchase" section in Performance: accounts created over the period, share of guest customers converted, total.
+
+= 1.15.0 =
+* Forgot password: the "Forgot password?" link sends the reset email right from the checkout (no more new tab on the WordPress login page). Same answer whether or not the email has an account.
+* New "Forgot password" page in the store style (My account → lost-password): choose a new password, expired link with a new request, then the customer is logged in and can resume their order. Links from the standard WordPress email lead to the same page.
+* Customer passwords: 8 characters minimum when creating an account or choosing a new password, with a checklist under the field that ticks itself while typing.
+* Pro: password requirements (Checkout → Identification): minimum length (6 to 64), uppercase, lowercase, digit and special character.
 
 = 1.14.1 =
 * Recommended products: the number of products shown (3 to 5) can now be set in the free version.
