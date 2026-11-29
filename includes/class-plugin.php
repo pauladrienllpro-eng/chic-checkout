@@ -46,6 +46,7 @@ final class Plugin {
         require_once CHIC_CHECKOUT_DIR . 'includes/class-plugin-links.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-releases.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-relay-shipping-notice.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-review-request.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-payment-methods-api.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-privacy.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-branding.php';
@@ -79,6 +80,7 @@ final class Plugin {
         new Payment_Messages();
         new Releases();
         new Relay_Shipping_Notice();
+        new Review_Request();
         new Payment_Methods_Api();
         // Statistiques (désactivées par défaut, voir Stats_Settings).
         new Stats_Settings();

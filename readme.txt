@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.16.1
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,7 +50,7 @@ The React bundle in build/ is compiled. Its readable source, and the tools to re
 
 = Pro version =
 
-The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar, loyalty points, Google and Apple sign-in, customer reviews, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/#tarifs)
+The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar, loyalty points, Google and Apple sign-in, customer reviews, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=pro#tarifs)
 
 The free version has no order limit and no time limit.
 
@@ -90,12 +90,12 @@ On the [plugin support forum](https://wordpress.org/support/plugin/chic-checkout
 
 == Screenshots ==
 
-1. The cart on desktop, with the summary and recommended products.
-2. The cart on mobile.
-3. The Shipping step: address, shipping method and pickup point.
-4. The Payment step with the store's payment methods.
-5. The order confirmation page.
-6. The plugin settings screen.
+1. The cart on desktop. Screenshots 1 to 5 come from the demo store, which runs the Pro version: the Chic-checkout design, gift wrapping and the PayPal express button are Pro features. The free version uses your theme's colors and fonts.
+2. The cart on mobile. The countdown banner, the free shipping bar and the gift options are Pro features.
+3. The Shipping step: shipping methods and the selected pickup point. The gift details in the summary are Pro features.
+4. The Payment step with the store's payment methods (card, Klarna, Google Pay, Alma, PayPal, Wero). The gift details in the summary are Pro features.
+5. The order confirmation page, with the pickup point and its opening hours. The gift details are Pro features.
+6. The plugin settings screen (Checkout tab).
 
 == External services ==
 
@@ -105,7 +105,7 @@ The plugin connects to an external service only when the matching feature is set
 * **Chic Insights** (statistics API run by the plugin developer (pauladrien.fr), at qttpbbtohzftyitewfnp.supabase.co, hosted by Supabase in the European Union). Used only if the administrator turns on "My statistics" and then "Share" (Settings → Statistics, both off by default), to compare the store's checkout with other stores and improve the plugin.
   * What is sent: once a day, the previous day's aggregated counters (carts and checkouts shown, steps reached, paid orders and their split by payment method, shipping method, country, hour and device type, use of checkout features, display errors; measures taken in the browser only for visitors who accepted statistics through the WP Consent API), with a random site identifier and a technical profile of the store: plugin, WordPress, WooCommerce and PHP versions, theme (from a fixed list, otherwise "other"), store country, currency and optional category, enabled integrations, active payment gateways and cache plugins detected. No personal data of customers (no name, email, address, IP address, typed text, product or visitor identifier) and no store address.
   * When: the daily send (WP-Cron), the benchmark shown on the Performance screen (read only), and a deletion request when sharing is turned off, which deletes the data already sent.
-  * [Terms and data protection (section 13)](https://pauladrien.fr/chic-checkout/cgv/) · Hosting: [Supabase terms](https://supabase.com/terms) · [Supabase privacy](https://supabase.com/privacy)
+  * [Terms and data protection (section 13)](https://pauladrien.fr/chic-checkout/cgv/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=cgv) · Hosting: [Supabase terms](https://supabase.com/terms) · [Supabase privacy](https://supabase.com/privacy)
 * **Stripe** (Stripe.js, js.stripe.com), on the cart and checkout, when Payment Plugins for Stripe WooCommerce is active: card and wallet payment forms. [Terms](https://stripe.com/legal) · [Privacy](https://stripe.com/privacy)
 * **PayPal** (JavaScript SDK, paypal.com), on the checkout, when the PayPal gateway by Payment Plugins is active. [Terms](https://www.paypal.com/legalhub/home) · [Privacy](https://www.paypal.com/legalhub/privacy-full)
 * **Google Maps Platform** (Places API, maps.googleapis.com), on the Shipping step, only when an API key is entered and the Google Places integration is on: address autocomplete. [Terms](https://cloud.google.com/maps-platform/terms) · [Privacy](https://policies.google.com/privacy)
@@ -113,6 +113,9 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.17.0 =
+* Review request: after 14 days and 10 orders placed through Chic-checkout, a notice on the Chic-checkout screens only invites you to leave a review on WordPress.org, with a link to support next to it. "Later" (once, 30 days), "Don't ask again" and "I already did" close it. Stores updating from an earlier version see it right away if they already have 10 orders. Nothing is sent: the dates stay on your site.
 
 = 1.16.1 =
 * Translator comment kept for the minimum password length label (Plugin Check).

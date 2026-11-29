@@ -4,7 +4,7 @@
  * Plugin Name:       Chic-checkout
  * Plugin URI:        https://pauladrien.fr/chic-checkout/
  * Description:       Remplace le panier, le checkout et la page de confirmation WooCommerce par un parcours en 3 étapes (Identification, Livraison, Paiement), basé sur la Store API.
- * Version:           1.16.1
+ * Version:           1.17.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
@@ -49,7 +49,7 @@ if ( defined( 'CHIC_CHECKOUT_VERSION' ) ) {
     } );
     return;
 }
-define( 'CHIC_CHECKOUT_VERSION', '1.16.1' );
+define( 'CHIC_CHECKOUT_VERSION', '1.17.0' );
 define( 'CHIC_CHECKOUT_FILE', __FILE__ );
 define( 'CHIC_CHECKOUT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CHIC_CHECKOUT_URL', plugin_dir_url( __FILE__ ) );
@@ -158,6 +158,8 @@ if ( !function_exists( 'chic_checkout_activate' ) ) {
         require_once CHIC_CHECKOUT_DIR . 'includes/class-settings.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-integrations.php';
         \ChicCheckout\Integrations::activate();
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-review-request.php';
+        \ChicCheckout\Review_Request::on_activate();
     }
 
 }
@@ -189,6 +191,8 @@ if ( !function_exists( 'chic_checkout_uninstall' ) ) {
         delete_option( 'chic_checkout_support_access' );
         delete_transient( 'chic_checkout_bugs' );
         delete_transient( 'chic_checkout_paid_orders_30d' );
+        delete_option( 'chic_checkout_review_request' );
+        delete_transient( 'chic_checkout_review_orders' );
         delete_metadata(
             'user',
             0,
