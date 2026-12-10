@@ -167,7 +167,7 @@ class Cart_Assets {
      * suivi maison — évite un cookie de plus et reste cohérent avec le widget "Produits
      * vus récemment" natif si le site l'utilise déjà.
      */
-    private function resolve_back_url( array $settings ) : string {
+    public static function resolve_back_url( array $settings ) : string {
         if ( 'custom' === $settings['cart_back_target'] && $settings['cart_back_custom_url'] ) {
             return $settings['cart_back_custom_url'];
         }
@@ -182,8 +182,17 @@ class Cart_Assets {
     }
 
     private function localize_config() : void {
+        wp_add_inline_script( self::HANDLE, 'window.chicCheckout = ' . wp_json_encode( $this->build_config() ) . ';', 'before' );
+    }
+
+    /**
+     * Configuration du panier, partagée par la page panier (script inline) et le side
+     * panel (Cart_Panel::ajax_config(), chargée à l'ouverture : les pages du thème
+     * peuvent être en cache, la config dépend du client).
+     */
+    public function build_config() : array {
         $settings = Settings::get();
-        $back_url = $this->resolve_back_url( $settings );
+        $back_url = self::resolve_back_url( $settings );
         list( $logo_url, $logo_text ) = Assets::resolve_logo( $settings );
         // Une seule résolution du panier pour toute cette méthode — resolve_upsell_pool()
         // en a besoin (IDs des produits déjà dans le panier, prix pour le critère "moins
@@ -242,7 +251,9 @@ class Cart_Assets {
             'footerContrastToggleLabel'   => Polylang_Strings::translate( $settings['footer_contrast_toggle_label'] ),
             'stats'                       => Stats_Settings::front_config(),
         );
-        wp_add_inline_script( self::HANDLE, 'window.chicCheckout = ' . wp_json_encode( $config ) . ';', 'before' );
+        $config['cartUrl'] = esc_url_raw( wc_get_cart_url() );
+        $config['cartPanel'] = Cart_Panel::front_settings();
+        return $config;
     }
 
     /**

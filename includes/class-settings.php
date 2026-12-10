@@ -122,10 +122,13 @@ class Settings {
      */
     const PANEL_FIELDS = array(
         'cart-general'      => array(
+            'cart_display',
+            'cart_panel',
             'cart_promo_banner',
             'cart_back',
             'empty_cart_text',
             'cart_image_size',
+            'cart_remove_confirm',
             'cart_promo_code_enabled',
             'cart_express_applepay',
             'cart_payment_icons',
@@ -228,6 +231,8 @@ class Settings {
         'cart_promo_banner_sticky',
         'cart_promo_banner_countdown',
         'cart_image_size',
+        'cart_remove_confirm_enabled',
+        'cart_remove_confirm_text',
         'cart_packaging_enabled',
         'cart_packaging_product_ids',
         'cart_packaging_rules',
@@ -243,6 +248,8 @@ class Settings {
         'cart_gift_carousel_text',
         'cart_free_shipping_enabled',
         'cart_free_shipping_icon_id',
+        'cart_free_shipping_style',
+        'cart_free_shipping_icon',
         'cart_free_shipping_threshold',
         'cart_free_shipping_text',
         'cart_free_shipping_text_unlocked',
@@ -250,6 +257,10 @@ class Settings {
         'checkout_loyalty_enabled',
         'cart_loyalty_text',
         'cart_express_login_required',
+        'cart_panel_express_display',
+        'cart_panel_express_logos',
+        'cart_panel_express_btn_style',
+        'cart_panel_express_btn_color',
         'cart_express_applepay_enabled',
         'cart_express_googlepay_enabled',
         'cart_express_paypal_enabled',
@@ -478,6 +489,15 @@ class Settings {
             'cart_payment_icons_enabled'      => false,
             'cart_payment_icons_label'        => __( 'Paiement 100% sécurisé', 'chic-checkout' ),
             'cart_promo_code_enabled'         => true,
+            'cart_display'                    => 'page',
+            'cart_panel_style'                => 'standard',
+            'cart_panel_backdrop'             => 'darken',
+            'cart_panel_width'                => 460,
+            'cart_panel_open_on_add'          => true,
+            'cart_panel_item_tiles'           => false,
+            'cart_panel_upsell_position'      => 'below',
+            'cart_panel_upsell_icon'          => 'plus',
+            'cart_panel_nudge'                => true,
             'cart_upsell_enabled'             => false,
             'cart_upsell_title'               => __( 'Vous aimerez aussi', 'chic-checkout' ),
             'cart_upsell_count'               => 4,
@@ -894,6 +914,23 @@ class Settings {
             self::PAGE_SLUG . '_cart'
         );
         add_settings_field(
+            'cart_display',
+            __( 'Type de panier', 'chic-checkout' ),
+            array($this, 'render_cart_display_field'),
+            self::PAGE_SLUG . '_cart',
+            'chic_tab_cart'
+        );
+        add_settings_field(
+            'cart_panel',
+            __( 'Side panel', 'chic-checkout' ),
+            array($this, 'render_cart_panel_field'),
+            self::PAGE_SLUG . '_cart',
+            'chic_tab_cart',
+            array(
+                'class' => 'chic-cart-panel-row',
+            )
+        );
+        add_settings_field(
             'cart_back',
             __( 'Flèche retour', 'chic-checkout' ),
             array($this, 'render_cart_back_field'),
@@ -1109,6 +1146,15 @@ class Settings {
             'cart_payment_icons_enabled'      => !empty( $value['cart_payment_icons_enabled'] ),
             'cart_payment_icons_label'        => sanitize_text_field( $value['cart_payment_icons_label'] ?? '' ),
             'cart_promo_code_enabled'         => !empty( $value['cart_promo_code_enabled'] ),
+            'cart_display'                    => ( in_array( $value['cart_display'] ?? '', array('page', 'panel'), true ) ? $value['cart_display'] : 'page' ),
+            'cart_panel_style'                => ( in_array( $value['cart_panel_style'] ?? '', array('standard', 'solid', 'glass'), true ) ? $value['cart_panel_style'] : 'standard' ),
+            'cart_panel_backdrop'             => ( in_array( $value['cart_panel_backdrop'] ?? '', array('darken', 'blur', 'none'), true ) ? $value['cart_panel_backdrop'] : 'darken' ),
+            'cart_panel_width'                => ( in_array( (int) ($value['cart_panel_width'] ?? 0), array(420, 460, 520), true ) ? (int) $value['cart_panel_width'] : 460 ),
+            'cart_panel_open_on_add'          => !empty( $value['cart_panel_open_on_add'] ),
+            'cart_panel_item_tiles'           => !empty( $value['cart_panel_item_tiles'] ),
+            'cart_panel_upsell_position'      => ( in_array( $value['cart_panel_upsell_position'] ?? '', array('below', 'left'), true ) ? $value['cart_panel_upsell_position'] : 'below' ),
+            'cart_panel_upsell_icon'          => ( in_array( $value['cart_panel_upsell_icon'] ?? '', array('plus', 'bag'), true ) ? $value['cart_panel_upsell_icon'] : 'plus' ),
+            'cart_panel_nudge'                => !empty( $value['cart_panel_nudge'] ),
             'cart_upsell_enabled'             => !empty( $value['cart_upsell_enabled'] ),
             'cart_upsell_title'               => ( sanitize_text_field( $value['cart_upsell_title'] ?? '' ) ?: __( 'Vous aimerez aussi', 'chic-checkout' ) ),
             'cart_upsell_count'               => min( 5, max( 3, absint( $value['cart_upsell_count'] ?? 4 ) ) ),
@@ -1695,6 +1741,15 @@ class Settings {
         esc_attr_e( 'Panier', 'chic-checkout' );
         ?>"
 		/>
+		<?php 
+        if ( 'panel' === $settings['cart_display'] ) {
+            ?>
+			<p class="description"><?php 
+            esc_html_e( 'Panier en side panel : sauf adresse personnalisée, ce bouton devient « Continuer mes achats » et mène où mène le même bouton du panier (Panier › Général › Flèche retour).', 'chic-checkout' );
+            ?></p>
+		<?php 
+        }
+        ?>
 		<?php 
     }
 
@@ -2758,6 +2813,355 @@ class Settings {
 		<?php 
     }
 
+    /**
+     * Premier réglage du panier : la page panier, ou un side panel ouvert par-dessus la
+     * boutique. Tous les autres réglages du panier s'appliquent aux deux.
+     */
+    public function render_cart_display_field() : void {
+        $settings = self::stored();
+        $choices = array(
+            'page'  => array(__( 'Page panier', 'chic-checkout' ), __( 'La page panier Chic-checkout, en pleine page.', 'chic-checkout' )),
+            'panel' => array(__( 'Side panel', 'chic-checkout' ), __( 'Le panier s’ouvre par-dessus la boutique, sans changer de page. Il remplace la page panier : une visite de celle-ci ramène à la boutique, panneau ouvert. Les options du panier (emballage, message, upsell…) restent celles réglées ici.', 'chic-checkout' )),
+        );
+        ?>
+		<fieldset class="chic-choice-cards">
+			<legend class="screen-reader-text"><?php 
+        esc_html_e( 'Type de panier', 'chic-checkout' );
+        ?></legend>
+			<?php 
+        foreach ( $choices as $value => $choice ) {
+            ?>
+				<label class="chic-choice-card">
+					<input type="radio" name="<?php 
+            echo esc_attr( self::OPTION_KEY );
+            ?>[cart_display]" value="<?php 
+            echo esc_attr( $value );
+            ?>" <?php 
+            checked( $settings['cart_display'], $value );
+            ?> />
+					<span class="chic-choice-card__preview chic-choice-card__preview--<?php 
+            echo esc_attr( $value );
+            ?>" aria-hidden="true"><span></span><span></span></span>
+					<strong><?php 
+            echo esc_html( $choice[0] );
+            ?></strong>
+					<span class="description"><?php 
+            echo esc_html( $choice[1] );
+            ?></span>
+				</label>
+			<?php 
+        }
+        ?>
+		</fieldset>
+		<?php 
+    }
+
+    /** Balises SVG permises dans les schémas des cartes de choix (écrits dans ce fichier). */
+    private static function svg_kses() : array {
+        $common = array(
+            'x'               => true,
+            'y'               => true,
+            'width'           => true,
+            'height'          => true,
+            'rx'              => true,
+            'fill'            => true,
+            'stroke'          => true,
+            'stroke-width'    => true,
+            'opacity'         => true,
+            'fill-opacity'    => true,
+            'stroke-linecap'  => true,
+            'stroke-linejoin' => true,
+            'transform'       => true,
+        );
+        return array(
+            'svg'    => array(
+                'viewbox'         => true,
+                'width'           => true,
+                'height'          => true,
+                'fill'            => true,
+                'stroke'          => true,
+                'stroke-width'    => true,
+                'stroke-linecap'  => true,
+                'stroke-linejoin' => true,
+                'aria-hidden'     => true,
+                'focusable'       => true,
+                'class'           => true,
+            ),
+            'rect'   => $common,
+            'circle' => array_merge( $common, array(
+                'cx' => true,
+                'cy' => true,
+                'r'  => true,
+            ) ),
+            'path'   => array_merge( $common, array(
+                'd' => true,
+            ) ),
+            'g'      => $common,
+        );
+    }
+
+    /** Schéma 120 × 72 d'une carte de choix. */
+    private static function wireframe( string $inner ) : string {
+        return '<svg viewBox="0 0 120 72" width="120" height="72" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+    }
+
+    /**
+     * Choix présentés en cartes (schéma, nom, une ligne d'explication) plutôt qu'en liste de
+     * boutons radio. $choices : valeur => array( nom, explication, contenu SVG du schéma ).
+     */
+    private static function render_choice_cards(
+        string $key,
+        string $current,
+        array $choices,
+        string $legend,
+        bool $compact = false
+    ) : void {
+        ?>
+		<fieldset class="chic-choice-cards<?php 
+        echo ( $compact ? ' chic-choice-cards--compact' : '' );
+        ?>">
+			<legend class="chic-choice-cards__legend"><?php 
+        echo esc_html( $legend );
+        ?></legend>
+			<div class="chic-choice-cards__grid">
+			<?php 
+        foreach ( $choices as $value => $choice ) {
+            ?>
+				<label class="chic-choice-card">
+					<input type="radio" name="<?php 
+            echo esc_attr( self::OPTION_KEY . '[' . $key . ']' );
+            ?>" value="<?php 
+            echo esc_attr( (string) $value );
+            ?>" <?php 
+            checked( $current, (string) $value );
+            ?> />
+					<?php 
+            if ( !empty( $choice[2] ) ) {
+                ?>
+						<span class="chic-choice-card__art"><?php 
+                echo wp_kses( self::wireframe( $choice[2] ), self::svg_kses() );
+                ?></span>
+					<?php 
+            }
+            ?>
+					<strong><?php 
+            echo esc_html( $choice[0] );
+            ?></strong>
+					<?php 
+            if ( '' !== (string) ($choice[1] ?? '') ) {
+                ?>
+						<span class="description"><?php 
+                echo esc_html( $choice[1] );
+                ?></span>
+					<?php 
+            }
+            ?>
+				</label>
+			<?php 
+        }
+        ?>
+			</div>
+		</fieldset>
+		<?php 
+    }
+
+    /** Réglages propres au side panel, affichés seulement quand il est choisi (admin-settings.js). */
+    public function render_cart_panel_field() : void {
+        $settings = self::stored();
+        $name = self::OPTION_KEY;
+        // Fond de page et panneau, communs aux schémas.
+        $page = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="8" y="10" width="22" height="26" rx="2" fill="#dcdcde"/><rect x="34" y="10" width="22" height="26" rx="2" fill="#dcdcde"/><rect x="8" y="40" width="22" height="24" rx="2" fill="#dcdcde"/><rect x="34" y="40" width="22" height="24" rx="2" fill="#dcdcde"/>';
+        $lines = '<rect x="80" y="10" width="22" height="4" rx="2" fill="#1d2327"/><rect x="80" y="20" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="22" width="16" height="3" rx="1.5" fill="#8c8f94"/><rect x="80" y="36" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="38" width="14" height="3" rx="1.5" fill="#8c8f94"/>';
+        $styles = array(
+            'standard' => array(__( 'Standard', 'chic-checkout' ), __( 'Collé au bord de l’écran.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/>' . $lines . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
+            'solid'    => array(__( 'Uni', 'chic-checkout' ), __( 'Flottant, coins arrondis, titres en capitales.', 'chic-checkout' ), $page . '<rect x="72" y="4" width="44" height="64" rx="6" fill="#fff"/>' . $lines . '<rect x="78" y="56" width="32" height="7" rx="3.5" fill="#1d2327"/>'),
+        );
+        $panel_box = '<rect x="74" y="0" width="46" height="72" fill="#fff"/>' . $lines;
+        $backdrops = array(
+            'darken' => array(__( 'Assombrir', 'chic-checkout' ), __( 'Voile sombre sur la boutique.', 'chic-checkout' ), $page . '<rect width="74" height="72" fill="#1d2327" opacity=".45"/>' . $panel_box),
+            'blur'   => array(__( 'Flouter', 'chic-checkout' ), __( 'La boutique devient floue.', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="4" y="6" width="30" height="32" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="8" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="4" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/>' . $panel_box),
+            'none'   => array(__( 'Rien', 'chic-checkout' ), __( 'La boutique reste visible telle quelle.', 'chic-checkout' ), $page . $panel_box),
+        );
+        $upsell_positions = array(
+            'below' => array(__( 'Carrousel sous le contenu', 'chic-checkout' ), __( 'Sur ordinateur comme sur mobile.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/><rect x="80" y="8" width="22" height="4" rx="2" fill="#1d2327"/><rect x="80" y="17" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="19" width="16" height="3" rx="1.5" fill="#8c8f94"/><rect x="80" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="93" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="106" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".4"/><rect x="80" y="62" width="34" height="6" rx="1.5" fill="#1d2327"/>'),
+            'left'  => array(__( 'Colonne à gauche', 'chic-checkout' ), __( 'Grandes photos, ordinateur uniquement (carrousel sur mobile).', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="8" y="10" width="20" height="26" rx="2" fill="#dcdcde"/><rect x="8" y="40" width="20" height="24" rx="2" fill="#dcdcde"/><rect x="50" y="0" width="24" height="72" fill="#fafafa"/><rect x="54" y="5" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="29" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="53" width="16" height="16" rx="2" fill="#2271b1" opacity=".4"/>' . $panel_box . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
+        );
+        $plus_icon = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="40" y="6" width="40" height="60" rx="4" fill="#dcdcde"/><rect x="64" y="50" width="12" height="12" rx="3" fill="#1d2327" opacity=".55"/><path d="M70 53v6M67 56h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
+        $bag_icon = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="40" y="6" width="40" height="60" rx="4" fill="#dcdcde"/><rect x="64" y="50" width="12" height="12" rx="3" fill="#1d2327" opacity=".55"/><path d="M67 54h6l-.5 5h-5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M68.6 54v-.8a1.4 1.4 0 0 1 2.8 0v.8" fill="none" stroke="#fff" stroke-width="1.1"/>';
+        $redirect_after_add = 'yes' === get_option( 'woocommerce_cart_redirect_after_add' );
+        ?>
+		<div class="chic-cart-panel-settings">
+			<p class="description" style="margin-top:0;">
+				<?php 
+        esc_html_e( 'Un clic sur l’icône ou le lien panier du thème ouvre le side panel. La page panier n’est plus affichée : son adresse ramène à la boutique, panneau ouvert.', 'chic-checkout' );
+        ?>
+			</p>
+
+			<section class="chic-settings-group">
+				<h4 class="chic-settings-group__title"><?php 
+        esc_html_e( 'Apparence', 'chic-checkout' );
+        ?></h4>
+				<?php 
+        self::render_choice_cards(
+            'cart_panel_style',
+            (string) $settings['cart_panel_style'],
+            $styles,
+            __( 'Style du panneau', 'chic-checkout' )
+        );
+        ?>
+				<p class="description"><?php 
+        esc_html_e( 'Fond du panneau et couleur des boutons : ceux de la page panier (Général › Apparence).', 'chic-checkout' );
+        ?></p>
+
+				<?php 
+        self::render_choice_cards(
+            'cart_panel_backdrop',
+            (string) $settings['cart_panel_backdrop'],
+            $backdrops,
+            __( 'Page derrière le panneau', 'chic-checkout' )
+        );
+        ?>
+
+				<div class="chic-settings-inline">
+					<label>
+						<span class="chic-settings-label"><?php 
+        esc_html_e( 'Largeur sur ordinateur', 'chic-checkout' );
+        ?></span>
+						<select name="<?php 
+        echo esc_attr( $name );
+        ?>[cart_panel_width]">
+							<?php 
+        foreach ( array(420, 460, 520) as $width ) {
+            ?>
+								<option value="<?php 
+            echo esc_attr( (string) $width );
+            ?>" <?php 
+            selected( (int) $settings['cart_panel_width'], $width );
+            ?>><?php 
+            echo esc_html( $width . ' px' );
+            ?></option>
+							<?php 
+        }
+        ?>
+						</select>
+					</label>
+					<span class="description"><?php 
+        esc_html_e( 'Sur mobile, le panneau prend tout l’écran.', 'chic-checkout' );
+        ?></span>
+				</div>
+
+				<label class="chic-settings-check">
+					<input type="checkbox" name="<?php 
+        echo esc_attr( $name );
+        ?>[cart_panel_item_tiles]" value="1" <?php 
+        checked( $settings['cart_panel_item_tiles'] );
+        ?> />
+					<span>
+						<strong><?php 
+        esc_html_e( 'Articles en tuiles', 'chic-checkout' );
+        ?></strong>
+						<span class="description"><?php 
+        esc_html_e( 'Chaque article (et chaque suggestion) dans un cadre.', 'chic-checkout' );
+        ?></span>
+					</span>
+				</label>
+			</section>
+
+			<section class="chic-settings-group">
+				<h4 class="chic-settings-group__title"><?php 
+        esc_html_e( 'Ouverture', 'chic-checkout' );
+        ?></h4>
+				<label class="chic-settings-check">
+					<input type="checkbox" name="<?php 
+        echo esc_attr( $name );
+        ?>[cart_panel_open_on_add]" value="1" <?php 
+        checked( $settings['cart_panel_open_on_add'] );
+        ?> />
+					<span>
+						<strong><?php 
+        esc_html_e( 'Ouvrir le panneau après un ajout au panier', 'chic-checkout' );
+        ?></strong>
+						<span class="description"><?php 
+        esc_html_e( 'À la place de la notification du thème, sans recharger la page (fiches produit comprises).', 'chic-checkout' );
+        ?></span>
+					</span>
+				</label>
+				<?php 
+        if ( $redirect_after_add ) {
+            ?>
+					<div class="notice notice-warning inline" style="margin:0 0 10px;">
+						<p>
+							<?php 
+            esc_html_e( 'Le réglage WooCommerce « Rediriger vers la page panier après un ajout réussi » est activé : il passe avant le side panel.', 'chic-checkout' );
+            ?>
+							<a href="<?php 
+            echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=products' ) );
+            ?>"><?php 
+            esc_html_e( 'Le désactiver dans WooCommerce', 'chic-checkout' );
+            ?></a>
+						</p>
+					</div>
+				<?php 
+        }
+        ?>
+				<label class="chic-settings-check">
+					<input type="checkbox" name="<?php 
+        echo esc_attr( $name );
+        ?>[cart_panel_nudge]" value="1" <?php 
+        checked( $settings['cart_panel_nudge'] );
+        ?> />
+					<span>
+						<strong><?php 
+        esc_html_e( 'Indication de défilement', 'chic-checkout' );
+        ?></strong>
+						<span class="description"><?php 
+        esc_html_e( 'Une pastille invite à descendre vers les options quand il y en a sous l’écran. Elle disparaît au premier défilement et ne revient plus.', 'chic-checkout' );
+        ?></span>
+					</span>
+				</label>
+			</section>
+
+			<section class="chic-settings-group">
+				<h4 class="chic-settings-group__title"><?php 
+        esc_html_e( 'Suggestions (upsell)', 'chic-checkout' );
+        ?></h4>
+				<?php 
+        self::render_choice_cards(
+            'cart_panel_upsell_position',
+            (string) $settings['cart_panel_upsell_position'],
+            $upsell_positions,
+            __( 'Emplacement', 'chic-checkout' )
+        );
+        ?>
+				<?php 
+        self::render_choice_cards(
+            'cart_panel_upsell_icon',
+            (string) $settings['cart_panel_upsell_icon'],
+            array(
+                'plus' => array(__( 'Icône « + »', 'chic-checkout' ), '', $plus_icon),
+                'bag'  => array(__( 'Icône sac', 'chic-checkout' ), '', $bag_icon),
+            ),
+            __( 'Colonne : bouton posé sur la photo', 'chic-checkout' ),
+            true
+        );
+        ?>
+				<p class="description"><?php 
+        esc_html_e( 'Les produits suggérés se règlent dans Panier › Upsell.', 'chic-checkout' );
+        ?></p>
+			</section>
+
+			<?php 
+        ?>
+			<?php 
+        // Version gratuite : maquettes des fonctions Pro du side panel (images seulement).
+        if ( !Edition::has_pro_code() ) {
+            Pro_Upsell::render_side_panel_previews();
+        }
+        ?>
+		</div>
+		<?php 
+    }
+
     /** Fichier qu'Apple lit pour autoriser Apple Pay sur un domaine (déposé par le plugin Stripe). */
     const APPLE_PAY_DOMAIN_FILE = '.well-known/apple-developer-merchantid-domain-association';
 
@@ -2779,6 +3183,9 @@ class Settings {
         esc_html_e( 'Afficher les icônes des moyens de paiement activés sous le bouton "Aller au paiement"', 'chic-checkout' );
         ?>
 		</label>
+		<p class="description chic-cart-panel-hint"><?php 
+        esc_html_e( 'Page panier uniquement : jamais affichées dans le side panel, où elles prennent trop de hauteur.', 'chic-checkout' );
+        ?></p>
 		<p>
 			<label style="display:block;">
 				<?php 

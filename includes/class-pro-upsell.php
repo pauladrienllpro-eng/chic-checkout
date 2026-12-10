@@ -29,13 +29,27 @@ final class Pro_Upsell {
 		return array(
 			'cart-general'      => array(
 				array(
-					'key'   => 'paiement-express',
-					'title' => __( 'Paiement express depuis le panier', 'chic-checkout' ),
-					'text'  => __( 'Apple Pay, Google Pay et PayPal directement sous « Aller au paiement » : le client paie en deux gestes, adresse et livraison comprises.', 'chic-checkout' ),
+					'key'     => 'side-panel-verre',
+					'title'   => __( 'Side panel au style Verre', 'chic-checkout' ),
+					'text'    => __( 'Un panneau flottant au fond translucide, et le choix des couleurs du panneau comme de la page panier.', 'chic-checkout' ),
+					'preview' => 'side-panel-verre.svg',
 				),
 				array(
-					'key'   => 'options-cadeau',
-					'title' => __( 'Options cadeau', 'chic-checkout' ),
+					'key'     => 'confirmation-retrait',
+					'title'   => __( 'Confirmation avant de retirer un article', 'chic-checkout' ),
+					'text'    => __( '« Êtes-vous sûr ? » avant qu’un article quitte le panier : moins de retraits par erreur, sur la page panier comme dans le side panel.', 'chic-checkout' ),
+					'preview' => 'side-panel-confirm.svg',
+				),
+				array(
+					'key'     => 'paiement-express',
+					'title'   => __( 'Paiement express depuis le panier', 'chic-checkout' ),
+					'text'    => __( 'Apple Pay, Google Pay et PayPal directement sous « Aller au paiement » : le client paie en deux gestes, adresse et livraison comprises. Dans le side panel, un seul bouton « Paiement express » avec les logos de votre choix.', 'chic-checkout' ),
+					'preview' => 'side-panel-express.svg',
+				),
+				array(
+					'key'     => 'options-cadeau',
+					'preview' => 'side-panel-gift.svg',
+					'title'   => __( 'Options cadeau', 'chic-checkout' ),
 					'text'  => __( 'Emballages cadeau (selon la catégorie, l’étiquette ou la classe de livraison), message personnalisé et produits offerts au-delà d’un montant.', 'chic-checkout' ),
 				),
 				array(
@@ -152,6 +166,48 @@ final class Pro_Upsell {
 		);
 	}
 
+	private static function preview_url( string $file ): string {
+		return CHIC_CHECKOUT_URL . 'assets/img/pro-previews/' . $file;
+	}
+
+	/**
+	 * Galerie « Le side panel en version Pro », sous les réglages du side panel : des
+	 * maquettes (images), aucune logique Pro. Les fonctions sont décrites plus bas, dans
+	 * les encarts « Avec la version Pro ».
+	 */
+	public static function render_side_panel_previews(): void {
+		$keys     = array( 'side-panel-verre', 'paiement-express', 'options-cadeau', 'confirmation-retrait' );
+		$features = array();
+		foreach ( self::features()['cart-general'] as $feature ) {
+			if ( in_array( $feature['key'], $keys, true ) && ! empty( $feature['preview'] ) ) {
+				$features[] = $feature;
+			}
+		}
+		if ( ! $features ) {
+			return;
+		}
+		?>
+		<div class="chic-pro-previews">
+			<p class="chic-pro-previews__title">
+				<?php esc_html_e( 'Le side panel en version Pro', 'chic-checkout' ); ?>
+				<span class="chic-pro-upsell__badge"><?php esc_html_e( 'Pro', 'chic-checkout' ); ?></span>
+			</p>
+			<ul class="chic-pro-previews__list">
+				<?php foreach ( $features as $feature ) : ?>
+					<li class="chic-pro-previews__item">
+						<img src="<?php echo esc_url( self::preview_url( $feature['preview'] ) ); ?>" alt="" width="160" height="200" loading="lazy" />
+						<span><?php echo esc_html( $feature['title'] ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="chic-pro-upsell__links">
+				<a href="<?php echo esc_url( Edition::upgrade_url() ); ?>"><?php esc_html_e( 'Passer en Pro', 'chic-checkout' ); ?></a>
+				<a href="<?php echo esc_url( Edition::discover_url( 'side-panel' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Découvrir la version Pro', 'chic-checkout' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(nouvel onglet)', 'chic-checkout' ); ?></span></a>
+			</p>
+		</div>
+		<?php
+	}
+
 	/**
 	 * Encarts d'un panneau des réglages (rien si le panneau n'en a pas).
 	 */
@@ -173,6 +229,9 @@ final class Pro_Upsell {
 								<span class="chic-pro-upsell__badge"><?php esc_html_e( 'Pro', 'chic-checkout' ); ?></span>
 								<span class="chic-pro-upsell__why"><?php esc_html_e( 'À quoi ça sert ?', 'chic-checkout' ); ?></span>
 							</summary>
+							<?php if ( ! empty( $feature['preview'] ) ) : ?>
+								<img class="chic-pro-upsell__preview" src="<?php echo esc_url( self::preview_url( $feature['preview'] ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: Pro feature name. */ __( 'Aperçu : %s', 'chic-checkout' ), $feature['title'] ) ); ?>" width="160" height="200" loading="lazy" />
+							<?php endif; ?>
 							<p><?php echo esc_html( $feature['text'] ); ?></p>
 							<p class="chic-pro-upsell__links">
 								<a href="<?php echo esc_url( Edition::upgrade_url() ); ?>"><?php esc_html_e( 'Passer en Pro', 'chic-checkout' ); ?></a>

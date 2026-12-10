@@ -2,9 +2,9 @@
 Contributors: pauladrien
 Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ Chic-checkout replaces the WooCommerce cart, checkout and order confirmation pag
 
 = Cart =
 
+* Side cart panel or full-page cart, your choice. The side panel opens from the theme's cart icon, with recommended products below or in a column beside it.
 * Full-page, distraction-free cart with coupon field, a back link (shop, last viewed product or any address) and a custom empty cart text.
 * Large product photos, editable quantities, an always visible summary.
 * Recommended products: your WooCommerce cross-sells, then related products, added in one tap.
@@ -50,7 +51,7 @@ The React bundle in build/ is compiled. Its readable source, and the tools to re
 
 = Pro version =
 
-The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar, loyalty points, Google and Apple sign-in, customer reviews, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=pro#tarifs)
+The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar (3 styles, icon gallery), a glass side panel style, confirmation before removing a cart item, loyalty points, Google and Apple sign-in, customer reviews, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=pro#tarifs)
 
 The free version has no order limit and no time limit.
 
@@ -113,6 +114,14 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.18.0 =
+* New: side cart panel. The cart opens in a side panel without leaving the page, from the theme's cart icon or after adding to cart. Style, backdrop, width, item tiles and recommended products (carousel below, or a left column with large photos on desktop) are set in Cart → General. The cart page is then no longer shown: its address leads back to the shop with the panel open.
+* Pro: "Glass" panel style, express checkout as a single "Express checkout" button under "Go to payment" (logos and colors to choose), gift options in a second panel.
+* Pro: confirmation before removing a cart item, on the cart page and in the side panel.
+* Pro: free shipping bar in 3 styles (card, "in the page", "bar and icon" where the icon moves along the bar) with a gallery of 12 icons (based on Lucide, ISC license) or your own icon.
+* Settings: choices shown as cards with a diagram, side panel settings grouped by topic.
+* Fix: the recommended products carousel closes the gap when a product is added to the cart.
 
 = 1.17.0 =
 * Review request: after 14 days and 10 orders placed through Chic-checkout, a notice on the Chic-checkout screens only invites you to leave a review on WordPress.org, with a link to support next to it. "Later" (once, 30 days), "Don't ask again" and "I already did" close it. Stores updating from an earlier version see it right away if they already have 10 orders. Nothing is sent: the dates stay on your site.

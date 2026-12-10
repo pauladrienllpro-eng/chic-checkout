@@ -5,7 +5,16 @@ import { trackAddToCartFromUpsell } from "../../lib/ga4.js";
 import { __ } from "../../lib/i18n.js";
 import { isLatestMutation, startMutation } from "../../lib/optimistic-cart.js";
 import { countBrowserOnce, countBrowser } from "../../lib/stats.js";
-function UpsellCarousel({ title, products, cart, maxCount, showToast, onChange }) {
+function UpsellCarousel({
+  title,
+  products,
+  cart,
+  maxCount,
+  showToast,
+  onChange,
+  layout = "row",
+  addIcon = "plus"
+}) {
   const [leavingIds, setLeavingIds] = useState(/* @__PURE__ */ new Set());
   const [error, setError] = useState("");
   const [toastProduct, setToastProduct] = useState(null);
@@ -61,7 +70,7 @@ function UpsellCarousel({ title, products, cart, maxCount, showToast, onChange }
   return /* @__PURE__ */ jsxs("div", { className: "chic-cart-card", children: [
     /* @__PURE__ */ jsx("div", { className: "chic-cart-card__head", children: /* @__PURE__ */ jsx("h2", { children: title }) }),
     error && /* @__PURE__ */ jsx("p", { className: "chic-cart-card__error", children: error }),
-    /* @__PURE__ */ jsx("div", { className: "chic-upsell-track", children: visible.map((product) => /* @__PURE__ */ jsxs("div", { className: `chic-upsell-card ${leavingIds.has(product.id) ? "is-leaving" : ""}`, children: [
+    /* @__PURE__ */ jsx("div", { className: `chic-upsell-track ${layout === "column" ? "chic-upsell-track--column" : ""}`, children: visible.map((product) => /* @__PURE__ */ jsxs("div", { className: `chic-upsell-card ${leavingIds.has(product.id) ? "is-leaving" : ""}`, children: [
       /* @__PURE__ */ jsxs("div", { className: "chic-upsell-card__thumb-wrap", children: [
         /* @__PURE__ */ jsx("a", { className: "chic-upsell-card__thumb-link", href: product.url, "aria-label": product.name, children: /* @__PURE__ */ jsx("img", { className: "chic-upsell-card__thumb", src: product.image, alt: "" }) }),
         /* @__PURE__ */ jsx(
@@ -71,8 +80,22 @@ function UpsellCarousel({ title, products, cart, maxCount, showToast, onChange }
             className: "chic-upsell-card__add",
             disabled: leavingIds.has(product.id),
             onClick: () => add(product),
-            "aria-label": __("Ajouter au panier"),
-            children: /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", children: /* @__PURE__ */ jsx("path", { d: "M12 5v14M5 12h14" }) })
+            "aria-label": `${__("Ajouter au panier")} : ${product.name}`,
+            children: addIcon === "bag" ? /* @__PURE__ */ jsxs(
+              "svg",
+              {
+                viewBox: "0 0 24 24",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: "1.6",
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+                children: [
+                  /* @__PURE__ */ jsx("path", { d: "M6 8h12l-1 12H7L6 8Z" }),
+                  /* @__PURE__ */ jsx("path", { d: "M9 8V6.5a3 3 0 0 1 6 0V8" })
+                ]
+              }
+            ) : /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", children: /* @__PURE__ */ jsx("path", { d: "M12 5v14M5 12h14" }) })
           }
         )
       ] }),
@@ -80,7 +103,18 @@ function UpsellCarousel({ title, products, cart, maxCount, showToast, onChange }
       /* @__PURE__ */ jsx("span", { className: "chic-upsell-card__price", children: product.price })
     ] }, product.id)) }),
     showToast && /* @__PURE__ */ jsx("div", { className: `chic-upsell-toast ${toastProduct ? "is-visible" : ""}`, role: "status", "aria-live": "polite", children: toastProduct && /* @__PURE__ */ jsxs(Fragment, { children: [
-      /* @__PURE__ */ jsx("span", { className: "chic-upsell-toast__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx("path", { d: "M20 6 9 17l-5-5" }) }) }),
+      /* @__PURE__ */ jsx("span", { className: "chic-upsell-toast__icon", "aria-hidden": "true", children: /* @__PURE__ */ jsx(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: "3",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          children: /* @__PURE__ */ jsx("path", { d: "M20 6 9 17l-5-5" })
+        }
+      ) }),
       /* @__PURE__ */ jsx("img", { className: "chic-upsell-toast__thumb", src: toastProduct.image, alt: "" }),
       /* @__PURE__ */ jsxs("div", { className: "chic-upsell-toast__body", children: [
         /* @__PURE__ */ jsx("p", { className: "chic-upsell-toast__title", children: __("Ajouté au panier") }),

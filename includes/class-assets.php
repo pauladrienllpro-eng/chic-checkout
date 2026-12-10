@@ -406,6 +406,14 @@ class Assets {
     private function localize_config() : void {
         $settings = Settings::get();
         $back_url = ( 'custom' === $settings['back_target'] && $settings['back_custom_url'] ? $settings['back_custom_url'] : wc_get_cart_url() );
+        $back_label = Polylang_Strings::translate( $settings['back_label'] );
+        // Side panel : le panier n'est plus une page où « revenir ». Sauf adresse
+        // personnalisée, le retour mène là où mène « Continuer mes achats » du panier
+        // (boutique, dernier produit vu ou adresse choisie), avec ce même libellé.
+        if ( 'panel' === $settings['cart_display'] && 'custom' !== $settings['back_target'] ) {
+            $back_url = Cart_Assets::resolve_back_url( $settings );
+            $back_label = Polylang_Strings::translate( $settings['cart_back_label'] );
+        }
         list( $logo_url, $logo_text ) = self::resolve_logo( $settings );
         $config = array(
             'storeApiUrl'                 => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
@@ -413,7 +421,7 @@ class Assets {
             'storeApiNonce'               => wp_create_nonce( 'wc_store_api' ),
             'homeUrl'                     => esc_url_raw( home_url( '/' ) ),
             'backUrl'                     => esc_url_raw( $back_url ),
-            'backLabel'                   => Polylang_Strings::translate( $settings['back_label'] ),
+            'backLabel'                   => $back_label,
             'logoUrl'                     => $logo_url,
             'logoText'                    => $logo_text,
             'orderSummaryLabel'           => Polylang_Strings::translate( $settings['order_summary_label'] ),

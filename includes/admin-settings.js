@@ -35,6 +35,17 @@ jQuery(function ($) {
 		$(this).hide();
 	});
 
+	// Type de panier : les réglages du side panel ne s'affichent que s'il est choisi.
+	function toggleCartPanelRow() {
+		var $checked = $('input[name$="[cart_display]"]:checked');
+		if (!$checked.length) {
+			return;
+		}
+		$('.chic-cart-panel-row').toggle($checked.val() === 'panel');
+	}
+	$(document).on('change', 'input[name$="[cart_display]"]', toggleCartPanelRow);
+	toggleCartPanelRow();
+
 	function toggleFooterLinkRow($row) {
 		var type = $row.find('.chic-footer-link-type').val();
 		$row.find('.chic-footer-link-page').toggle(type === 'page');

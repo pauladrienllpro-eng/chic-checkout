@@ -5,6 +5,8 @@ import { decodeHtmlEntities } from "../../lib/text.js";
 import { storeApi } from "../../lib/store-api-client.js";
 import { withQuantity, withoutItem, isLatestMutation, startMutation } from "../../lib/optimistic-cart.js";
 import { __ } from "../../lib/i18n.js";
+import "../../lib/config.js";
+import "react-dom";
 const QUANTITY_DEBOUNCE_MS = 400;
 const REMOVE_ANIMATION_MS = 220;
 const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -12,6 +14,7 @@ function errorMessage(err, fallback) {
   return err instanceof Error && !(err instanceof TypeError) ? err.message : fallback;
 }
 function CartItem({ item, cart, onChange }) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [error, setError] = useState("");
   const cartRef = useRef(cart);
@@ -133,22 +136,34 @@ function CartItem({ item, cart, onChange }) {
             }
           )
         ] }),
-        /* @__PURE__ */ jsxs("button", { type: "button", className: "chic-cart-remove-btn", disabled: removing, onClick: remove, children: [
-          /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx(
-            "path",
-            {
-              d: "M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-.8 13.6a2 2 0 0 1-2 1.9H6.8a2 2 0 0 1-2-1.9L4 6",
-              stroke: "currentColor",
-              strokeWidth: "1.6",
-              strokeLinecap: "round",
-              strokeLinejoin: "round"
-            }
-          ) }),
-          __("Retirer")
-        ] })
+        /* @__PURE__ */ jsxs(
+          "button",
+          {
+            type: "button",
+            className: "chic-cart-remove-btn",
+            disabled: removing,
+            onClick: () => {
+              void remove();
+            },
+            children: [
+              /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx(
+                "path",
+                {
+                  d: "M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-.8 13.6a2 2 0 0 1-2 1.9H6.8a2 2 0 0 1-2-1.9L4 6",
+                  stroke: "currentColor",
+                  strokeWidth: "1.6",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round"
+                }
+              ) }),
+              __("Retirer")
+            ]
+          }
+        )
       ] }),
       error && /* @__PURE__ */ jsx("p", { className: "chic-cart-item__error", role: "alert", children: error })
-    ] })
+    ] }),
+    false
   ] });
 }
 export {

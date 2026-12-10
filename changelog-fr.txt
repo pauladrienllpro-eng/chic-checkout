@@ -5,6 +5,14 @@ pour WordPress.org. Une ligne « * … » par amélioration, en langage marchand
 
 == Changelog ==
 
+= 1.18.0 =
+* Nouveau : side panel panier. Le panier s'ouvre en panneau latéral sans quitter la page, au clic sur l'icône panier du thème ou après un ajout au panier. Style, voile derrière le panneau, largeur, articles en tuiles et produits recommandés (carrousel dessous ou colonne à gauche à grandes photos) se règlent dans Panier → Général. La page panier n'est alors plus affichée : son adresse ramène à la boutique, panneau ouvert.
+* Pro : style « Verre » du side panel, paiement express dans un bouton « Paiement express » sous « Aller au paiement » (logos et couleurs au choix), options cadeau dans un second panneau.
+* Pro : confirmation avant de retirer un article du panier (« Êtes-vous sûr ? »), sur la page panier et dans le side panel.
+* Pro : barre de livraison offerte en 3 styles (carte, « Dans la page » plus discrète, « Barre et icône » où l'icône avance sur la barre) et galerie de 12 icônes, ou votre propre icône.
+* Réglages plus lisibles : choix présentés en cartes avec un schéma, réglages du side panel regroupés par thème.
+* Correction : le carrousel de produits recommandés se resserre quand un produit est ajouté au panier.
+
 = 1.17.0 =
 * Demande d'avis : après 14 jours et 10 commandes passées par Chic-checkout, un bandeau sur les écrans Chic-checkout vous invite à laisser un avis sur WordPress.org, avec un lien vers le support juste à côté. « Plus tard » (une fois, 30 jours), « Ne plus demander » et « Je l'ai déjà fait » le ferment.
 

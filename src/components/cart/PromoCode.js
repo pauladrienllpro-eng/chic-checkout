@@ -6,8 +6,8 @@ import { __ } from "../../lib/i18n.js";
 import { countBrowser } from "../../lib/stats.js";
 import { ButtonSpinner } from "../ButtonSpinner.js";
 import { decodeHtmlEntities } from "../../lib/text.js";
-function PromoCode({ cart, onChange }) {
-  const [editing, setEditing] = useState(false);
+function PromoCode({ cart, onChange, startEditing = false }) {
+  const [editing, setEditing] = useState(startEditing);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);

@@ -33,6 +33,13 @@
 .chic-pro-upsell__badge { padding: 0 6px; border: 1px solid #8c8f94; border-radius: 3px; font-size: 11px; line-height: 18px; color: #50575e; }
 .chic-pro-upsell__why { margin-left: auto; color: #2271b1; text-decoration: underline; }
 .chic-pro-upsell__item p { margin: 0 0 8px; color: #50575e; }
+.chic-pro-upsell__preview { display: block; width: 160px; height: auto; margin: 0 0 10px; border-radius: 8px; border: 1px solid #dcdcde; }
+.chic-pro-previews { margin: 20px 0 4px; padding: 14px 16px 6px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; max-width: 920px; }
+.chic-pro-previews__title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: 600; color: #1d2327; }
+.chic-pro-previews__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin: 0 0 6px; }
+.chic-pro-previews__item { margin: 0; }
+.chic-pro-previews__item img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #dcdcde; }
+.chic-pro-previews__item span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: #50575e; }
 .chic-pro-upsell__links { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 6px; }
 
 /* Fenêtre d'activation des statistiques */
@@ -65,3 +72,48 @@
 .chic-perks-row__media > strong { display: block; margin-bottom: 4px; }
 .chic-perks-row__fields { flex: 1; min-width: 240px; }
 .chic-perks-row__fields p:first-child { margin-top: 0; }
+
+/* Type de panier : deux cartes au choix (page / side panel). */
+.chic-choice-cards { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.chic-choice-cards:not(:has(.chic-choice-cards__grid)) { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 12px; }
+.chic-choice-cards__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 220px)); gap: 12px; }
+.chic-choice-cards--compact .chic-choice-cards__grid { grid-template-columns: repeat(auto-fill, minmax(120px, 150px)); }
+.chic-choice-cards__legend { display: block; margin: 0 0 8px; padding: 0; font-weight: 600; color: #1d2327; }
+.chic-choice-card__art { display: block; overflow: hidden; border-radius: 3px; border: 1px solid #dcdcde; line-height: 0; }
+.chic-choice-card__art svg { display: block; width: 100%; height: auto; }
+.chic-choice-card strong { color: #1d2327; }
+.chic-choice-card .description { font-size: 12px; line-height: 1.45; }
+.chic-choice-card:hover { border-color: #8c8f94; }
+/* Groupes de réglages : titre, puis choix en cartes et cases à cocher décrites. */
+.chic-settings-group { margin: 0 0 16px; padding: 16px 18px 6px; border: 1px solid #dcdcde; border-radius: 8px; background: #fff; max-width: 960px; }
+.chic-settings-group__title { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f1; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #50575e; }
+.chic-settings-check { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; cursor: pointer; }
+.chic-settings-check input { margin-top: 2px; }
+.chic-settings-check > span { display: flex; flex-direction: column; gap: 2px; }
+.chic-settings-check strong { color: #1d2327; }
+.chic-settings-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
+.chic-settings-label { margin-right: 8px; font-weight: 600; color: #1d2327; }
+.chic-settings-sub { margin: 0 0 12px; padding: 10px 12px; border: 0; border-left: 3px solid #dcdcde; background: #f6f7f7; }
+.chic-settings-sub legend { display: block; margin: 0 0 6px; padding: 0; font-weight: 600; color: #1d2327; }
+.chic-settings-pill { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 6px 0; padding: 5px 10px; border: 1px solid #c3c4c7; border-radius: 999px; background: #fff; cursor: pointer; }
+.chic-settings-pill:has(input:checked) { border-color: #2271b1; background: #f0f6fc; }
+/* Galerie d'icônes (barre de livraison offerte). */
+.chic-icon-gallery { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; border: 0; max-width: 720px; }
+.chic-icon-gallery .chic-choice-cards__legend { width: 100%; margin-bottom: 4px; }
+.chic-icon-gallery__item { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; color: #1d2327; cursor: pointer; }
+.chic-icon-gallery__item:hover { border-color: #8c8f94; }
+.chic-icon-gallery__item:has(input:checked) { border: 2px solid #2271b1; background: #f0f6fc; color: #2271b1; }
+.chic-icon-gallery__item:has(input:focus-visible) { outline: 2px solid #2271b1; outline-offset: 2px; }
+.chic-icon-gallery__item input { position: absolute; opacity: 0; pointer-events: none; }
+.chic-icon-gallery__item--text { font-size: 12px; }
+.chic-choice-card { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid #c3c4c7; border-radius: 4px; background: #fff; cursor: pointer; }
+.chic-choice-card:has(input:checked) { border: 2px solid #2271b1; background: #f0f6fc; padding: 11px; }
+.chic-choice-card input { position: absolute; opacity: 0; pointer-events: none; }
+.chic-choice-card:has(input:focus-visible) { outline: 2px solid #2271b1; outline-offset: 2px; }
+.chic-choice-card__preview { position: relative; height: 84px; border-radius: 3px; background: #f6f7f7; border: 1px solid #dcdcde; overflow: hidden; }
+.chic-choice-card__preview--page span:first-child { position: absolute; inset: 10px 38% 10px 10px; background: #dcdcde; border-radius: 2px; }
+.chic-choice-card__preview--page span:last-child { position: absolute; inset: 10px 10px 10px 66%; background: #1d2327; opacity: .85; border-radius: 2px; }
+.chic-choice-card__preview--panel span:first-child { position: absolute; inset: 0; background: #dcdcde; }
+.chic-choice-card__preview--panel span:last-child { position: absolute; top: 0; right: 0; bottom: 0; width: 38%; background: #fff; box-shadow: -4px 0 12px rgba(0, 0, 0, .15); }
+.chic-cart-panel-settings h4 { margin: 18px 0 8px; }
+.chic-cart-panel-settings h4:first-of-type { margin-top: 12px; }

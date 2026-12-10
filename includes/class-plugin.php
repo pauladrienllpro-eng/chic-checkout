@@ -36,6 +36,8 @@ final class Plugin {
         require_once CHIC_CHECKOUT_DIR . 'includes/class-thankyou-assets.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-cart-override.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-cart-assets.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-cart-panel.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-ship-icons.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-mycred-helper.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-mycred-balance-api.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-rate-limiter.php';
@@ -72,7 +74,8 @@ final class Plugin {
         new Thankyou_Assets();
         new Reset_Password();
         new Cart_Override();
-        new Cart_Assets();
+        $cart_assets = new Cart_Assets();
+        new Cart_Panel($cart_assets);
         new Mycred_Balance_Api();
         new Auth_Api();
         new Shipping_Lead_Time();

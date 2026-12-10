@@ -11,8 +11,10 @@
 
 /* Même raisonnement que checkout.css : un thème peut poser overflow non-visible sur
    html/body, ce qui casse position:sticky pour tous les descendants (header, résumé). */
-html:not(#_never),
-body:not(#_never) {
+/* Pas sur les pages du thème qui chargent ce même bundle pour le side panel (classe
+   posée par Cart_Panel avant le bundle) : le thème garde sa mise en page. */
+html:not(#_never):not(.chic-cart-panel-page),
+html:not(.chic-cart-panel-page) body:not(#_never) {
   margin: 0;
   padding: 0;
   overflow: visible !important;
@@ -459,6 +461,7 @@ body:not(#_never) {
 }
 
 /* ---------- Pastille livraison gratuite ---------- */
+
 
 
 

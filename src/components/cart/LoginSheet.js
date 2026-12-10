@@ -19,15 +19,6 @@ function LoginSheet({ open, reason, onClose }) {
   if (!mounted || !login) {
     return null;
   }
-  const rememberExpress = () => {
-    if (reason !== "express") {
-      return;
-    }
-    try {
-      sessionStorage.setItem(EXPRESS_LOGIN_FLAG, "1");
-    } catch {
-    }
-  };
   return createPortal(
     /* @__PURE__ */ jsxs(
       "div",
@@ -44,29 +35,12 @@ function LoginSheet({ open, reason, onClose }) {
           }
           trapFocus(event, panelRef.current);
         },
-        onSubmitCapture: rememberExpress,
-        onClickCapture: (event) => {
-        },
         children: [
           /* @__PURE__ */ jsx("div", { className: "chic-contact-popup__backdrop", onClick: onClose }),
           /* @__PURE__ */ jsxs("div", { className: "chic-contact-popup__panel", ref: panelRef, children: [
             /* @__PURE__ */ jsx("span", { className: "chic-contact-popup__grabber", "aria-hidden": "true" }),
             /* @__PURE__ */ jsx("button", { ref: closeRef, type: "button", className: "chic-contact-popup__close chic-login-sheet__close", onClick: onClose, "aria-label": __("Fermer"), children: /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M6 6l12 12M18 6 6 18", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round" }) }) }),
-            /* @__PURE__ */ jsx("div", { className: "chic-login-sheet__body", children: /* @__PURE__ */ jsx(
-              LoginStep,
-              {
-                introTitle: reason === "express" ? __("Connectez-vous pour payer") : login.introTitle,
-                introText: reason === "express" ? __("Cette boutique demande un compte pour payer avec Apple Pay ou PayPal. Votre panier est conservé.") : __("Retrouvez vos adresses et suivez vos commandes. Votre panier est conservé."),
-                socialLogins: [],
-                socialGoogleClientId: "",
-                socialAppleServicesId: "",
-                guestCheckoutEnabled: false,
-                registrationEnabled: login.registrationEnabled,
-                noAccountText: reason === "express" ? __("Le paiement express est réservé aux clients qui ont déjà un compte. Vérifiez votre email ou passez par « Aller au paiement ».") : __("La création de compte n’est pas ouverte sur cette boutique. Vérifiez votre email."),
-                ctaLabels: login.ctaLabels,
-                onComplete: onClose
-              }
-            ) })
+            /* @__PURE__ */ jsx(LoginBody, { reason, onClose })
           ] })
         ]
       }
@@ -74,7 +48,47 @@ function LoginSheet({ open, reason, onClose }) {
     popinRoot()
   );
 }
+function LoginBody({ reason, onClose, onIntent }) {
+  const login = requireConfig().login;
+  if (!login) {
+    return null;
+  }
+  const remember = () => {
+    onIntent?.();
+    if (reason !== "express") {
+      return;
+    }
+    try {
+      sessionStorage.setItem(EXPRESS_LOGIN_FLAG, "1");
+    } catch {
+    }
+  };
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      onSubmitCapture: remember,
+      onClickCapture: (event) => {
+      },
+      children: /* @__PURE__ */ jsx("div", { className: "chic-login-sheet__body", children: /* @__PURE__ */ jsx(
+        LoginStep,
+        {
+          introTitle: reason === "express" ? __("Connectez-vous pour payer") : login.introTitle,
+          introText: reason === "express" ? __("Cette boutique demande un compte pour payer avec Apple Pay ou PayPal. Votre panier est conservé.") : __("Retrouvez vos adresses et suivez vos commandes. Votre panier est conservé."),
+          socialLogins: [],
+          socialGoogleClientId: "",
+          socialAppleServicesId: "",
+          guestCheckoutEnabled: false,
+          registrationEnabled: login.registrationEnabled,
+          noAccountText: reason === "express" ? __("Le paiement express est réservé aux clients qui ont déjà un compte. Vérifiez votre email ou passez par « Aller au paiement ».") : __("La création de compte n’est pas ouverte sur cette boutique. Vérifiez votre email."),
+          ctaLabels: login.ctaLabels,
+          onComplete: onClose
+        }
+      ) })
+    }
+  );
+}
 export {
   EXPRESS_LOGIN_FLAG,
+  LoginBody,
   LoginSheet
 };
