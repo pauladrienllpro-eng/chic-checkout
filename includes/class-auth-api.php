@@ -72,7 +72,7 @@ class Auth_Api {
     public static function verify_nonce( \WP_REST_Request $request ) {
         $nonce = $request->get_header( 'X-WP-Nonce' );
         if ( !$nonce || !wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-            return new \WP_Error('chic_invalid_nonce', __( 'Nonce invalide.', 'chic-checkout' ), array(
+            return new \WP_Error('chic_invalid_nonce', __( 'Invalid nonce.', 'chic-checkout' ), array(
                 'status' => 403,
             ));
         }
@@ -103,7 +103,7 @@ class Auth_Api {
         if ( is_wp_error( $user ) ) {
             return new \WP_REST_Response(array(
                 'success' => false,
-                'message' => __( 'Email ou mot de passe incorrect.', 'chic-checkout' ),
+                'message' => __( 'Incorrect email or password.', 'chic-checkout' ),
             ), 401);
         }
         // Le frontend recharge la page après un succès (voir LoginStep.tsx) : le nonce
@@ -119,7 +119,7 @@ class Auth_Api {
         if ( !self::registration_enabled() ) {
             return new \WP_REST_Response(array(
                 'success' => false,
-                'message' => __( 'La création de compte n’est pas disponible sur cette boutique.', 'chic-checkout' ),
+                'message' => __( 'Account creation is not available on this store.', 'chic-checkout' ),
             ), 403);
         }
         $limited = Rate_Limiter::hit( 'register' );
@@ -131,7 +131,7 @@ class Auth_Api {
         if ( !is_email( $email ) ) {
             return new \WP_REST_Response(array(
                 'success' => false,
-                'message' => __( 'Adresse email invalide.', 'chic-checkout' ),
+                'message' => __( 'Invalid email address.', 'chic-checkout' ),
             ), 400);
         }
         $password_error = Password_Policy::validate( $password );
@@ -144,7 +144,7 @@ class Auth_Api {
         if ( email_exists( $email ) ) {
             return new \WP_REST_Response(array(
                 'success' => false,
-                'message' => __( 'Impossible de créer un compte avec cet email. Si vous avez déjà un compte, connectez-vous.', 'chic-checkout' ),
+                'message' => __( 'Unable to create an account with this email. If you already have an account, please sign in.', 'chic-checkout' ),
             ), 409);
         }
         // Username vide : WooCommerce le génère automatiquement à partir de l'email
@@ -184,7 +184,7 @@ class Auth_Api {
         if ( !is_email( $email ) ) {
             return new \WP_REST_Response(array(
                 'success' => false,
-                'message' => __( 'Adresse email invalide.', 'chic-checkout' ),
+                'message' => __( 'Invalid email address.', 'chic-checkout' ),
             ), 400);
         }
         $user = get_user_by( 'email', $email );

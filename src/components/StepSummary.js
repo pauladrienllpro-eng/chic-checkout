@@ -1,6 +1,6 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { __ } from "../lib/i18n.js";
-function StepSummary({ title, summary, editLabel = __("Modifier"), onEdit }) {
+function StepSummary({ title, summary, editLabel = __("Edit"), onEdit }) {
   return /* @__PURE__ */ jsxs("div", { className: "chic-step-summary", children: [
     /* @__PURE__ */ jsxs("div", { children: [
       /* @__PURE__ */ jsx("p", { className: "chic-step-summary__title", children: title }),

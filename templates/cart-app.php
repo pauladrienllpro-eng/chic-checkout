@@ -27,13 +27,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="chic-boot" role="status">
 		<span class="chic-boot__spinner" aria-hidden="true"></span>
 		<p class="chic-boot__fallback">
-			<?php esc_html_e( 'La page met du temps à s\'afficher.', 'chic-checkout' ); ?>
-			<a href="<?php echo esc_url( \ChicCheckout\Compat::classic_url() ); ?>"><?php esc_html_e( 'Continuer avec la version standard', 'chic-checkout' ); ?></a>
+			<?php esc_html_e( 'The page is taking a while to load.', 'chic-checkout' ); ?>
+			<a href="<?php echo esc_url( \ChicCheckout\Compat::classic_url() ); ?>"><?php esc_html_e( 'Continue with the standard version', 'chic-checkout' ); ?></a>
 		</p>
 	</div>
 </div>
 <noscript>
-	<p class="chic-boot__noscript"><a href="<?php echo esc_url( \ChicCheckout\Compat::classic_url() ); ?>"><?php esc_html_e( 'Continuer avec la version standard', 'chic-checkout' ); ?></a></p>
+	<p class="chic-boot__noscript"><a href="<?php echo esc_url( \ChicCheckout\Compat::classic_url() ); ?>"><?php esc_html_e( 'Continue with the standard version', 'chic-checkout' ); ?></a></p>
 </noscript>
 
 <?php wp_footer(); ?>

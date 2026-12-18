@@ -1,6 +1,6 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { requireConfig } from "../../lib/config.js";
-import { __ } from "../../lib/i18n.js";
+import { __, sprintf } from "../../lib/i18n.js";
 function UserIcon() {
   return /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 24 24", width: "20", height: "20", fill: "none", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsx("circle", { cx: "12", cy: "8.5", r: "3.75", stroke: "currentColor", strokeWidth: "2" }),
@@ -13,14 +13,14 @@ function AccountChip({ onLogin }) {
     return null;
   }
   if (!account.loggedIn) {
-    return /* @__PURE__ */ jsxs("button", { type: "button", className: "chic-account", onClick: onLogin, "aria-label": __("Se connecter"), children: [
+    return /* @__PURE__ */ jsxs("button", { type: "button", className: "chic-account", onClick: onLogin, "aria-label": __("Sign in"), children: [
       /* @__PURE__ */ jsx("span", { className: "chic-account__icon", children: /* @__PURE__ */ jsx(UserIcon, {}) }),
-      /* @__PURE__ */ jsx("span", { className: "chic-account__label", children: __("Se connecter") })
+      /* @__PURE__ */ jsx("span", { className: "chic-account__label", children: __("Sign in") })
     ] });
   }
   const name = account.firstName.trim();
-  const greeting = name ? `${__("Bonjour")} ${name}` : __("Mon compte");
-  return /* @__PURE__ */ jsxs("a", { className: "chic-account is-logged-in", href: account.accountUrl, "aria-label": `${__("Connecté")} · ${greeting}`, children: [
+  const greeting = name ? sprintf(__("Hello %s"), name) : __("My account");
+  return /* @__PURE__ */ jsxs("a", { className: "chic-account is-logged-in", href: account.accountUrl, "aria-label": sprintf(__("Signed in · %s"), greeting), children: [
     /* @__PURE__ */ jsxs("span", { className: "chic-account__icon", children: [
       /* @__PURE__ */ jsx(UserIcon, {}),
       /* @__PURE__ */ jsx("span", { className: "chic-account__dot", "aria-hidden": "true" })

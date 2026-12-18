@@ -76,7 +76,7 @@ class Relay_Shipping_Notice {
 				$orphans[]   = array(
 					'method'      => wp_strip_all_tags( ! empty( $settings['title'] ) ? $settings['title'] : $method_id ),
 					// Zone 0 = "Lieux non couverts par vos autres zones", absente de la table.
-					'zone'        => $row->zone_name ? $row->zone_name : __( 'Lieux non couverts par vos autres zones', 'chic-checkout' ),
+					'zone'        => $row->zone_name ? $row->zone_name : __( 'Locations not covered by your other zones', 'chic-checkout' ),
 					'integration' => $definitions[ $key ]['label'],
 				);
 			}
@@ -120,13 +120,13 @@ class Relay_Shipping_Notice {
 			return;
 		}
 
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Chic-checkout : point relais impossible à choisir', 'chic-checkout' ) . '</strong></p><ul style="list-style:disc;padding-left:20px;">';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Chic-checkout: pickup point cannot be selected', 'chic-checkout' ) . '</strong></p><ul style="list-style:disc;padding-left:20px;">';
 
 		foreach ( $orphans as $orphan ) {
 			echo '<li>';
 			printf(
 				/* translators: 1: shipping method name, 2: shipping zone name, 3: integration name */
-				esc_html__( 'Le mode de livraison %1$s (zone %2$s) est actif mais l\'intégration %3$s est désactivée : vos clients ne pourront pas choisir de point relais.', 'chic-checkout' ),
+				esc_html__( 'The shipping method %1$s (zone %2$s) is active but the %3$s integration is disabled: your customers will not be able to choose a pickup point.', 'chic-checkout' ),
 				'<strong>' . esc_html( $orphan['method'] ) . '</strong>',
 				esc_html( $orphan['zone'] ),
 				'<strong>' . esc_html( $orphan['integration'] ) . '</strong>'
@@ -134,6 +134,6 @@ class Relay_Shipping_Notice {
 			echo '</li>';
 		}
 
-		echo '</ul><p><a href="' . esc_url( admin_url( 'admin.php?page=' . Settings::PAGE_SLUG ) ) . '">' . esc_html__( 'Activer l\'intégration (onglet Intégrations)', 'chic-checkout' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=shipping' ) ) . '">' . esc_html__( 'Gérer les zones de livraison', 'chic-checkout' ) . '</a></p></div>';
+		echo '</ul><p><a href="' . esc_url( admin_url( 'admin.php?page=' . Settings::PAGE_SLUG ) ) . '">' . esc_html__( 'Enable the integration (Integrations tab)', 'chic-checkout' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=shipping' ) ) . '">' . esc_html__( 'Manage shipping zones', 'chic-checkout' ) . '</a></p></div>';
 	}
 }

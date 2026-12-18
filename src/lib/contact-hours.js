@@ -1,6 +1,6 @@
 import { __ } from "./i18n.js";
 function getDayAbbreviations() {
-  return ["", __("Lun"), __("Mar"), __("Mer"), __("Jeu"), __("Ven"), __("Sam"), __("Dim")];
+  return ["", __("Mon"), __("Tue"), __("Wed"), __("Thu"), __("Fri"), __("Sat"), __("Sun")];
 }
 function formatDayRanges(days) {
   const dayAbbreviations = getDayAbbreviations();

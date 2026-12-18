@@ -7,10 +7,10 @@ import { __ } from "../lib/i18n.js";
 import { countBrowser } from "../lib/stats.js";
 function getChannelLabels() {
   return {
-    page: __("Formulaire de contact"),
+    page: __("Contact form"),
     email: __("Email"),
     whatsapp: __("WhatsApp"),
-    phone: __("Téléphone")
+    phone: __("Phone")
   };
 }
 function ChatIcon() {
@@ -145,7 +145,7 @@ function ContactBubble({ style, label, channels, iconUrl, popupTitle, popupText 
               /* @__PURE__ */ jsx("span", { className: "chic-contact-popup__grabber", "aria-hidden": "true" }),
               /* @__PURE__ */ jsxs("div", { className: "chic-contact-popup__header", children: [
                 /* @__PURE__ */ jsx("p", { className: "chic-contact-popup__title", children: popupTitle }),
-                /* @__PURE__ */ jsx("button", { ref: closeRef, type: "button", className: "chic-contact-popup__close", onClick: () => setOpen(false), "aria-label": __("Fermer"), children: /* @__PURE__ */ jsx(CloseIcon, {}) })
+                /* @__PURE__ */ jsx("button", { ref: closeRef, type: "button", className: "chic-contact-popup__close", onClick: () => setOpen(false), "aria-label": __("Close"), children: /* @__PURE__ */ jsx(CloseIcon, {}) })
               ] }),
               popupText && /* @__PURE__ */ jsx("p", { className: "chic-contact-popup__text", children: popupText }),
               /* @__PURE__ */ jsx("ul", { className: "chic-contact-popup__list", children: channels.map((channel) => {

@@ -55,7 +55,7 @@ function CartItem({ item, cart, onChange }) {
         onChange(updated);
       }
     } catch (err) {
-      await resync(mutationId, errorMessage(err, __("Impossible de modifier la quantité. Vérifiez votre connexion.")));
+      await resync(mutationId, errorMessage(err, __("Unable to change the quantity. Check your connection.")));
     } finally {
       inFlightRef.current -= 1;
     }
@@ -97,7 +97,7 @@ function CartItem({ item, cart, onChange }) {
       }
     } catch (err) {
       setRemoving(false);
-      await resync(mutationId, errorMessage(err, __("Impossible de retirer cet article. Vérifiez votre connexion.")));
+      await resync(mutationId, errorMessage(err, __("Unable to remove this item. Check your connection.")));
     }
   }
   return /* @__PURE__ */ jsxs("div", { className: `chic-cart-item ${removing ? "is-removing" : ""}`, children: [
@@ -120,7 +120,7 @@ function CartItem({ item, cart, onChange }) {
               type: "button",
               disabled: removing || item.quantity <= 1,
               onClick: () => changeQuantity(-1),
-              "aria-label": __("Diminuer la quantité"),
+              "aria-label": __("Decrease quantity"),
               children: "−"
             }
           ),
@@ -131,7 +131,7 @@ function CartItem({ item, cart, onChange }) {
               type: "button",
               disabled: removing,
               onClick: () => changeQuantity(1),
-              "aria-label": __("Augmenter la quantité"),
+              "aria-label": __("Increase quantity"),
               children: "+"
             }
           )
@@ -156,7 +156,7 @@ function CartItem({ item, cart, onChange }) {
                   strokeLinejoin: "round"
                 }
               ) }),
-              __("Retirer")
+              __("Remove")
             ]
           }
         )

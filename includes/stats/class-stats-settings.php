@@ -110,35 +110,35 @@ final class Stats_Settings {
         );
         add_settings_field(
             'stats_enabled',
-            __( 'Mes statistiques', 'chic-checkout' ),
+            __( 'My statistics', 'chic-checkout' ),
             array($this, 'render_enabled_field'),
             $page,
             'chic_tab_' . self::TAB
         );
         add_settings_field(
             'stats_share',
-            __( 'Partage', 'chic-checkout' ),
+            __( 'Sharing', 'chic-checkout' ),
             array($this, 'render_share_field'),
             $page,
             'chic_tab_' . self::TAB
         );
         add_settings_field(
             'stats_status',
-            __( 'État des envois', 'chic-checkout' ),
+            __( 'Sending status', 'chic-checkout' ),
             array($this, 'render_status_field'),
             $page,
             'chic_tab_' . self::TAB
         );
         add_settings_field(
             'stats_browser',
-            __( 'Mesures navigateur', 'chic-checkout' ),
+            __( 'Browser measurements', 'chic-checkout' ),
             array($this, 'render_browser_field'),
             $page,
             'chic_tab_' . self::TAB
         );
         add_settings_field(
             'stats_category',
-            __( 'Catégorie de la boutique', 'chic-checkout' ),
+            __( 'Store category', 'chic-checkout' ),
             array($this, 'render_category_field'),
             $page,
             'chic_tab_' . self::TAB
@@ -253,7 +253,7 @@ final class Stats_Settings {
     /** Lien « Désactiver les statistiques » (utilisable même quand le formulaire est verrouillé). */
     public function handle_disable_link() : void {
         if ( !current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( esc_html__( 'Action non autorisée.', 'chic-checkout' ) );
+            wp_die( esc_html__( 'Action not allowed.', 'chic-checkout' ) );
         }
         check_admin_referer( self::DISABLE_ACTION );
         $settings = self::get();
@@ -266,7 +266,7 @@ final class Stats_Settings {
     /** Bouton « Envoyer maintenant » : même envoi que le cron de la nuit (journées terminées uniquement). */
     public function handle_send_now() : void {
         if ( !current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( esc_html__( 'Action non autorisée.', 'chic-checkout' ) );
+            wp_die( esc_html__( 'Action not allowed.', 'chic-checkout' ) );
         }
         check_admin_referer( self::SEND_NOW_ACTION );
         Stats_Sender::run();
@@ -277,16 +277,16 @@ final class Stats_Settings {
     /** Explication d'un code d'erreur d'envoi (Stats_Sender::send_day). */
     private static function error_message( string $code ) : string {
         if ( 'invalid_site' === $code ) {
-            return __( 'Pays ou devise de la boutique non pris en charge : vérifiez WooCommerce → Réglages → Général.', 'chic-checkout' );
+            return __( 'Store country or currency not supported: check WooCommerce → Settings → General.', 'chic-checkout' );
         }
         if ( 'http_0' === $code ) {
-            return __( 'Serveur de statistiques injoignable depuis ce site (pare-feu, réseau ou hébergeur). Nouvel essai au prochain envoi.', 'chic-checkout' );
+            return __( 'Statistics server unreachable from this site (firewall, network or host). Will retry at the next send.', 'chic-checkout' );
         }
         if ( 'timestamp_out_of_window' === $code ) {
-            return __( 'L’horloge du serveur est décalée : demandez à votre hébergeur de la synchroniser. Nouvel essai au prochain envoi.', 'chic-checkout' );
+            return __( 'The server clock is off: ask your host to synchronize it. Will retry at the next send.', 'chic-checkout' );
         }
         if ( in_array( $code, array('rate_limited', 'registration_limit'), true ) ) {
-            return __( 'Trop d’envois sur 24 heures : nouvel essai demain.', 'chic-checkout' );
+            return __( 'Too many sends in 24 hours: will retry tomorrow.', 'chic-checkout' );
         }
         if ( in_array( $code, array(
             'invalid_json',
@@ -295,18 +295,18 @@ final class Stats_Settings {
             'invalid_days',
             'payload_too_large'
         ), true ) ) {
-            return __( 'Journée refusée par le serveur de statistiques. Contactez le support en indiquant ce code.', 'chic-checkout' );
+            return __( 'Day rejected by the statistics server. Contact support and mention this code.', 'chic-checkout' );
         }
         if ( str_starts_with( $code, 'http_5' ) ) {
-            return __( 'Serveur de statistiques momentanément indisponible. Nouvel essai au prochain envoi.', 'chic-checkout' );
+            return __( 'Statistics server temporarily unavailable. Will retry at the next send.', 'chic-checkout' );
         }
-        return __( 'Envoi refusé. Nouvel essai au prochain envoi.', 'chic-checkout' );
+        return __( 'Send rejected. Will retry at the next send.', 'chic-checkout' );
     }
 
     public function render_status_field() : void {
         $settings = self::get();
         if ( !$settings['share'] ) {
-            echo '<p class="description" style="margin-top:0;">' . esc_html__( 'Partage désactivé : rien n’est envoyé, vos statistiques restent sur ce site.', 'chic-checkout' ) . '</p>';
+            echo '<p class="description" style="margin-top:0;">' . esc_html__( 'Sharing disabled: nothing is sent, your statistics stay on this site.', 'chic-checkout' ) . '</p>';
             return;
         }
         $status = Stats_Sender::status();
@@ -315,17 +315,17 @@ final class Stats_Settings {
         $rows = array();
         if ( $status['last_sent_day'] ) {
             /* translators: 1: day of the statistics, 2: date and time of the send */
-            $rows[] = array('ok', sprintf( __( 'Dernier envoi : journée du %1$s, envoyée le %2$s.', 'chic-checkout' ), $day( $status['last_sent_day'] ), wp_date( $format, $status['last_sent_at'] ) ));
+            $rows[] = array('ok', sprintf( __( 'Last send: day of %1$s, sent on %2$s.', 'chic-checkout' ), $day( $status['last_sent_day'] ), wp_date( $format, $status['last_sent_at'] ) ));
         } elseif ( !$status['has_data'] ) {
-            $rows[] = array('wait', __( 'Aucun envoi pour l’instant : aucune activité enregistrée depuis l’activation (panier ou checkout pas encore affiché à un visiteur).', 'chic-checkout' ));
+            $rows[] = array('wait', __( 'Nothing sent yet: no activity recorded since activation (cart or checkout not yet shown to a visitor).', 'chic-checkout' ));
         } else {
-            $rows[] = array('wait', __( 'Aucun envoi pour l’instant. Seules les journées terminées sont envoyées : la première part la nuit suivant l’activation.', 'chic-checkout' ));
+            $rows[] = array('wait', __( 'Nothing sent yet. Only completed days are sent: the first one goes out the night after activation.', 'chic-checkout' ));
         }
         if ( $status['pending'] > 0 ) {
             /* translators: %d: number of days waiting to be sent */
             $rows[] = array('wait', sprintf( _n(
-                '%d journée terminée en attente d’envoi.',
-                '%d journées terminées en attente d’envoi.',
+                '%d completed day waiting to be sent.',
+                '%d completed days waiting to be sent.',
                 $status['pending'],
                 'chic-checkout'
             ), $status['pending'] ));
@@ -334,19 +334,19 @@ final class Stats_Settings {
             $rows[] = array('error', self::error_message( $status['last_error'] ) . ' (' . $status['last_error'] . ')');
         }
         $verification = array(
-            'verified'   => array('ok', __( 'Licence vérifiée : votre boutique compte dans les moyennes de comparaison.', 'chic-checkout' )),
-            'no_install' => array('error', __( 'Licence non activée sur ce site : vos statistiques sont reçues, mais ne comptent pas dans les moyennes de comparaison.', 'chic-checkout' )),
-            'rejected'   => array('error', __( 'Licence non reconnue (inactive, annulée ou expirée) : vos statistiques sont reçues, mais ne comptent pas dans les moyennes de comparaison.', 'chic-checkout' )),
+            'verified'   => array('ok', __( 'License verified: your store counts in the comparison averages.', 'chic-checkout' )),
+            'no_install' => array('error', __( 'License not activated on this site: your statistics are received, but do not count in the comparison averages.', 'chic-checkout' )),
+            'rejected'   => array('error', __( 'License not recognized (inactive, cancelled or expired): your statistics are received, but do not count in the comparison averages.', 'chic-checkout' )),
         );
         if ( isset( $verification[$status['verification']] ) ) {
             $rows[] = $verification[$status['verification']];
         }
         if ( $status['next_run'] ) {
             /* translators: %s: date and time of the next scheduled send */
-            $rows[] = array('info', sprintf( __( 'Prochain envoi prévu : %s.', 'chic-checkout' ), wp_date( $format, $status['next_run'] ) ));
+            $rows[] = array('info', sprintf( __( 'Next send scheduled: %s.', 'chic-checkout' ), wp_date( $format, $status['next_run'] ) ));
         }
         if ( $status['cron_disabled'] ) {
-            $rows[] = array('info', __( 'Le cron de WordPress est désactivé sur ce site (DISABLE_WP_CRON) : l’envoi a lieu à l’ouverture de l’administration, ou via la tâche planifiée de votre hébergeur.', 'chic-checkout' ));
+            $rows[] = array('info', __( 'WordPress cron is disabled on this site (DISABLE_WP_CRON): sending happens when the admin is opened, or via your host’s scheduled task.', 'chic-checkout' ));
         }
         $colors = array(
             'ok'    => '#008a20',
@@ -375,10 +375,10 @@ final class Stats_Settings {
 			<a class="button" href="<?php 
         echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::SEND_NOW_ACTION ), self::SEND_NOW_ACTION ) );
         ?>"><?php 
-        esc_html_e( 'Envoyer maintenant', 'chic-checkout' );
+        esc_html_e( 'Send now', 'chic-checkout' );
         ?></a>
 			<span class="description"><?php 
-        esc_html_e( 'Envoie les journées terminées en attente, sans attendre la nuit.', 'chic-checkout' );
+        esc_html_e( 'Sends the completed days waiting to be sent, without waiting for the night.', 'chic-checkout' );
         ?></span>
 		</p>
 		<?php 
@@ -394,7 +394,7 @@ final class Stats_Settings {
 		<a href="<?php 
         echo esc_url( self::TERMS_URL );
         ?>" target="_blank" rel="noopener noreferrer"><?php 
-        esc_html_e( 'Conditions générales', 'chic-checkout' );
+        esc_html_e( 'Terms and conditions', 'chic-checkout' );
         ?></a>
 		<?php 
     }
@@ -409,12 +409,12 @@ final class Stats_Settings {
         checked( $settings['enabled'] );
         ?> />
 			<?php 
-        esc_html_e( 'Activer mes statistiques', 'chic-checkout' );
+        esc_html_e( 'Enable my statistics', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description" style="max-width:760px;">
 			<?php 
-        echo esc_html( ( Edition::has_pro_code() ? __( 'Calculées et gardées sur ce site, rien n’est envoyé : conversion panier → commande, finalisation du checkout, abandon à chaque étape, panier moyen, effet de l’upsell et de l’option cadeau, dans l’écran « Performances ». Uniquement des compteurs par journée, aucune donnée personnelle de vos clients.', 'chic-checkout' ) : __( 'Calculées et gardées sur ce site, rien n’est envoyé : taux de finalisation du panier et du checkout, dans l’écran « Performances ». Uniquement des compteurs par journée, aucune donnée personnelle de vos clients.', 'chic-checkout' ) ) );
+        echo esc_html( ( Edition::has_pro_code() ? __( 'Calculated and kept on this site, nothing is sent: cart → order conversion, checkout completion, drop-off at each step, average order value, effect of upsells and the gift option, in the “Performance” screen. Only daily counters, no personal data about your customers.', 'chic-checkout' ) : __( 'Calculated and kept on this site, nothing is sent: cart and checkout completion rates, in the “Performance” screen. Only daily counters, no personal data about your customers.', 'chic-checkout' ) ) );
         ?>
 		</p>
 		<?php 
@@ -436,23 +436,23 @@ final class Stats_Settings {
 		<div class="description" style="max-width:760px;margin-top:8px;">
 			<p style="margin-top:0;">
 				<?php 
-        echo esc_html( ( Edition::has_pro_code() ? __( 'Facultatif, exige « Mes statistiques ». Débloque la comparaison avec la moyenne et la médiane des boutiques comparables (plans Pro et Agence).', 'chic-checkout' ) : __( 'Facultatif, exige « Mes statistiques ». Aide à améliorer Chic-checkout : vos chiffres ne sont jamais comparés ni publiés individuellement.', 'chic-checkout' ) ) );
+        echo esc_html( ( Edition::has_pro_code() ? __( 'Optional, requires “My statistics”. Unlocks the comparison with the average and median of similar stores (Pro and Agency plans).', 'chic-checkout' ) : __( 'Optional, requires “My statistics”. Helps improve Chic-checkout: your figures are never compared or published individually.', 'chic-checkout' ) ) );
         ?>
 			</p>
 			<p><?php 
-        esc_html_e( 'Ce qui est partagé : uniquement des compteurs et des tranches par journée (paniers et checkouts affichés, étapes atteintes, commandes payées et leur répartition par moyen de paiement, mode de livraison, pays, heure, appareil ; usage des fonctionnalités du checkout ; erreurs d’affichage), envoyés une fois par jour.', 'chic-checkout' );
+        esc_html_e( 'What is shared: only daily counters and ranges (carts and checkouts displayed, steps reached, paid orders and their breakdown by payment method, shipping method, country, time, device; use of checkout features; display errors), sent once a day.', 'chic-checkout' );
         ?></p>
 			<p><?php 
-        esc_html_e( 'Ce qui n’est jamais partagé : aucune donnée personnelle de vos clients (ni e-mail, nom, adresse, adresse IP, ni texte saisi comme le message cadeau, ni produit, ni identifiant de visiteur ou de session, ni cookie).', 'chic-checkout' );
+        esc_html_e( 'What is never shared: no personal data about your customers (no email, name, address, IP address, no entered text such as the gift message, no product, no visitor or session identifier, no cookie).', 'chic-checkout' );
         ?></p>
 			<p><?php 
-        echo esc_html( ( Edition::has_pro_code() ? __( 'Les données sont pseudonymes au niveau de votre site : un identifiant aléatoire, rattaché à votre installation de licence pour vérifier qu’elle est active.', 'chic-checkout' ) : __( 'Les données sont pseudonymes au niveau de votre site : un identifiant aléatoire, sans l’adresse de votre boutique ni aucun lien avec votre compte.', 'chic-checkout' ) ) );
+        echo esc_html( ( Edition::has_pro_code() ? __( 'The data is pseudonymous at the level of your site: a random identifier, linked to your license installation to check that it is active.', 'chic-checkout' ) : __( 'The data is pseudonymous at the level of your site: a random identifier, without your store’s address or any link to your account.', 'chic-checkout' ) ) );
         ?> <?php 
-        esc_html_e( 'Hébergement : Supabase, dans l’Union européenne. Les journaux techniques de l’hébergeur (dont l’adresse IP de votre serveur) sont conservés quelques jours. Les études publiées ne contiennent que des résultats agrégés sur au moins 5 boutiques.', 'chic-checkout' );
+        esc_html_e( 'Hosting: Supabase, in the European Union. The host’s technical logs (including your server’s IP address) are kept for a few days. Published studies only contain results aggregated over at least 5 stores.', 'chic-checkout' );
         ?></p>
 			<p>
 				<?php 
-        esc_html_e( 'Décocher arrête l’envoi et demande la suppression de toutes les données déjà partagées ; vos statistiques locales restent disponibles.', 'chic-checkout' );
+        esc_html_e( 'Unticking stops sending and requests the deletion of all data already shared; your local statistics remain available.', 'chic-checkout' );
         ?>
 				<?php 
         self::print_terms_link();
@@ -466,7 +466,7 @@ final class Stats_Settings {
     public static function share_label() : string {
         return sprintf( 
             /* translators: %s: Chic-checkout */
-            __( 'Je partage aussi des statistiques agrégées avec %s, sans aucune donnée de mes clients, pour me comparer aux boutiques similaires, améliorer le plugin et contribuer à des études sur l’e-commerce.', 'chic-checkout' ),
+            __( 'I also share aggregated statistics with %s, without any data about my customers, to compare myself with similar stores, improve the plugin and contribute to e-commerce studies.', 'chic-checkout' ),
             self::brand()
          );
     }
@@ -475,10 +475,10 @@ final class Stats_Settings {
         ?>
 		<p class="description" style="margin-top:0;max-width:760px;">
 			<?php 
-        esc_html_e( 'Avec le partage uniquement.', 'chic-checkout' );
+        esc_html_e( 'With sharing only.', 'chic-checkout' );
         ?>
 			<?php 
-        esc_html_e( 'Mesures complémentaires calculées dans le navigateur, en mémoire uniquement (affichages de l’upsell, barre de livraison offerte, carte des points relais, durées des étapes…). Elles ne sont actives que pour les visiteurs ayant accepté les statistiques via votre bandeau de consentement (WP Consent API, catégorie « statistics-anonymous » ou « statistics »).', 'chic-checkout' );
+        esc_html_e( 'Additional measurements calculated in the browser, in memory only (upsell views, free shipping bar, pickup point map, step durations…). They are only active for visitors who accepted statistics via your consent banner (WP Consent API, “statistics-anonymous” or “statistics” category).', 'chic-checkout' );
         ?>
 		</p>
 		<p>
@@ -486,13 +486,13 @@ final class Stats_Settings {
         if ( function_exists( 'wp_has_consent' ) ) {
             ?>
 				<span style="color:#008a20;">● <?php 
-            esc_html_e( 'WP Consent API détectée : le choix de chaque visiteur est respecté.', 'chic-checkout' );
+            esc_html_e( 'WP Consent API detected: each visitor’s choice is respected.', 'chic-checkout' );
             ?></span>
 			<?php 
         } else {
             ?>
 				<span style="color:#787c82;">○ <?php 
-            esc_html_e( 'WP Consent API non détectée : aucune mesure navigateur.', 'chic-checkout' );
+            esc_html_e( 'WP Consent API not detected: no browser measurements.', 'chic-checkout' );
             ?></span>
 			<?php 
         }
@@ -504,26 +504,26 @@ final class Stats_Settings {
     public function render_category_field() : void {
         $settings = self::get();
         $labels = array(
-            'mode_accessoires'      => __( 'Mode et accessoires', 'chic-checkout' ),
-            'maroquinerie_luxe'     => __( 'Maroquinerie et luxe', 'chic-checkout' ),
-            'bijoux_horlogerie'     => __( 'Bijoux et horlogerie', 'chic-checkout' ),
-            'beaute_cosmetique'     => __( 'Beauté et cosmétique', 'chic-checkout' ),
-            'maison_deco'           => __( 'Maison et déco', 'chic-checkout' ),
-            'alimentation_boissons' => __( 'Alimentation et boissons', 'chic-checkout' ),
-            'bien_etre'             => __( 'Bien-être', 'chic-checkout' ),
-            'sport_loisirs'         => __( 'Sport et loisirs', 'chic-checkout' ),
-            'enfants'               => __( 'Enfants', 'chic-checkout' ),
-            'culture_creation'      => __( 'Culture et création', 'chic-checkout' ),
-            'services_reservations' => __( 'Services et réservations', 'chic-checkout' ),
-            'produits_digitaux'     => __( 'Produits digitaux', 'chic-checkout' ),
-            'autre'                 => __( 'Autre', 'chic-checkout' ),
+            'mode_accessoires'      => __( 'Fashion and accessories', 'chic-checkout' ),
+            'maroquinerie_luxe'     => __( 'Leather goods and luxury', 'chic-checkout' ),
+            'bijoux_horlogerie'     => __( 'Jewelry and watches', 'chic-checkout' ),
+            'beaute_cosmetique'     => __( 'Beauty and cosmetics', 'chic-checkout' ),
+            'maison_deco'           => __( 'Home and decor', 'chic-checkout' ),
+            'alimentation_boissons' => __( 'Food and drink', 'chic-checkout' ),
+            'bien_etre'             => __( 'Wellness', 'chic-checkout' ),
+            'sport_loisirs'         => __( 'Sports and leisure', 'chic-checkout' ),
+            'enfants'               => __( 'Kids', 'chic-checkout' ),
+            'culture_creation'      => __( 'Culture and crafts', 'chic-checkout' ),
+            'services_reservations' => __( 'Services and bookings', 'chic-checkout' ),
+            'produits_digitaux'     => __( 'Digital products', 'chic-checkout' ),
+            'autre'                 => __( 'Other', 'chic-checkout' ),
         );
         ?>
 		<select name="<?php 
         echo esc_attr( self::OPTION_KEY );
         ?>[category]">
 			<option value=""><?php 
-        esc_html_e( 'Non renseignée', 'chic-checkout' );
+        esc_html_e( 'Not specified', 'chic-checkout' );
         ?></option>
 			<?php 
         foreach ( $labels as $key => $label ) {
@@ -540,7 +540,7 @@ final class Stats_Settings {
         ?>
 		</select>
 		<p class="description"><?php 
-        esc_html_e( 'Facultatif, avec le partage : permet de vous comparer aux boutiques de la même catégorie.', 'chic-checkout' );
+        esc_html_e( 'Optional, with sharing: lets you compare yourself with stores in the same category.', 'chic-checkout' );
         ?></p>
 		<?php 
     }

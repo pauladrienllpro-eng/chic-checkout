@@ -5,12 +5,12 @@ function getFieldErrorMessage(input) {
     return "";
   }
   if (input.validity.valueMissing) {
-    return __("Ce champ est obligatoire.");
+    return __("This field is required.");
   }
   if (input.validity.typeMismatch && input.type === "email") {
-    return __("Merci d'indiquer une adresse email valide.");
+    return __("Please enter a valid email address.");
   }
-  return __("Ce champ est invalide.");
+  return __("This field is invalid.");
 }
 function getFieldPattern(name) {
   {

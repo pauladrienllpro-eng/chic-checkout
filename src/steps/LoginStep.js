@@ -87,9 +87,9 @@ function LoginStep({
         setResetState("sent");
         return;
       }
-      setResetError(result.message || __("Impossible d'envoyer le lien pour le moment. Merci de réessayer."));
+      setResetError(result.message || __("Unable to send the link at the moment. Please try again."));
     } catch {
-      setResetError(__("Impossible d'envoyer le lien pour le moment. Merci de réessayer."));
+      setResetError(__("Unable to send the link at the moment. Please try again."));
     }
     setResetState("idle");
   }
@@ -122,16 +122,16 @@ function LoginStep({
       return;
     }
     setIsSubmitting(false);
-    setServerError(result.message || __("Email ou mot de passe incorrect."));
+    setServerError(result.message || __("Incorrect email or password."));
   }
   async function handleRegisterSubmit(event) {
     event.preventDefault();
     const formErrors = validateForm(event.currentTarget);
     if (!formErrors.password && passwordChecks.some((check) => !check.met)) {
-      formErrors.password = __("Votre mot de passe ne remplit pas encore toutes les conditions ci-dessous.");
+      formErrors.password = __("Your password does not meet all the requirements below yet.");
     }
     if (password !== confirmPassword) {
-      formErrors.confirmPassword = __("Les mots de passe ne correspondent pas.");
+      formErrors.confirmPassword = __("The passwords do not match.");
     }
     setErrors(formErrors);
     if (Object.keys(formErrors).length > 0) {
@@ -146,12 +146,12 @@ function LoginStep({
       return;
     }
     setIsSubmitting(false);
-    setServerError(result.message || __("Impossible de créer le compte."));
+    setServerError(result.message || __("Unable to create the account."));
   }
   const passwordChecks = checkPassword(password, resolvePasswordRules(config.passwordRules));
   const emailChip = /* @__PURE__ */ jsxs("p", { className: "chic-login-email-chip", children: [
     email,
-    /* @__PURE__ */ jsx("button", { type: "button", onClick: resetToEmail, children: __("Modifier") })
+    /* @__PURE__ */ jsx("button", { type: "button", onClick: resetToEmail, children: __("Edit") })
   ] });
   return /* @__PURE__ */ jsxs("div", { className: "chic-step", children: [
     /* @__PURE__ */ jsxs("div", { className: "chic-login-intro", children: [
@@ -184,12 +184,12 @@ function LoginStep({
           errors.email && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.email })
         ] }),
         serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-        /* @__PURE__ */ jsx("button", { type: "submit", disabled: phase === "checking", children: phase === "checking" ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Vérification en cours") }) : toSentenceCase(ctaLabels.loginEmail) })
+        /* @__PURE__ */ jsx("button", { type: "submit", disabled: phase === "checking", children: phase === "checking" ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Checking") }) : toSentenceCase(ctaLabels.loginEmail) })
       ] }) : emailChip,
-      phase === "password" && !registrationEnabled && !guestCheckoutEnabled && /* @__PURE__ */ jsx("p", { className: "chic-login-choice__text", children: noAccountText || __("Cette boutique réserve la commande aux clients qui ont déjà un compte.") }),
+      phase === "password" && !registrationEnabled && !guestCheckoutEnabled && /* @__PURE__ */ jsx("p", { className: "chic-login-choice__text", children: noAccountText || __("This store only accepts orders from customers who already have an account.") }),
       phase === "password" && /* @__PURE__ */ jsxs("form", { onSubmit: handlePasswordSubmit, className: "chic-login-form", noValidate: true, children: [
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Mot de passe"),
+          __("Password"),
           /* @__PURE__ */ jsxs("div", { className: "chic-password-field", children: [
             /* @__PURE__ */ jsx(
               "input",
@@ -213,7 +213,7 @@ function LoginStep({
               {
                 type: "button",
                 className: "chic-password-toggle",
-                "aria-label": showPassword ? __("Masquer le mot de passe") : __("Afficher le mot de passe"),
+                "aria-label": showPassword ? __("Hide password") : __("Show password"),
                 onClick: () => setShowPassword((value) => !value),
                 children: /* @__PURE__ */ jsx(EyeIcon, { open: showPassword })
               }
@@ -222,7 +222,7 @@ function LoginStep({
           errors.password && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.password })
         ] }),
         serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-        resetState === "sent" ? /* @__PURE__ */ jsx("p", { className: "chic-reset-sent", role: "status", children: __("Si un compte existe pour cet e-mail, un lien pour réinitialiser votre mot de passe vient de vous être envoyé.") }) : /* @__PURE__ */ jsx(
+        resetState === "sent" ? /* @__PURE__ */ jsx("p", { className: "chic-reset-sent", role: "status", children: __("If an account exists for this email, a link to reset your password has just been sent to you.") }) : /* @__PURE__ */ jsx(
           "button",
           {
             type: "button",
@@ -232,20 +232,20 @@ function LoginStep({
             "aria-busy": resetState === "sending",
             children: resetState === "sending" ? /* @__PURE__ */ jsxs(Fragment, { children: [
               /* @__PURE__ */ jsx("span", { className: "chic-spinner", "aria-hidden": "true" }),
-              __("Envoi du lien…")
-            ] }) : __("Mot de passe oublié ?")
+              __("Sending the link…")
+            ] }) : __("Forgot your password?")
           }
         ),
         resetError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: resetError }),
-        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Connexion en cours") }) : toSentenceCase(ctaLabels.loginPassword) }),
+        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Signing in") }) : toSentenceCase(ctaLabels.loginPassword) }),
         false
       ] }),
       phase === "choice" && /* @__PURE__ */ jsxs("div", { className: "chic-login-choice", children: [
         /* @__PURE__ */ jsxs(Fragment, { children: [
-          /* @__PURE__ */ jsx("p", { className: "chic-login-choice__text", children: __("Comment souhaitez-vous continuer ?") }),
-          /* @__PURE__ */ jsx("button", { type: "button", className: "chic-social-button", onClick: () => setPhase("password"), children: __("J'ai déjà un compte") })
+          /* @__PURE__ */ jsx("p", { className: "chic-login-choice__text", children: __("How would you like to continue?") }),
+          /* @__PURE__ */ jsx("button", { type: "button", className: "chic-social-button", onClick: () => setPhase("password"), children: __("I already have an account") })
         ] }),
-        registrationEnabled && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-social-button", onClick: () => setPhase("register"), children: __("Créer un compte") }),
+        registrationEnabled && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-social-button", onClick: () => setPhase("register"), children: __("Create an account") }),
         false,
         false,
         guestCheckoutEnabled && /* @__PURE__ */ jsx(
@@ -260,7 +260,7 @@ function LoginStep({
       ] }),
       phase === "register" && /* @__PURE__ */ jsxs("form", { onSubmit: handleRegisterSubmit, className: "chic-login-form", noValidate: true, children: [
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Mot de passe"),
+          __("Password"),
           /* @__PURE__ */ jsxs("div", { className: "chic-password-field", children: [
             /* @__PURE__ */ jsx(
               "input",
@@ -285,7 +285,7 @@ function LoginStep({
               {
                 type: "button",
                 className: "chic-password-toggle",
-                "aria-label": showPassword ? __("Masquer le mot de passe") : __("Afficher le mot de passe"),
+                "aria-label": showPassword ? __("Hide password") : __("Show password"),
                 onClick: () => setShowPassword((value) => !value),
                 children: /* @__PURE__ */ jsx(EyeIcon, { open: showPassword })
               }
@@ -296,12 +296,12 @@ function LoginStep({
             check.label,
             check.met && /* @__PURE__ */ jsxs("span", { className: "chic-sr-only", children: [
               " ",
-              __("(rempli)")
+              __("(filled in)")
             ] })
           ] }, check.key)) })
         ] }),
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Confirmer le mot de passe"),
+          __("Confirm password"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -322,7 +322,7 @@ function LoginStep({
           errors.confirmPassword && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.confirmPassword })
         ] }),
         serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Création du compte en cours") }) : toSentenceCase(ctaLabels.loginRegister) })
+        /* @__PURE__ */ jsx("button", { type: "submit", disabled: isSubmitting, children: isSubmitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Creating the account") }) : toSentenceCase(ctaLabels.loginRegister) })
       ] })
     ] })
   ] });

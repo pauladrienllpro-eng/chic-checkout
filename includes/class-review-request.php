@@ -144,10 +144,10 @@ final class Review_Request {
         $state = self::state();
         $orders = self::orders_since( self::orders_from( $state ) );
         $snoozed = (int) ($state['snoozes'] ?? 0) > 0;
-        /* translators: %s: nombre de commandes passées par le checkout de l'extension. */
+        /* translators: %s: number of orders placed through the plugin's checkout. */
         $template = _n(
-            'Votre boutique a déjà reçu %s commande avec Chic-checkout. Un avis sur WordPress.org nous aide beaucoup à faire connaître l’extension.',
-            'Votre boutique a déjà reçu %s commandes avec Chic-checkout. Un avis sur WordPress.org nous aide beaucoup à faire connaître l’extension.',
+            'Your store has already received %s order with Chic-checkout. A review on WordPress.org really helps us spread the word about the plugin.',
+            'Your store has already received %s orders with Chic-checkout. A review on WordPress.org really helps us spread the word about the plugin.',
             $orders,
             'chic-checkout'
         );
@@ -155,7 +155,7 @@ final class Review_Request {
 		<div class="notice notice-info chic-review-request">
 			<p>
 				<strong><?php 
-        esc_html_e( 'Chic-checkout vous rend service ?', 'chic-checkout' );
+        esc_html_e( 'Is Chic-checkout useful to you?', 'chic-checkout' );
         ?></strong>
 				<?php 
         echo esc_html( sprintf( $template, ( $orders >= 100 ? '100+' : number_format_i18n( $orders ) ) ) );
@@ -165,9 +165,9 @@ final class Review_Request {
 				<a class="button button-primary" href="<?php 
         echo esc_url( self::action_url( 'rate' ) );
         ?>" target="_blank" rel="noopener noreferrer" onclick="var n=this.closest('.chic-review-request');setTimeout(function(){n.remove();},0);"><?php 
-        esc_html_e( 'Laisser un avis', 'chic-checkout' );
+        esc_html_e( 'Leave a review', 'chic-checkout' );
         ?><span class="screen-reader-text"> <?php 
-        esc_html_e( '(nouvel onglet)', 'chic-checkout' );
+        esc_html_e( '(new tab)', 'chic-checkout' );
         ?></span></a>
 				<?php 
         if ( $snoozed ) {
@@ -175,7 +175,7 @@ final class Review_Request {
 					<a class="button" href="<?php 
             echo esc_url( self::action_url( 'never' ) );
             ?>"><?php 
-            esc_html_e( 'Ne plus demander', 'chic-checkout' );
+            esc_html_e( 'Don’t ask again', 'chic-checkout' );
             ?></a>
 				<?php 
         } else {
@@ -183,7 +183,7 @@ final class Review_Request {
 					<a class="button" href="<?php 
             echo esc_url( self::action_url( 'later' ) );
             ?>"><?php 
-            esc_html_e( 'Plus tard', 'chic-checkout' );
+            esc_html_e( 'Later', 'chic-checkout' );
             ?></a>
 				<?php 
         }
@@ -191,13 +191,13 @@ final class Review_Request {
 				<a class="button-link" href="<?php 
         echo esc_url( self::action_url( 'done' ) );
         ?>" style="margin-left:8px;"><?php 
-        esc_html_e( 'Je l’ai déjà fait', 'chic-checkout' );
+        esc_html_e( 'I already did', 'chic-checkout' );
         ?></a>
 				<span style="margin:0 8px;color:#c3c4c7;" aria-hidden="true">|</span>
 				<a href="<?php 
         echo esc_url( self::support_url() );
         ?>"><?php 
-        esc_html_e( 'Un souci ? Dites-le-nous', 'chic-checkout' );
+        esc_html_e( 'Something wrong? Let us know', 'chic-checkout' );
         ?></a>
 			</p>
 		</div>

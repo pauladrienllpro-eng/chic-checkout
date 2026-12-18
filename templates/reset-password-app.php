@@ -76,7 +76,7 @@ echo esc_url( $chic_checkout_shop_url );
 						<path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 					</svg>
 					<?php 
-esc_html_e( 'Retour à la boutique', 'chic-checkout' );
+esc_html_e( 'Back to the shop', 'chic-checkout' );
 ?>
 				</a>
 
@@ -116,13 +116,13 @@ if ( 'reset' === $chic_checkout_state ) {
 							<svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
 						</span>
 						<h1><?php 
-    esc_html_e( 'Choisissez un nouveau mot de passe', 'chic-checkout' );
+    esc_html_e( 'Choose a new password', 'chic-checkout' );
     ?></h1>
 						<p>
 							<?php 
     printf( 
-        /* translators: %s: adresse e-mail du compte. */
-        esc_html__( 'Pour le compte %s.', 'chic-checkout' ),
+        /* translators: %s: account email address. */
+        esc_html__( 'For the account %s.', 'chic-checkout' ),
         '<strong>' . esc_html( $chic_checkout_page->user()->user_email ) . '</strong>'
      );
     ?>
@@ -132,7 +132,7 @@ if ( 'reset' === $chic_checkout_state ) {
     wp_nonce_field( Reset_Password::NONCE_RESET, '_chic_nonce' );
     ?>
 							<label for="chic-new-password"><?php 
-    esc_html_e( 'Nouveau mot de passe', 'chic-checkout' );
+    esc_html_e( 'New password', 'chic-checkout' );
     ?></label>
 							<div class="chic-reset__password">
 								<input id="chic-new-password" type="password" name="chic_new_password" autocomplete="new-password" required
@@ -147,13 +147,13 @@ if ( 'reset' === $chic_checkout_state ) {
     ?> autofocus />
 								<button type="button" class="chic-reset__toggle" data-chic-reset-toggle
 									aria-label="<?php 
-    esc_attr_e( 'Afficher le mot de passe', 'chic-checkout' );
+    esc_attr_e( 'Show password', 'chic-checkout' );
     ?>"
 									data-label-show="<?php 
-    esc_attr_e( 'Afficher le mot de passe', 'chic-checkout' );
+    esc_attr_e( 'Show password', 'chic-checkout' );
     ?>"
 									data-label-hide="<?php 
-    esc_attr_e( 'Masquer le mot de passe', 'chic-checkout' );
+    esc_attr_e( 'Hide password', 'chic-checkout' );
     ?>">
 									<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
 								</button>
@@ -183,7 +183,7 @@ if ( 'reset' === $chic_checkout_state ) {
     }
     ?>
 							<button type="submit" class="chic-thankyou-hero__cta"><?php 
-    esc_html_e( 'Enregistrer et me connecter', 'chic-checkout' );
+    esc_html_e( 'Save and sign me in', 'chic-checkout' );
     ?></button>
 						</form>
 
@@ -195,15 +195,15 @@ if ( 'reset' === $chic_checkout_state ) {
 							<svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</span>
 						<h1><?php 
-    esc_html_e( 'Vérifiez votre boîte mail', 'chic-checkout' );
+    esc_html_e( 'Check your inbox', 'chic-checkout' );
     ?></h1>
 						<p><?php 
-    esc_html_e( 'Si un compte existe pour cet e-mail, un lien pour réinitialiser votre mot de passe vient de vous être envoyé. Pensez à regarder dans vos spams.', 'chic-checkout' );
+    esc_html_e( 'If an account exists for this email, a link to reset your password has just been sent to you. Remember to check your spam folder.', 'chic-checkout' );
     ?></p>
 						<a class="chic-thankyou-hero__cta" href="<?php 
     echo esc_url( $chic_checkout_shop_url );
     ?>"><?php 
-    esc_html_e( 'Retour à la boutique', 'chic-checkout' );
+    esc_html_e( 'Back to the shop', 'chic-checkout' );
     ?></a>
 
 					<?php 
@@ -214,10 +214,10 @@ if ( 'reset' === $chic_checkout_state ) {
 							<svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 						</span>
 						<h1><?php 
-    esc_html_e( 'Mot de passe modifié', 'chic-checkout' );
+    esc_html_e( 'Password changed', 'chic-checkout' );
     ?></h1>
 						<p><?php 
-    esc_html_e( 'C’est tout bon, vous êtes connecté à votre compte.', 'chic-checkout' );
+    esc_html_e( 'All set, you are signed in to your account.', 'chic-checkout' );
     ?></p>
 						<?php 
     if ( $chic_checkout_has_cart ) {
@@ -225,7 +225,7 @@ if ( 'reset' === $chic_checkout_state ) {
 							<a class="chic-thankyou-hero__cta" href="<?php 
         echo esc_url( wc_get_checkout_url() );
         ?>"><?php 
-        esc_html_e( 'Reprendre ma commande', 'chic-checkout' );
+        esc_html_e( 'Resume my order', 'chic-checkout' );
         ?></a>
 						<?php 
     } else {
@@ -233,7 +233,7 @@ if ( 'reset' === $chic_checkout_state ) {
 							<a class="chic-thankyou-hero__cta" href="<?php 
         echo esc_url( $chic_checkout_shop_url );
         ?>"><?php 
-        esc_html_e( 'Continuer mes achats', 'chic-checkout' );
+        esc_html_e( 'Continue shopping', 'chic-checkout' );
         ?></a>
 						<?php 
     }
@@ -241,7 +241,7 @@ if ( 'reset' === $chic_checkout_state ) {
 						<a class="chic-reset__secondary" href="<?php 
     echo esc_url( wc_get_page_permalink( 'myaccount' ) );
     ?>"><?php 
-    esc_html_e( 'Voir mon compte', 'chic-checkout' );
+    esc_html_e( 'View my account', 'chic-checkout' );
     ?></a>
 
 					<?php 
@@ -255,19 +255,19 @@ if ( 'reset' === $chic_checkout_state ) {
     if ( 'invalid' === $chic_checkout_state ) {
         ?>
 							<h1><?php 
-        esc_html_e( 'Ce lien a expiré', 'chic-checkout' );
+        esc_html_e( 'This link has expired', 'chic-checkout' );
         ?></h1>
 							<p><?php 
-        esc_html_e( 'Il a peut-être déjà été utilisé. Saisissez votre e-mail pour en recevoir un nouveau.', 'chic-checkout' );
+        esc_html_e( 'It may have already been used. Enter your email to receive a new one.', 'chic-checkout' );
         ?></p>
 						<?php 
     } else {
         ?>
 							<h1><?php 
-        esc_html_e( 'Mot de passe oublié ?', 'chic-checkout' );
+        esc_html_e( 'Forgot your password?', 'chic-checkout' );
         ?></h1>
 							<p><?php 
-        esc_html_e( 'Saisissez votre e-mail, nous vous envoyons un lien pour en choisir un nouveau.', 'chic-checkout' );
+        esc_html_e( 'Enter your email and we will send you a link to choose a new one.', 'chic-checkout' );
         ?></p>
 						<?php 
     }
@@ -286,7 +286,7 @@ if ( $chic_checkout_request_form ) {
     wp_nonce_field( Reset_Password::NONCE_REQUEST, '_chic_nonce' );
     ?>
 							<label for="chic-lost-password-email"><?php 
-    esc_html_e( 'Adresse e-mail', 'chic-checkout' );
+    esc_html_e( 'Email address', 'chic-checkout' );
     ?></label>
 							<input id="chic-lost-password-email" type="email" name="chic_lost_password_email" autocomplete="email" required
 								<?php 
@@ -302,7 +302,7 @@ if ( $chic_checkout_request_form ) {
     }
     ?>
 							<button type="submit" class="chic-thankyou-hero__cta"><?php 
-    esc_html_e( 'Recevoir le lien', 'chic-checkout' );
+    esc_html_e( 'Get the link', 'chic-checkout' );
     ?></button>
 						</form>
 					<?php 

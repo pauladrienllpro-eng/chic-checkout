@@ -28,32 +28,32 @@ class Polylang_Strings {
      */
     public static function fields() : array {
         $fields = array(
-            'back_label'                   => __( 'Bouton retour panier', 'chic-checkout' ),
-            'logo_text'                    => __( 'Texte du logo', 'chic-checkout' ),
-            'order_summary_label'          => __( 'Titre du récapitulatif de commande', 'chic-checkout' ),
-            'step_name_1'                  => __( "Nom de l'étape 1", 'chic-checkout' ),
-            'step_name_2'                  => __( "Nom de l'étape 2", 'chic-checkout' ),
-            'step_name_3'                  => __( "Nom de l'étape 3", 'chic-checkout' ),
-            'free_shipping_label'          => __( 'Libellé livraison offerte', 'chic-checkout' ),
-            'cta_login_email_label'        => __( 'Bouton - Connexion (email)', 'chic-checkout' ),
-            'cta_login_password_label'     => __( 'Bouton - Connexion (mot de passe)', 'chic-checkout' ),
-            'cta_login_guest_label'        => __( 'Bouton - Continuer en invité', 'chic-checkout' ),
-            'cta_login_register_label'     => __( 'Bouton - Créer mon compte', 'chic-checkout' ),
-            'cta_shipping_address_label'   => __( 'Bouton - Adresse de livraison', 'chic-checkout' ),
-            'cta_shipping_method_label'    => __( 'Bouton - Mode de livraison', 'chic-checkout' ),
-            'cta_billing_label'            => __( 'Bouton - Facturation', 'chic-checkout' ),
-            'cta_payment_label'            => __( 'Bouton - Paiement', 'chic-checkout' ),
-            'terms_checkbox_label'         => __( 'Texte de la case à cocher CGV', 'chic-checkout' ),
-            'login_intro_title'            => __( "Titre de l'étape connexion", 'chic-checkout' ),
-            'login_intro_text'             => __( "Texte de l'étape connexion", 'chic-checkout' ),
-            'contact_label'                => __( 'Libellé du bouton contact', 'chic-checkout' ),
-            'contact_popup_title'          => __( 'Titre de la popin de contact', 'chic-checkout' ),
-            'contact_popup_text'           => __( 'Texte de la popin de contact', 'chic-checkout' ),
-            'footer_contrast_toggle_label' => __( 'Libellé du toggle de contraste', 'chic-checkout' ),
-            'thankyou_intro_text'          => __( "Texte d'introduction (page de confirmation)", 'chic-checkout' ),
-            'thankyou_back_label'          => __( 'Bouton retour (page de confirmation)', 'chic-checkout' ),
-            'cart_back_label'              => __( 'Bouton retour (panier)', 'chic-checkout' ),
-            'empty_cart_text'              => __( 'Texte du panier vide', 'chic-checkout' ),
+            'back_label'                   => __( 'Back to cart button', 'chic-checkout' ),
+            'logo_text'                    => __( 'Logo text', 'chic-checkout' ),
+            'order_summary_label'          => __( 'Order summary title', 'chic-checkout' ),
+            'step_name_1'                  => __( 'Step 1 name', 'chic-checkout' ),
+            'step_name_2'                  => __( 'Step 2 name', 'chic-checkout' ),
+            'step_name_3'                  => __( 'Step 3 name', 'chic-checkout' ),
+            'free_shipping_label'          => __( 'Free shipping label', 'chic-checkout' ),
+            'cta_login_email_label'        => __( 'Button - Sign in (email)', 'chic-checkout' ),
+            'cta_login_password_label'     => __( 'Button - Sign in (password)', 'chic-checkout' ),
+            'cta_login_guest_label'        => __( 'Button - Continue as guest', 'chic-checkout' ),
+            'cta_login_register_label'     => __( 'Button - Create my account', 'chic-checkout' ),
+            'cta_shipping_address_label'   => __( 'Button - Shipping address', 'chic-checkout' ),
+            'cta_shipping_method_label'    => __( 'Button - Shipping method', 'chic-checkout' ),
+            'cta_billing_label'            => __( 'Button - Billing', 'chic-checkout' ),
+            'cta_payment_label'            => __( 'Button - Payment', 'chic-checkout' ),
+            'terms_checkbox_label'         => __( 'Terms and conditions checkbox text', 'chic-checkout' ),
+            'login_intro_title'            => __( 'Sign-in step title', 'chic-checkout' ),
+            'login_intro_text'             => __( 'Sign-in step text', 'chic-checkout' ),
+            'contact_label'                => __( 'Contact button label', 'chic-checkout' ),
+            'contact_popup_title'          => __( 'Contact popup title', 'chic-checkout' ),
+            'contact_popup_text'           => __( 'Contact popup text', 'chic-checkout' ),
+            'footer_contrast_toggle_label' => __( 'Contrast toggle label', 'chic-checkout' ),
+            'thankyou_intro_text'          => __( 'Intro text (confirmation page)', 'chic-checkout' ),
+            'thankyou_back_label'          => __( 'Back button (confirmation page)', 'chic-checkout' ),
+            'cart_back_label'              => __( 'Back button (cart)', 'chic-checkout' ),
+            'empty_cart_text'              => __( 'Empty cart text', 'chic-checkout' ),
         );
         return $fields;
     }
@@ -83,19 +83,19 @@ class Polylang_Strings {
         foreach ( $settings['footer_links'] as $index => $row ) {
             self::register( sprintf( 
                 /* translators: %d: row number */
-                __( 'Footer - Lien %d - Libellé', 'chic-checkout' ),
+                __( 'Footer - Link %d - Label', 'chic-checkout' ),
                 $index + 1
              ), (string) ($row['label'] ?? '') );
         }
         foreach ( $settings['reassurance_items'] as $index => $row ) {
             self::register( sprintf( 
                 /* translators: %d: row number */
-                __( 'Réassurance - Bloc %d - Titre', 'chic-checkout' ),
+                __( 'Reassurance - Block %d - Title', 'chic-checkout' ),
                 $index + 1
              ), (string) ($row['title'] ?? '') );
             self::register( sprintf( 
                 /* translators: %d: row number */
-                __( 'Réassurance - Bloc %d - Texte', 'chic-checkout' ),
+                __( 'Reassurance - Block %d - Text', 'chic-checkout' ),
                 $index + 1
              ), (string) ($row['text'] ?? '') );
         }

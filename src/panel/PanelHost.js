@@ -37,14 +37,14 @@ function PanelLoading() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
-  return /* @__PURE__ */ jsxs("aside", { className: "chic-cart-panel__panel", role: "dialog", "aria-modal": "true", "aria-label": __("Votre panier"), "aria-busy": "true", children: [
+  return /* @__PURE__ */ jsxs("aside", { className: "chic-cart-panel__panel", role: "dialog", "aria-modal": "true", "aria-label": __("Your cart"), "aria-busy": "true", children: [
     /* @__PURE__ */ jsxs("header", { className: "chic-cart-panel__head", children: [
-      /* @__PURE__ */ jsx("h2", { className: "chic-cart-panel__title", children: __("Votre panier") }),
-      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cart-panel__icon-btn", onClick: closePanel, "aria-label": __("Fermer le panier"), children: /* @__PURE__ */ jsx(CloseIcon, {}) })
+      /* @__PURE__ */ jsx("h2", { className: "chic-cart-panel__title", children: __("Your cart") }),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cart-panel__icon-btn", onClick: closePanel, "aria-label": __("Close the cart"), children: /* @__PURE__ */ jsx(CloseIcon, {}) })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "chic-cart-panel__loading", role: "status", children: [
       /* @__PURE__ */ jsx("span", { className: "chic-cart-panel__spinner", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx("span", { className: "chic-sr-only", children: __("Chargement du panier") })
+      /* @__PURE__ */ jsx("span", { className: "chic-sr-only", children: __("Loading the cart") })
     ] })
   ] });
 }

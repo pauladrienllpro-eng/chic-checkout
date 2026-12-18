@@ -24,14 +24,14 @@ class ErrorBoundary extends Component {
       return this.props.children;
     }
     return /* @__PURE__ */ jsx("div", { className: "chic-checkout chic-error-boundary", children: /* @__PURE__ */ jsxs("div", { className: "chic-error-boundary__panel", children: [
-      /* @__PURE__ */ jsx("p", { className: "chic-error-boundary__title", children: __("Une erreur est survenue") }),
+      /* @__PURE__ */ jsx("p", { className: "chic-error-boundary__title", children: __("An error occurred") }),
       /* @__PURE__ */ jsx("p", { className: "chic-error-boundary__text", children: __(
-        "Le paiement n'a pas pu s'afficher correctement. Rechargez la page pour réessayer : votre panier est conservé."
+        "The payment could not be displayed correctly. Reload the page to try again: your cart is saved."
       ) }),
       /* @__PURE__ */ jsxs("div", { className: "chic-error-boundary__actions", children: [
-        /* @__PURE__ */ jsx("button", { type: "button", onClick: () => window.location.reload(), children: __("Recharger la page") }),
-        /* @__PURE__ */ jsx("a", { href: classicUrl(), children: __("Continuer avec la version standard") }),
-        /* @__PURE__ */ jsx("a", { href: getConfig()?.backUrl || classicUrl(), children: __("Retour au panier") })
+        /* @__PURE__ */ jsx("button", { type: "button", onClick: () => window.location.reload(), children: __("Reload the page") }),
+        /* @__PURE__ */ jsx("a", { href: classicUrl(), children: __("Continue with the standard version") }),
+        /* @__PURE__ */ jsx("a", { href: getConfig()?.backUrl || classicUrl(), children: __("Back to cart") })
       ] })
     ] }) });
   }

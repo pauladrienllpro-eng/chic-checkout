@@ -283,7 +283,7 @@ class Thankyou_Override {
                         $periods[] = $period->open . ' – ' . $period->close;
                     }
                 }
-                $hours_by_weekday[$opening_hour->weekday] = ( $periods ? implode( ' · ', $periods ) : 'Fermé' );
+                $hours_by_weekday[$opening_hour->weekday] = ( $periods ? implode( ' · ', $periods ) : __( 'Closed', 'chic-checkout' ) );
             }
         }
         $hours = array();

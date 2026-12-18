@@ -40,8 +40,8 @@ final class Stats_Performance {
     public function register_page() : void {
         $this->page_hook = (string) add_submenu_page(
             Settings::PAGE_SLUG,
-            __( 'Performances', 'chic-checkout' ),
-            __( 'Performances', 'chic-checkout' ),
+            __( 'Performance', 'chic-checkout' ),
+            __( 'Performance', 'chic-checkout' ),
             'manage_woocommerce',
             self::PAGE_SLUG,
             array($this, 'render')
@@ -99,17 +99,17 @@ final class Stats_Performance {
         $checkout = max( 0, $paid - self::express_orders( $c ) );
         return array(
             'orders'              => array(
-                'label' => __( 'Commandes payées', 'chic-checkout' ),
+                'label' => __( 'Paid orders', 'chic-checkout' ),
                 'kind'  => 'count',
                 'value' => $paid,
             ),
             'cart_to_order'       => array(
-                'label' => __( 'Finalisation du panier (panier → commande)', 'chic-checkout' ),
+                'label' => __( 'Cart completion (cart → order)', 'chic-checkout' ),
                 'kind'  => 'rate',
                 'value' => self::ratio( $paid, (float) ($c['cart_viewed'] ?? 0) ),
             ),
             'checkout_completion' => array(
-                'label' => __( 'Finalisation du checkout', 'chic-checkout' ),
+                'label' => __( 'Checkout completion', 'chic-checkout' ),
                 'kind'  => 'rate',
                 'value' => self::ratio( $checkout, (float) ($c['checkout_started'] ?? 0) ),
             ),
@@ -119,10 +119,10 @@ final class Stats_Performance {
     /** Explications communes aux deux versions (bulles « i »). */
     private static function free_explanations() : array {
         return array(
-            'orders'              => __( 'Nombre de commandes réellement payées sur la période, quel que soit le moyen de paiement.', 'chic-checkout' ),
-            'cart_to_order'       => __( 'Sur 100 visiteurs qui ouvrent leur panier, combien finissent par payer leur commande. C’est l’indicateur le plus global de votre tunnel de vente : plus il est haut, mieux c’est.', 'chic-checkout' ),
-            'checkout_completion' => __( 'Parmi les personnes qui arrivent sur la page de commande (le checkout), la part qui achète réellement. Exemple : 100 personnes arrivent sur le checkout, 45 paient, le taux est de 45 %. Les paiements express depuis le panier ne sont pas comptés ici.', 'chic-checkout' ),
-            'orders_chart'        => __( 'Nombre de commandes payées, jour par jour (ou semaine par semaine sur 12 mois). Survolez la courbe pour voir le détail.', 'chic-checkout' ),
+            'orders'              => __( 'Number of orders actually paid over the period, whatever the payment method.', 'chic-checkout' ),
+            'cart_to_order'       => __( 'Out of 100 visitors who open their cart, how many end up paying for their order. This is the most overall indicator of your sales funnel: the higher, the better.', 'chic-checkout' ),
+            'checkout_completion' => __( 'Among the people who reach the order page (the checkout), the share who actually buy. Example: 100 people reach the checkout, 45 pay, the rate is 45%. Express payments from the cart are not counted here.', 'chic-checkout' ),
+            'orders_chart'        => __( 'Number of paid orders, day by day (or week by week over 12 months). Hover over the curve to see the details.', 'chic-checkout' ),
         );
     }
 
@@ -138,10 +138,10 @@ final class Stats_Performance {
         ?>
 		<header class="chic-perf__header">
 			<h1><?php 
-        esc_html_e( 'Performances du checkout', 'chic-checkout' );
+        esc_html_e( 'Checkout performance', 'chic-checkout' );
         ?></h1>
 			<p class="chic-perf__intro"><?php 
-        esc_html_e( 'Ce qui se passe entre le panier et la commande payée. Cliquez ou survolez les « i » pour savoir ce que mesure chaque chiffre.', 'chic-checkout' );
+        esc_html_e( 'What happens between the cart and the paid order. Click or hover over the “i” icons to find out what each figure measures.', 'chic-checkout' );
         ?></p>
 		</header>
 		<?php 
@@ -154,17 +154,17 @@ final class Stats_Performance {
         Stats_Dashboard::icon( 'chart' );
         ?></span>
 			<h2><?php 
-        esc_html_e( 'Activez les statistiques pour voir vos performances', 'chic-checkout' );
+        esc_html_e( 'Enable statistics to see your performance', 'chic-checkout' );
         ?></h2>
 			<p>
 				<?php 
-        echo esc_html( ( $pro ? __( 'Suivez ici votre conversion panier → commande, l’abandon à chaque étape, votre panier moyen et l’effet de l’upsell et de l’option cadeau, avec des courbes sur la période de votre choix.', 'chic-checkout' ) : __( 'Suivez ici vos commandes payées et le taux de finalisation de votre panier et de votre checkout. Calculées sur votre site, rien n’est envoyé.', 'chic-checkout' ) ) );
+        echo esc_html( ( $pro ? __( 'Track your cart → order conversion here, drop-off at each step, your average order value and the effect of upsells and the gift option, with charts over the period of your choice.', 'chic-checkout' ) : __( 'Track your paid orders here and the completion rate of your cart and checkout. Calculated on your site, nothing is sent.', 'chic-checkout' ) ) );
         ?>
 			</p>
 			<a class="button button-primary" href="<?php 
         echo esc_url( Settings::tab_url( 'stats' ) );
         ?>"><?php 
-        esc_html_e( 'Activer dans Réglages → Statistiques', 'chic-checkout' );
+        esc_html_e( 'Enable in Settings → Statistics', 'chic-checkout' );
         ?></a>
 		</div>
 		<?php 
@@ -209,13 +209,13 @@ final class Stats_Performance {
             Stats_Dashboard::render_chart(
                 array(array(
                     'id'     => 'orders',
-                    'label'  => __( 'Commandes payées', 'chic-checkout' ),
+                    'label'  => __( 'Paid orders', 'chic-checkout' ),
                     'kind'   => 'count',
                     'values' => Stats_Dashboard::buckets( $period, $rows, static fn( $row ) => (float) $row['value'] ),
                     'total'  => Stats_Dashboard::format( 'count', $current['orders']['value'] ),
                 )),
                 $period,
-                __( 'Évolution des commandes', 'chic-checkout' ),
+                __( 'Orders over time', 'chic-checkout' ),
                 $texts['orders_chart']
             );
             ?>

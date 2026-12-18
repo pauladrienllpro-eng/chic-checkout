@@ -79,12 +79,12 @@ final class Stats_Dashboard {
 
 	public static function period_label( string $key ): string {
 		$labels = array(
-			'7'   => __( '7 jours', 'chic-checkout' ),
-			'30'  => __( '30 jours', 'chic-checkout' ),
-			'90'  => __( '90 jours', 'chic-checkout' ),
-			'365' => __( '12 mois', 'chic-checkout' ),
+			'7'   => __( '7 days', 'chic-checkout' ),
+			'30'  => __( '30 days', 'chic-checkout' ),
+			'90'  => __( '90 days', 'chic-checkout' ),
+			'365' => __( '12 months', 'chic-checkout' ),
 		);
-		return $labels[ $key ] ?? __( 'Personnalisée', 'chic-checkout' );
+		return $labels[ $key ] ?? __( 'Custom', 'chic-checkout' );
 	}
 
 	/**
@@ -96,29 +96,29 @@ final class Stats_Dashboard {
 		$base = array_merge( array( 'page' => $page_slug ), $keep );
 		?>
 		<div class="chic-perf__period">
-			<nav class="chic-seg" aria-label="<?php esc_attr_e( 'Période', 'chic-checkout' ); ?>">
+			<nav class="chic-seg" aria-label="<?php esc_attr_e( 'Period', 'chic-checkout' ); ?>">
 				<?php foreach ( self::PERIODS as $days ) : ?>
 					<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'chic-period' => $days ) ), admin_url( 'admin.php' ) ) ); ?>"
 						<?php echo (string) $days === $period['key'] ? 'aria-current="page"' : ''; ?>><?php echo esc_html( self::period_label( (string) $days ) ); ?></a>
 				<?php endforeach; ?>
 			</nav>
 			<details class="chic-perf__custom" <?php echo 'custom' === $period['key'] ? 'open' : ''; ?>>
-				<summary><?php self::icon( 'calendar' ); ?><?php esc_html_e( 'Dates personnalisées', 'chic-checkout' ); ?></summary>
+				<summary><?php self::icon( 'calendar' ); ?><?php esc_html_e( 'Custom dates', 'chic-checkout' ); ?></summary>
 				<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
 					<?php foreach ( $base as $name => $value ) : ?>
 						<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 					<?php endforeach; ?>
-					<label><?php esc_html_e( 'Du', 'chic-checkout' ); ?> <input type="date" name="chic-from" value="<?php echo esc_attr( $period['from'] ); ?>" max="<?php echo esc_attr( $period['to'] ); ?>" required></label>
-					<label><?php esc_html_e( 'au', 'chic-checkout' ); ?> <input type="date" name="chic-to" value="<?php echo esc_attr( $period['to'] ); ?>" required></label>
-					<button type="submit" class="button"><?php esc_html_e( 'Afficher', 'chic-checkout' ); ?></button>
+					<label><?php echo esc_html_x( 'From', 'date range', 'chic-checkout' ); ?> <input type="date" name="chic-from" value="<?php echo esc_attr( $period['from'] ); ?>" max="<?php echo esc_attr( $period['to'] ); ?>" required></label>
+					<label><?php echo esc_html_x( 'to', 'date range', 'chic-checkout' ); ?> <input type="date" name="chic-to" value="<?php echo esc_attr( $period['to'] ); ?>" required></label>
+					<button type="submit" class="button"><?php esc_html_e( 'Show', 'chic-checkout' ); ?></button>
 				</form>
 			</details>
 		</div>
 		<p class="chic-perf__dates">
 			<?php
 			printf(
-				/* translators: 1: date de début, 2: date de fin */
-				esc_html__( 'Du %1$s au %2$s, jours complets, calculé sur ce site.', 'chic-checkout' ),
+				/* translators: 1: start date, 2: end date */
+				esc_html__( 'From %1$s to %2$s, full days, calculated on this site.', 'chic-checkout' ),
 				esc_html( date_i18n( get_option( 'date_format' ), strtotime( $period['from'] ) ) ),
 				esc_html( date_i18n( get_option( 'date_format' ), strtotime( $period['to'] ) ) )
 			);
@@ -175,8 +175,8 @@ final class Stats_Dashboard {
 		return array(
 			'text'  => $text,
 			'tone'  => $tone,
-			/* translators: %s: valeur de la période précédente */
-			'title' => sprintf( __( 'Période précédente : %s', 'chic-checkout' ), self::format( $kind, $previous ) ),
+			/* translators: %s: value for the previous period */
+			'title' => sprintf( __( 'Previous period: %s', 'chic-checkout' ), self::format( $kind, $previous ) ),
 		);
 	}
 
@@ -195,8 +195,8 @@ final class Stats_Dashboard {
 				<?php self::icon( 'info' ); ?>
 				<span class="screen-reader-text">
 					<?php
-					/* translators: %s: nom de l'indicateur */
-					echo esc_html( '' !== $label ? sprintf( __( 'Explication : %s', 'chic-checkout' ), $label ) : __( 'Explication', 'chic-checkout' ) );
+					/* translators: %s: indicator name */
+					echo esc_html( '' !== $label ? sprintf( __( 'Explanation: %s', 'chic-checkout' ), $label ) : __( 'Explanation', 'chic-checkout' ) );
 					?>
 				</span>
 			</button>
@@ -231,7 +231,7 @@ final class Stats_Dashboard {
 				<div class="chic-card__delta chic-tone--<?php echo esc_attr( $delta['tone'] ); ?>" title="<?php echo esc_attr( $delta['title'] ); ?>">
 					<?php self::icon( 'flat' === $delta['tone'] ? 'minus' : ( 0 === strpos( $delta['text'], '−' ) ? 'trend-down' : 'trend-up' ) ); ?>
 					<span><?php echo esc_html( $delta['text'] ); ?></span>
-					<span class="chic-card__muted"><?php esc_html_e( 'vs période précédente', 'chic-checkout' ); ?></span>
+					<span class="chic-card__muted"><?php esc_html_e( 'vs previous period', 'chic-checkout' ); ?></span>
 				</div>
 			<?php endif; ?>
 			<?php if ( ! empty( $card['foot'] ) || $verdict ) : ?>
@@ -336,7 +336,7 @@ final class Stats_Dashboard {
 				<div class="chic-chart__pane" role="tabpanel" id="chic-pane-<?php echo esc_attr( $serie['id'] ); ?>" aria-labelledby="chic-tab-<?php echo esc_attr( $serie['id'] ); ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
 					<p class="chic-chart__total">
 						<span class="chic-chart__total-value"><?php echo esc_html( $serie['total'] ); ?></span>
-						<span class="chic-card__muted"><?php echo esc_html( $weekly ? __( 'sur la période, point par semaine', 'chic-checkout' ) : __( 'sur la période, point par jour', 'chic-checkout' ) ); ?></span>
+						<span class="chic-card__muted"><?php echo esc_html( $weekly ? __( 'over the period, one point per week', 'chic-checkout' ) : __( 'over the period, one point per day', 'chic-checkout' ) ); ?></span>
 					</p>
 					<?php self::render_curve( $serie, $weekly ); ?>
 				</div>
@@ -368,8 +368,8 @@ final class Stats_Dashboard {
 			$data[] = array(
 				'x' => round( $point[0] / 10, 2 ),
 				'y' => round( $point[1] / self::CHART_H * 100, 2 ),
-				/* translators: %s: date du premier jour de la semaine */
-				'd' => $weekly ? sprintf( __( 'Semaine du %s', 'chic-checkout' ), $label ) : date_i18n( $fmt, strtotime( $days[ $i ] ) ),
+				/* translators: %s: date of the first day of the week */
+				'd' => $weekly ? sprintf( __( 'Week of %s', 'chic-checkout' ), $label ) : date_i18n( $fmt, strtotime( $days[ $i ] ) ),
 				'v' => self::format( $serie['kind'], $values[ $i ] ),
 			);
 		}

@@ -61,7 +61,7 @@ final class Rate_Limiter {
 		if ( $state['count'] > $limit ) {
 			return new \WP_Error(
 				'chic_rate_limited',
-				__( 'Trop de tentatives. Merci de réessayer dans quelques minutes.', 'chic-checkout' ),
+				__( 'Too many attempts. Please try again in a few minutes.', 'chic-checkout' ),
 				array( 'status' => 429 )
 			);
 		}

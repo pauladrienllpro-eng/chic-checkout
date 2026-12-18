@@ -30,17 +30,17 @@ class Integrations {
      *         WordPress.org (lien d'installation, voir Plugin_Links).
      */
     public static function definitions() : array {
-        $mycred_description = __( 'Paiement en points et solde de points du client sur le panier.', 'chic-checkout' );
+        $mycred_description = __( 'Payment with points and the customer’s points balance on the cart.', 'chic-checkout' );
         $definitions = array(
             'boxtal'        => array(
                 'label'       => __( 'Boxtal Connect', 'chic-checkout' ),
-                'description' => __( "Carte de choix du point relais Boxtal à l'étape Livraison. Désactivée : la carte n'est pas affichée, pensez à désactiver aussi les modes de livraison en point relais Boxtal dans WooCommerce.", 'chic-checkout' ),
+                'description' => __( 'Boxtal pickup point map at the Shipping step. Disabled: the map is not shown; remember to also disable the Boxtal pickup point shipping methods in WooCommerce.', 'chic-checkout' ),
                 'plugin'      => 'Boxtal Connect',
                 'slug'        => 'boxtal-connect',
             ),
             'laposte'       => array(
                 'label'       => __( 'La Poste Pro Expéditions', 'chic-checkout' ),
-                'description' => __( "Carte de choix du point relais La Poste à l'étape Livraison. Désactivée : la carte n'est pas affichée, pensez à désactiver aussi les modes de livraison en point relais La Poste dans WooCommerce.", 'chic-checkout' ),
+                'description' => __( 'La Poste pickup point map at the Shipping step. Disabled: the map is not shown; remember to also disable the La Poste pickup point shipping methods in WooCommerce.', 'chic-checkout' ),
                 'plugin'      => 'La Poste Pro Expéditions',
                 'slug'        => 'la-poste-pro-expeditions-woocommerce',
             ),
@@ -52,18 +52,18 @@ class Integrations {
             ),
             'bookacti'      => array(
                 'label'       => __( 'Booking Activities', 'chic-checkout' ),
-                'description' => __( 'Compte à rebours avant expiration des réservations dans le panier.', 'chic-checkout' ),
+                'description' => __( 'Countdown before bookings in the cart expire.', 'chic-checkout' ),
                 'plugin'      => 'Booking Activities',
                 'slug'        => 'booking-activities',
             ),
             'google_places' => array(
                 'label'       => __( 'Google Places', 'chic-checkout' ),
-                'description' => __( "Autocomplétion d'adresse à l'étape Livraison (formulaire progressif). Clé API à renseigner dans l'onglet Livraison.", 'chic-checkout' ),
+                'description' => __( 'Address autocomplete at the Shipping step (progressive form). API key to enter in the Shipping tab.', 'chic-checkout' ),
                 'plugin'      => '',
             ),
             'ga4'           => array(
                 'label'       => __( 'Google Analytics 4', 'chic-checkout' ),
-                'description' => __( "Événements du tunnel de commande envoyés à GA4 / Google Tag Manager. Options dans l'onglet Tracking.", 'chic-checkout' ),
+                'description' => __( 'Checkout funnel events sent to GA4 / Google Tag Manager. Options in the Tracking tab.', 'chic-checkout' ),
                 'plugin'      => '',
             ),
         );

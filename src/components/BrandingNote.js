@@ -19,7 +19,7 @@ function BrandingNote({ place }) {
       /* @__PURE__ */ jsx("rect", { x: "5", y: "11", width: "14", height: "10", rx: "2", stroke: "currentColor", strokeWidth: "1.8" }),
       /* @__PURE__ */ jsx("path", { d: "M8 11V7a4 4 0 0 1 8 0v4", stroke: "currentColor", strokeWidth: "1.8" })
     ] }),
-    /* @__PURE__ */ jsx("span", { children: __("Paiement sécurisé") }),
+    /* @__PURE__ */ jsx("span", { children: __("Secure payment") }),
     /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
     /* @__PURE__ */ jsx(
       "a",
@@ -27,9 +27,9 @@ function BrandingNote({ place }) {
         href: branding.url,
         target: "_blank",
         rel: "nofollow noopener",
-        "aria-label": __("Checkout par Chic-checkout (nouvel onglet)"),
+        "aria-label": __("Checkout by Chic-checkout (new tab)"),
         onClick: () => countBrowser("badge_clicked", ["place", place]),
-        children: __("Checkout par Chic-checkout")
+        children: __("Checkout by Chic-checkout")
       }
     )
   ] });

@@ -92,22 +92,22 @@ final class Plugin_Links {
 		$html   = '';
 
 		if ( 'active' === $status ) {
-			$html .= '<span style="color:#008a20;">● ' . esc_html__( 'Installé et activé', 'chic-checkout' ) . '</span>';
+			$html .= '<span style="color:#008a20;">● ' . esc_html__( 'Installed and active', 'chic-checkout' ) . '</span>';
 		} elseif ( 'inactive' === $status ) {
-			$html .= '<span style="color:#996800;">○ ' . esc_html__( 'Installé, non activé', 'chic-checkout' ) . '</span>';
+			$html .= '<span style="color:#996800;">○ ' . esc_html__( 'Installed, not active', 'chic-checkout' ) . '</span>';
 			if ( current_user_can( 'activate_plugins' ) ) {
 				$url   = wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $file ) ), 'activate-plugin_' . $file );
-				$html .= ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html__( 'Activer', 'chic-checkout' ) . '</a>';
+				$html .= ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html__( 'Activate', 'chic-checkout' ) . '</a>';
 			}
 		} else {
-			$html .= '<span style="color:#787c82;">○ ' . esc_html__( 'Non installé', 'chic-checkout' ) . '</span>';
+			$html .= '<span style="color:#787c82;">○ ' . esc_html__( 'Not installed', 'chic-checkout' ) . '</span>';
 			if ( current_user_can( 'install_plugins' ) ) {
 				$url   = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=' . rawurlencode( $slug ) ), 'install-plugin_' . $slug );
-				$html .= ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html__( 'Installer', 'chic-checkout' ) . '</a>';
+				$html .= ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html__( 'Install', 'chic-checkout' ) . '</a>';
 			}
 		}
 
-		$html .= ' <a href="' . esc_url( $info ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Fiche du plugin', 'chic-checkout' ) . '</a>';
+		$html .= ' <a href="' . esc_url( $info ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin page', 'chic-checkout' ) . '</a>';
 
 		return $html;
 	}

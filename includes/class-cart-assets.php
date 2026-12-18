@@ -81,7 +81,7 @@ class Cart_Assets {
         } else {
             $this->enqueue_build_assets();
         }
-        wp_set_script_translations( self::HANDLE, 'chic-checkout', CHIC_CHECKOUT_DIR . 'languages' );
+        wp_set_script_translations( self::HANDLE, 'chic-checkout', untrailingslashit( Translations::dir() ) );
         Assets::enqueue_shell_styles( true );
         $this->localize_config();
     }
@@ -224,7 +224,7 @@ class Cart_Assets {
             'cartPromoCodeEnabled'        => $settings['cart_promo_code_enabled'],
             'account'                     => $this->resolve_account(),
             'login'                       => array(
-                'introTitle'          => ( Polylang_Strings::translate( $settings['login_intro_title'] ) ?: __( 'Identification', 'chic-checkout' ) ),
+                'introTitle'          => ( Polylang_Strings::translate( $settings['login_intro_title'] ) ?: __( 'Sign-in', 'chic-checkout' ) ),
                 'registrationEnabled' => Auth_Api::registration_enabled(),
                 'ctaLabels'           => array(
                     'loginEmail'    => Polylang_Strings::translate( $settings['cta_login_email_label'] ),
@@ -318,7 +318,7 @@ class Cart_Assets {
                 'description' => html_entity_decode( wp_strip_all_tags( $display_product->get_short_description() ), ENT_QUOTES, 'UTF-8' ),
                 'image'       => ( wp_get_attachment_image_url( ( $product->get_image_id() ?: $display_product->get_image_id() ), $image_size ) ?: wc_placeholder_img_src( $image_size ) ),
                 'url'         => (string) get_permalink( $display_product->get_id() ),
-                'price'       => ( $price_numeric > 0 ? html_entity_decode( wp_strip_all_tags( wc_price( $price_numeric ) ), ENT_QUOTES, 'UTF-8' ) : __( 'Offert', 'chic-checkout' ) ),
+                'price'       => ( $price_numeric > 0 ? html_entity_decode( wp_strip_all_tags( wc_price( $price_numeric ) ), ENT_QUOTES, 'UTF-8' ) : __( 'Free', 'chic-checkout' ) ),
             );
         }
         return $products;

@@ -34,7 +34,7 @@ function OrderSummary({
       ).join(", ") })
     ] }),
     /* @__PURE__ */ jsxs("span", { className: "chic-order-summary__item-qty", children: [
-      __("Qté :"),
+      __("Qty:"),
       " ",
       item.quantity
     ] }),
@@ -53,7 +53,7 @@ function OrderSummary({
   const totalRow = /* @__PURE__ */ jsxs(Fragment, { children: [
     hasTotalsRows && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals", children: [
       showTaxBreakdown && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
-        /* @__PURE__ */ jsx("span", { children: __("Sous-total") }),
+        /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
         /* @__PURE__ */ jsx("span", { children: formatMoney(cart.totals.total_items, cart.totals) })
       ] }),
       cart.coupons.map((coupon) => /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row chic-order-summary__totals-row--coupon", children: [
@@ -68,7 +68,7 @@ function OrderSummary({
         /* @__PURE__ */ jsx("span", { children: formatMoney(displayedTax, cart.totals) })
       ] }),
       showShipping && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
-        /* @__PURE__ */ jsx("span", { children: __("Livraison") }),
+        /* @__PURE__ */ jsx("span", { children: __("Shipping") }),
         /* @__PURE__ */ jsx("span", { children: shippingIsFree ? freeShippingLabel : formatMoney(cart.totals.total_shipping, cart.totals) })
       ] })
     ] }),

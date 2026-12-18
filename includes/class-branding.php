@@ -91,9 +91,9 @@ final class Branding {
 			<a href="<?php 
         echo esc_url( self::url( 'confirmation' ) );
         ?>" target="_blank" rel="nofollow noopener" aria-label="<?php 
-        esc_attr_e( 'Checkout par Chic-checkout (nouvel onglet)', 'chic-checkout' );
+        esc_attr_e( 'Checkout by Chic-checkout (new tab)', 'chic-checkout' );
         ?>"><?php 
-        esc_html_e( 'Checkout par Chic-checkout', 'chic-checkout' );
+        esc_html_e( 'Checkout by Chic-checkout', 'chic-checkout' );
         ?></a>
 		</p>
 		<?php 
@@ -128,7 +128,7 @@ final class Branding {
         register_setting( Settings::PAGE_SLUG, self::OPTION_KEY, array($this, 'sanitize') );
         add_settings_field(
             'branding_show',
-            __( 'Mention Chic-checkout', 'chic-checkout' ),
+            __( 'Chic-checkout credit', 'chic-checkout' ),
             array($this, 'render_show_field'),
             Settings::PAGE_SLUG . '_thankyou',
             'chic_tab_thankyou'
@@ -157,11 +157,11 @@ final class Branding {
         checked( $settings['show'] );
         ?> />
 			<?php 
-        esc_html_e( 'Afficher la mention « Checkout par Chic-checkout »', 'chic-checkout' );
+        esc_html_e( 'Show the “Checkout by Chic-checkout” credit', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description"><?php 
-        esc_html_e( 'Facultative. Un petit lien vers Chic-checkout sur la page de confirmation et sous le bouton de paiement, pour faire connaître l’extension. Jamais dans les e-mails ni à côté des moyens de paiement.', 'chic-checkout' );
+        esc_html_e( 'Optional. A small link to Chic-checkout on the confirmation page and below the payment button, to help spread the word about the plugin. Never in emails or next to the payment methods.', 'chic-checkout' );
         ?></p>
 		<?php 
     }

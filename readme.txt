@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Chic-checkout replaces the WooCommerce cart, checkout and order confirmation pag
 * Polylang translation of the texts entered in the settings.
 * Compatible with WooCommerce High-Performance Order Storage (HPOS). Requires WooCommerce 6.4 or later.
 
-The plugin interface is in French.
+The plugin interface, in the admin and on the storefront, is available in English and French. The interface follows the site language (or the user's language in the admin); other languages can be added through translate.wordpress.org or a translation plugin such as Loco Translate.
 
 = Source code =
 
@@ -114,6 +114,11 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.19.0 =
+* New: the plugin is now available in English. The admin and the storefront (cart, side panel, checkout, confirmation) follow the site language: English, or French with the bundled translation. Other languages can be added through translate.wordpress.org or a translation plugin.
+* Texts entered in the settings are unchanged and can still be translated with Polylang.
+* Pro: custom texts (Texts tab) keep working; existing rows are converted automatically.
 
 = 1.18.0 =
 * New: side cart panel. The cart opens in a side panel without leaving the page, from the theme's cart icon or after adding to cart. Style, backdrop, width, item tiles and recommended products (carousel below, or a left column with large photos on desktop) are set in Cart → General. The cart page is then no longer shown: its address leads back to the shop with the panel open.

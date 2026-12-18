@@ -11,7 +11,7 @@ import { useScrollIntoViewOnChange } from "../hooks/useScrollIntoViewOnChange.js
 import { ButtonSpinner } from "../components/ButtonSpinner.js";
 import { BrandingNote } from "../components/BrandingNote.js";
 import { ProcessingOverlay } from "../components/ProcessingOverlay.js";
-import { __ } from "../lib/i18n.js";
+import { __, _x } from "../lib/i18n.js";
 import { trackPurchase, trackAddPaymentInfo } from "../lib/ga4.js";
 import { checkoutCompleted, reportPaymentFailure } from "../lib/stats.js";
 import { resolveDefaultCountry } from "../lib/country.js";
@@ -270,7 +270,7 @@ function PaymentStep({
     }
     const clientId = paymentMethods.find((gateway) => isPaypalGatewayId(gateway.id))?.config?.clientId;
     if (!clientId) {
-      setServerError(__("PayPal n'est pas configuré correctement, merci de contacter le site."));
+      setServerError(__("PayPal is not configured correctly, please contact the site."));
       return;
     }
     let cancelled = false;
@@ -286,7 +286,7 @@ function PaymentStep({
           try {
             const result = await submitPaypalCheckout(orderId, confirmedBillingAddress, buildShippingAddress());
             if (result.result !== "success" || !result.redirect) {
-              const message = paypalErrorMessage(result.messages, __("Le paiement n'a pas pu être finalisé, merci de réessayer."));
+              const message = paypalErrorMessage(result.messages, __("The payment could not be completed, please try again."));
               reportPaymentFailure(method, void 0, message);
               setServerError(message);
               setSubmitting(false);
@@ -303,19 +303,19 @@ function PaymentStep({
             await resyncPersonalAddress();
             window.location.href = redirect;
           } catch (error) {
-            setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+            setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
             setSubmitting(false);
           }
         },
         onError: (error) => {
           reportPaymentFailure(method, void 0, error instanceof Error ? error.message : "");
-          setServerError(error instanceof Error ? error.message : __("Paiement PayPal impossible, merci de réessayer."));
+          setServerError(error instanceof Error ? error.message : __("PayPal payment failed, please try again."));
           setSubmitting(false);
         }
       });
     }).catch(() => {
       if (!cancelled) {
-        setServerError(__("PayPal n'a pas pu être chargé, merci de réessayer."));
+        setServerError(__("PayPal could not be loaded, please try again."));
       }
     });
     return () => {
@@ -383,7 +383,7 @@ function PaymentStep({
       setConfirmedBillingAddress(billingAddress);
       setSubStep("payment");
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -425,7 +425,7 @@ function PaymentStep({
       });
       const redirect = response.payment_result?.redirect_url || response.payment_result?.payment_details?.find((detail) => detail.key === "redirect")?.value;
       if (!redirect) {
-        setServerError(__("Le paiement n'a pas pu être finalisé, merci de réessayer."));
+        setServerError(__("The payment could not be completed, please try again."));
         return false;
       }
       const nextAction = parseStripeNextAction(redirect);
@@ -437,7 +437,7 @@ function PaymentStep({
         return true;
       }
       if (!stripeRef.current) {
-        setServerError(__("Le formulaire de carte n'est pas encore prêt, merci de patienter puis réessayer."));
+        setServerError(__("The card form is not ready yet, please wait and try again."));
         return false;
       }
       let returnUrlBase = nextAction.return_url;
@@ -456,13 +456,13 @@ function PaymentStep({
       });
       if (confirmResult.error) {
         reportPaymentFailure(method, confirmResult.error.code, confirmResult.error.message);
-        setServerError(paymentErrorMessage(confirmResult.error, __("Le paiement a échoué, merci de réessayer.")));
+        setServerError(paymentErrorMessage(confirmResult.error, __("The payment failed, please try again.")));
         return false;
       }
       const intent = "paymentIntent" in confirmResult ? confirmResult.paymentIntent : confirmResult.setupIntent;
       if (!intent || STRIPE_UNFINISHED_STATUSES.includes(intent.status)) {
         reportPaymentFailure(method, "payment_cancelled");
-        setServerError(__("Le paiement a été annulé ou refusé, merci de réessayer."));
+        setServerError(__("The payment was cancelled or declined, please try again."));
         return false;
       }
       let target = nextAction.order_received_url || returnUrlBase;
@@ -485,7 +485,7 @@ function PaymentStep({
       window.location.href = target;
       return true;
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
       return false;
     }
   }
@@ -499,7 +499,7 @@ function PaymentStep({
     try {
       await submitPayment();
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
       setSubmitting(false);
     }
   }
@@ -507,7 +507,7 @@ function PaymentStep({
     const paymentData = [];
     if (isCardSelected) {
       if (!stripeRef.current || !cardNumberRef.current) {
-        setServerError(__("Le formulaire de carte n'est pas encore prêt, merci de patienter puis réessayer."));
+        setServerError(__("The card form is not ready yet, please wait and try again."));
         setSubmitting(false);
         return;
       }
@@ -516,7 +516,7 @@ function PaymentStep({
         card: cardNumberRef.current
       });
       if (error || !paymentMethod) {
-        setCardNumberError(paymentErrorMessage(error, __("Carte refusée, merci de vérifier les informations saisies.")));
+        setCardNumberError(paymentErrorMessage(error, __("Card declined, please check the details entered.")));
         setSubmitting(false);
         return;
       }
@@ -524,7 +524,7 @@ function PaymentStep({
     }
     if (localPaymentType) {
       if (!stripeRef.current || !localPaymentElementsRef.current) {
-        setServerError(__("Le moyen de paiement n'est pas encore prêt, merci de patienter puis réessayer."));
+        setServerError(__("The payment method is not ready yet, please wait and try again."));
         setSubmitting(false);
         return;
       }
@@ -547,7 +547,7 @@ function PaymentStep({
         }
       );
       if (error || !paymentMethod) {
-        setServerError(paymentErrorMessage(error, __("Le paiement a été refusé, merci de réessayer.")));
+        setServerError(paymentErrorMessage(error, __("The payment was declined, please try again.")));
         setSubmitting(false);
         return;
       }
@@ -565,10 +565,10 @@ function PaymentStep({
   const termsLabelAfter = termsLabelMatch ? termsLabelMatch[3] : "";
   if (subStep === "payment" && confirmedBillingAddress) {
     return /* @__PURE__ */ jsxs("form", { ref: stepRootRef, className: "chic-step", onSubmit: handlePaymentSubmit, children: [
-      submitting && /* @__PURE__ */ jsx(ProcessingOverlay, { label: __("Paiement en cours…") }),
+      submitting && /* @__PURE__ */ jsx(ProcessingOverlay, { label: __("Payment in progress…") }),
       /* @__PURE__ */ jsx("h2", { children: stepName }),
       /* @__PURE__ */ jsxs("div", { className: "chic-shipping-address-summary", children: [
-        /* @__PURE__ */ jsx("h3", { children: __("Adresse de facturation") }),
+        /* @__PURE__ */ jsx("h3", { children: __("Billing address") }),
         /* @__PURE__ */ jsx(
           "button",
           {
@@ -576,7 +576,7 @@ function PaymentStep({
             className: "chic-shipping-address-summary__change",
             onClick: handleChangeBillingAddress,
             disabled: submitting,
-            children: __("Changer d'adresse")
+            children: __("Change address")
           }
         )
       ] }),
@@ -597,7 +597,7 @@ function PaymentStep({
         ] }),
         confirmedBillingAddress.phone && /* @__PURE__ */ jsx("span", { children: confirmedBillingAddress.phone })
       ] }),
-      /* @__PURE__ */ jsx("h3", { className: "chic-shipping-methods-title", children: __("Sélectionnez un mode de paiement") }),
+      /* @__PURE__ */ jsx("h3", { className: "chic-shipping-methods-title", children: __("Select a payment method") }),
       paymentMethods.length > 0 ? /* @__PURE__ */ jsx("div", { className: "chic-payment-methods", children: paymentMethods.map((gateway) => {
         const isAvailable = gateway.available !== false;
         const isSelected = isAvailable && method === gateway.id;
@@ -641,14 +641,14 @@ function PaymentStep({
                 )
               ] }),
               isMycred && mycredRemaining !== null && isAvailable && /* @__PURE__ */ jsx("div", { className: "chic-mycred-info", children: /* @__PURE__ */ jsxs("p", { children: [
-                __("Solde restant après commande"),
+                __("Balance remaining after order"),
                 " ",
                 /* @__PURE__ */ jsx("strong", { children: mycredRemaining })
               ] }) }),
-              isMycred && !isAvailable && /* @__PURE__ */ jsx("div", { className: "chic-mycred-info chic-mycred-info--unavailable", children: /* @__PURE__ */ jsx("p", { children: __("Cette méthode de paiement n'est pas utilisable sur cette commande car votre solde est insuffisant.") }) }),
+              isMycred && !isAvailable && /* @__PURE__ */ jsx("div", { className: "chic-mycred-info chic-mycred-info--unavailable", children: /* @__PURE__ */ jsx("p", { children: __("This payment method cannot be used for this order because your balance is insufficient.") }) }),
               isCard && /* @__PURE__ */ jsx("div", { className: `chic-payment-method__form-wrapper ${isSelected ? "is-open" : ""}`, children: /* @__PURE__ */ jsxs("div", { className: "chic-payment-method__form-inner", children: [
                 /* @__PURE__ */ jsxs("label", { children: [
-                  __("Numéro de carte"),
+                  __("Card number"),
                   /* @__PURE__ */ jsx(
                     "div",
                     {
@@ -659,7 +659,7 @@ function PaymentStep({
                   cardNumberError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: cardNumberError })
                 ] }),
                 /* @__PURE__ */ jsxs("label", { children: [
-                  __("Date d'expiration"),
+                  __("Expiry date"),
                   /* @__PURE__ */ jsx(
                     "div",
                     {
@@ -692,7 +692,7 @@ function PaymentStep({
           },
           gateway.id
         );
-      }) }) : /* @__PURE__ */ jsx("p", { className: "chic-shipping-rates-empty", children: loadingMethods ? __("Chargement…") : __("Aucun moyen de paiement disponible.") }),
+      }) }) : /* @__PURE__ */ jsx("p", { className: "chic-shipping-rates-empty", children: loadingMethods ? __("Loading…") : __("No payment method available.") }),
       termsCheckbox.enabled && /* @__PURE__ */ jsxs("div", { className: "chic-terms-checkbox", children: [
         /* @__PURE__ */ jsxs("label", { className: "chic-checkbox-row chic-checkbox-row--wrap", children: [
           /* @__PURE__ */ jsx(
@@ -730,7 +730,7 @@ function PaymentStep({
         ) }) })
       ] }),
       serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-      selectedWallet && walletSupported === false ? /* @__PURE__ */ jsx("p", { className: "chic-apple-pay-hint", children: isApplePaySelected ? __("Apple Pay n'est pas disponible sur cet appareil ou ce navigateur.") : __("Google Pay n'est pas disponible sur cet appareil ou ce navigateur.") }) : selectedWallet && canPay && walletSupported === true ? /* @__PURE__ */ jsx("div", { ref: walletContainerRef, className: "chic-apple-pay-button" }) : isPaypalSelected && canPay ? /* @__PURE__ */ jsx("div", { ref: paypalContainerRef, className: "chic-paypal-button" }) : /* @__PURE__ */ jsx("button", { type: "submit", disabled: !canPay || submitting || Boolean(selectedWallet) || isPaypalSelected, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Paiement en cours") }) : toSentenceCase(ctaLabels.payment) }),
+      selectedWallet && walletSupported === false ? /* @__PURE__ */ jsx("p", { className: "chic-apple-pay-hint", children: isApplePaySelected ? __("Apple Pay is not available on this device or browser.") : __("Google Pay is not available on this device or browser.") }) : selectedWallet && canPay && walletSupported === true ? /* @__PURE__ */ jsx("div", { ref: walletContainerRef, className: "chic-apple-pay-button" }) : isPaypalSelected && canPay ? /* @__PURE__ */ jsx("div", { ref: paypalContainerRef, className: "chic-paypal-button" }) : /* @__PURE__ */ jsx("button", { type: "submit", disabled: !canPay || submitting || Boolean(selectedWallet) || isPaypalSelected, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Payment in progress") }) : toSentenceCase(ctaLabels.payment) }),
       /* @__PURE__ */ jsx(BrandingNote, { place: "checkout" })
     ] });
   }
@@ -738,8 +738,8 @@ function PaymentStep({
     /* @__PURE__ */ jsx("h2", { children: stepName }),
     shippingAddress && (shippingAddress.pickupPoint ? /* @__PURE__ */ jsxs(Fragment, { children: [
       /* @__PURE__ */ jsxs("div", { className: "chic-shipping-address-summary", children: [
-        /* @__PURE__ */ jsx("h3", { children: __("Adresse de facturation") }),
-        sameAsShipping && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-address-summary__change", onClick: () => setSameAsShipping(false), children: __("Changer d'adresse") })
+        /* @__PURE__ */ jsx("h3", { children: __("Billing address") }),
+        sameAsShipping && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-address-summary__change", onClick: () => setSameAsShipping(false), children: __("Change address") })
       ] }),
       sameAsShipping && /* @__PURE__ */ jsxs("div", { className: "chic-shipping-address-card", children: [
         /* @__PURE__ */ jsxs("strong", { children: [
@@ -758,7 +758,7 @@ function PaymentStep({
         ] }),
         defaultBillingAddress.phone && /* @__PURE__ */ jsx("span", { children: defaultBillingAddress.phone })
       ] }),
-      !sameAsShipping && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: () => setSameAsShipping(true), children: __("Utiliser mon adresse personnelle") })
+      !sameAsShipping && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: () => setSameAsShipping(true), children: __("Use my personal address") })
     ] }) : /* @__PURE__ */ jsxs("label", { className: "chic-checkbox-row", children: [
       /* @__PURE__ */ jsx(
         "input",
@@ -768,7 +768,7 @@ function PaymentStep({
           onChange: (event) => setSameAsShipping(event.target.checked)
         }
       ),
-      __("Adresse de facturation identique à l'adresse de livraison")
+      __("Billing address same as shipping address")
     ] })),
     !sameAsShipping && savedBillingAddress && /* @__PURE__ */ jsxs("div", { className: "chic-address-choice", children: [
       /* @__PURE__ */ jsxs("div", { className: `chic-address-tile ${useSavedBilling ? "is-selected" : ""}`, children: [
@@ -793,14 +793,14 @@ function PaymentStep({
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-tile__edit", onClick: handleEditSavedBilling, children: __("Éditer") })
+        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-tile__edit", onClick: handleEditSavedBilling, children: _x("Edit", "address") })
       ] }),
-      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: handleUseNewBilling, children: __("Utiliser une autre adresse") })
+      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: handleUseNewBilling, children: __("Use a different address") })
     ] }),
     !sameAsShipping && !useSavedBilling && /* @__PURE__ */ jsxs(Fragment, { children: [
       /* @__PURE__ */ jsxs("div", { ref: billingFormRef, className: "chic-field-row", children: [
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Prénom"),
+          __("First name"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -818,7 +818,7 @@ function PaymentStep({
           errors.firstName && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.firstName })
         ] }),
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Nom"),
+          __("Last name"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -837,7 +837,7 @@ function PaymentStep({
         ] })
       ] }),
       /* @__PURE__ */ jsxs("label", { children: [
-        __("Adresse"),
+        __("Address"),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -855,7 +855,7 @@ function PaymentStep({
         errors.address1 && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.address1 })
       ] }),
       /* @__PURE__ */ jsxs("label", { children: [
-        __("Adresse (ligne 2)"),
+        __("Address (line 2)"),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -884,7 +884,7 @@ function PaymentStep({
           onState: setState,
           clearError,
           countryField: /* @__PURE__ */ jsxs("label", { children: [
-            __("Pays"),
+            __("Country"),
             /* @__PURE__ */ jsx(
               "select",
               {
@@ -904,7 +904,7 @@ function PaymentStep({
         }
       ),
       /* @__PURE__ */ jsxs("label", { children: [
-        __("Téléphone"),
+        __("Phone"),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -924,7 +924,7 @@ function PaymentStep({
       ] })
     ] }),
     serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-    /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Enregistrement en cours") }) : toSentenceCase(ctaLabels.billing) })
+    /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Saving") }) : toSentenceCase(ctaLabels.billing) })
   ] });
 }
 export {

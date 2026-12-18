@@ -5,6 +5,11 @@ pour WordPress.org. Une ligne « * … » par amélioration, en langage marchand
 
 == Changelog ==
 
+= 1.19.0 =
+* Nouveau : Chic-checkout parle anglais. L'administration et le parcours d'achat (panier, side panel, checkout, confirmation) suivent la langue du site : anglais, ou français grâce à la traduction fournie. Rien ne change pour une boutique en français.
+* Les textes saisis dans les réglages restent inchangés et toujours traduisibles avec Polylang.
+* Pro : les textes personnalisés (onglet Textes) continuent de fonctionner ; les lignes existantes sont converties automatiquement.
+
 = 1.18.0 =
 * Nouveau : side panel panier. Le panier s'ouvre en panneau latéral sans quitter la page, au clic sur l'icône panier du thème ou après un ajout au panier. Style, voile derrière le panneau, largeur, articles en tuiles et produits recommandés (carrousel dessous ou colonne à gauche à grandes photos) se règlent dans Panier → Général. La page panier n'est alors plus affichée : son adresse ramène à la boutique, panneau ouvert.
 * Pro : style « Verre » du side panel, paiement express dans un bouton « Paiement express » sous « Aller au paiement » (logos et couleurs au choix), options cadeau dans un second panneau.

@@ -10,7 +10,7 @@ import { useScrollIntoViewOnChange } from "../hooks/useScrollIntoViewOnChange.js
 import { ButtonSpinner } from "../components/ButtonSpinner.js";
 import { fetchBoxtalParcelPointLabel } from "../lib/boxtal-connect.js";
 import { fetchLaPosteParcelPointLabel } from "../lib/laposte-connect.js";
-import { __ } from "../lib/i18n.js";
+import { __, _x } from "../lib/i18n.js";
 import { resolveDefaultCountry } from "../lib/country.js";
 import { matchState, stateLabel, addressLocale } from "../lib/address-locale.js";
 import { AddressLocalityFields } from "../components/AddressLocalityFields.js";
@@ -236,10 +236,10 @@ function ShippingStep({
     if (!useSavedAddress && progressiveForm && !expanded) {
       const hiddenFieldErrors = {};
       const locale = addressLocale(country);
-      if (!city && locale.city.required && !locale.city.hidden) hiddenFieldErrors.city = __("Ce champ est obligatoire.");
-      if (!postcode && locale.postcode.required && !locale.postcode.hidden) hiddenFieldErrors.postcode = __("Ce champ est obligatoire.");
-      if (!state && locale.state.required) hiddenFieldErrors.state = __("Ce champ est obligatoire.");
-      if (!phone) hiddenFieldErrors.phone = __("Ce champ est obligatoire.");
+      if (!city && locale.city.required && !locale.city.hidden) hiddenFieldErrors.city = __("This field is required.");
+      if (!postcode && locale.postcode.required && !locale.postcode.hidden) hiddenFieldErrors.postcode = __("This field is required.");
+      if (!state && locale.state.required) hiddenFieldErrors.state = __("This field is required.");
+      if (!phone) hiddenFieldErrors.phone = __("This field is required.");
       if (Object.keys(hiddenFieldErrors).length > 0) {
         setExpanded(true);
         setErrors((current) => ({ ...current, ...hiddenFieldErrors }));
@@ -272,7 +272,7 @@ function ShippingStep({
       setConfirmedAddress(address);
       setSubStep("shipping-method");
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -291,7 +291,7 @@ function ShippingStep({
       await onRefreshCart();
     } catch (error) {
       setRateId(previousRateId);
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
     } finally {
       setUpdatingRate(false);
     }
@@ -353,7 +353,7 @@ function ShippingStep({
         customerAddress: confirmedAddress
       });
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : __("Une erreur est survenue, merci de réessayer."));
+      setServerError(error instanceof Error ? error.message : __("An error occurred, please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -363,8 +363,8 @@ function ShippingStep({
     return /* @__PURE__ */ jsxs("form", { ref: stepRootRef, className: "chic-step", onSubmit: handleConfirmShipping, children: [
       /* @__PURE__ */ jsx("h2", { children: stepName }),
       /* @__PURE__ */ jsxs("div", { className: "chic-shipping-address-summary", children: [
-        /* @__PURE__ */ jsx("h3", { children: __("Adresse de livraison") }),
-        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-address-summary__change", onClick: handleChangeAddress, children: __("Changer d'adresse") })
+        /* @__PURE__ */ jsx("h3", { children: __("Shipping address") }),
+        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-address-summary__change", onClick: handleChangeAddress, children: __("Change address") })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "chic-shipping-address-card", children: [
         /* @__PURE__ */ jsxs("strong", { children: [
@@ -383,7 +383,7 @@ function ShippingStep({
         ] }),
         confirmedAddress.phone && /* @__PURE__ */ jsx("span", { children: confirmedAddress.phone })
       ] }),
-      /* @__PURE__ */ jsx("h3", { className: "chic-shipping-methods-title", children: __("Sélectionnez un mode d'expédition") }),
+      /* @__PURE__ */ jsx("h3", { className: "chic-shipping-methods-title", children: __("Select a shipping method") }),
       false,
       rates.length > 0 ? /* @__PURE__ */ jsx("div", { className: "chic-shipping-rates", children: rates.map((rate) => {
         const isFree = Number(rate.price) === 0;
@@ -406,7 +406,7 @@ function ShippingStep({
             /* @__PURE__ */ jsxs("span", { className: "chic-shipping-rate__body", children: [
               /* @__PURE__ */ jsx("strong", { children: rate.name }),
               rate.delivery_time && /* @__PURE__ */ jsxs("span", { className: "chic-shipping-rate__delivery", children: [
-                __("Livraison estimée :"),
+                __("Estimated delivery:"),
                 " ",
                 rate.delivery_time
               ] })
@@ -443,9 +443,9 @@ function ShippingStep({
             }
           )
         ] }, rate.rate_id);
-      }) }) : /* @__PURE__ */ jsx("p", { className: "chic-shipping-rates-empty", children: __("Aucun mode de livraison disponible pour cette adresse.") }),
+      }) }) : /* @__PURE__ */ jsx("p", { className: "chic-shipping-rates-empty", children: __("No shipping method available for this address.") }),
       serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-      /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting || updatingRate || !rateId, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Enregistrement en cours") }) : toSentenceCase(ctaLabels.shippingMethod) })
+      /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting || updatingRate || !rateId, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Saving") }) : toSentenceCase(ctaLabels.shippingMethod) })
     ] });
   }
   return /* @__PURE__ */ jsxs("form", { ref: stepRootRef, className: "chic-step", onSubmit: handleAddressSubmit, noValidate: true, children: [
@@ -471,14 +471,14 @@ function ShippingStep({
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-tile__edit", onClick: handleEditSavedAddress, children: __("Éditer") })
+        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-tile__edit", onClick: handleEditSavedAddress, children: _x("Edit", "address") })
       ] }),
-      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: handleUseNewAddress, children: __("Utiliser une autre adresse") })
+      /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: handleUseNewAddress, children: __("Use a different address") })
     ] }),
     !useSavedAddress && /* @__PURE__ */ jsxs(Fragment, { children: [
       /* @__PURE__ */ jsxs("div", { ref: addressFormRef, className: "chic-field-row", children: [
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Prénom"),
+          __("First name"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -496,7 +496,7 @@ function ShippingStep({
           errors.firstName && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.firstName })
         ] }),
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Nom"),
+          __("Last name"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -515,7 +515,7 @@ function ShippingStep({
         ] })
       ] }),
       progressiveForm && /* @__PURE__ */ jsxs("label", { children: [
-        __("Pays"),
+        __("Country"),
         /* @__PURE__ */ jsx(
           "select",
           {
@@ -533,7 +533,7 @@ function ShippingStep({
         errors.country && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.country })
       ] }),
       /* @__PURE__ */ jsxs("label", { children: [
-        __("Adresse"),
+        __("Address"),
         /* @__PURE__ */ jsx(
           "input",
           {
@@ -551,10 +551,10 @@ function ShippingStep({
         ),
         errors.address1 && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.address1 })
       ] }),
-      progressiveForm && !expanded && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-manual-toggle", onClick: () => setExpanded(true), children: __("Entrer mon adresse manuellement") }),
+      progressiveForm && !expanded && /* @__PURE__ */ jsx("button", { type: "button", className: "chic-shipping-manual-toggle", onClick: () => setExpanded(true), children: __("Enter my address manually") }),
       showProgressiveFields && /* @__PURE__ */ jsxs(Fragment, { children: [
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Adresse (ligne 2)"),
+          __("Address (line 2)"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -583,7 +583,7 @@ function ShippingStep({
             onState: setState,
             clearError,
             countryField: progressiveForm ? null : /* @__PURE__ */ jsxs("label", { children: [
-              __("Pays"),
+              __("Country"),
               /* @__PURE__ */ jsx(
                 "select",
                 {
@@ -603,7 +603,7 @@ function ShippingStep({
           }
         ),
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Téléphone"),
+          __("Phone"),
           /* @__PURE__ */ jsx(
             "input",
             {
@@ -624,7 +624,7 @@ function ShippingStep({
       ] })
     ] }),
     serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
-    /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Enregistrement en cours") }) : toSentenceCase(ctaLabels.shippingAddress) })
+    /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Saving") }) : toSentenceCase(ctaLabels.shippingAddress) })
   ] });
 }
 export {

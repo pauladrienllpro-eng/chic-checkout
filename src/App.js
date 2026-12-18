@@ -14,7 +14,7 @@ import { useCart } from "./hooks/useCart.js";
 import { authApi } from "./lib/auth-api-client.js";
 import { useAutoScrollFocusedField } from "./hooks/useAutoScrollFocusedField.js";
 import { useScrollIntoViewOnChange } from "./hooks/useScrollIntoViewOnChange.js";
-import { __ } from "./lib/i18n.js";
+import { __, sprintf } from "./lib/i18n.js";
 import { trackBeginCheckout, trackAddShippingInfo } from "./lib/ga4.js";
 import { useConfig, styleMode, computeColors } from "./lib/config.js";
 import { safeGetItem, safeSetItem } from "./lib/storage.js";
@@ -194,7 +194,7 @@ function App() {
               {
                 title: STEPS[0].label,
                 summary: email,
-                editLabel: isAccount ? __("Déconnexion") : __("Modifier"),
+                editLabel: isAccount ? __("Sign out") : __("Edit"),
                 onEdit: isAccount ? handleLogout : () => setActiveStep(1)
               }
             ) }),
@@ -213,9 +213,7 @@ function App() {
                     selectedShippingRate.name,
                     selectedShippingRate.delivery_time && /* @__PURE__ */ jsxs(Fragment, { children: [
                       ", ",
-                      __("livraison estimée"),
-                      " : ",
-                      selectedShippingRate.delivery_time
+                      sprintf(__("estimated delivery: %s"), selectedShippingRate.delivery_time)
                     ] })
                   ] })
                 ] }),

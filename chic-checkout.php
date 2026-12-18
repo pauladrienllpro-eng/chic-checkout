@@ -3,8 +3,8 @@
 /**
  * Plugin Name:       Chic-checkout
  * Plugin URI:        https://pauladrien.fr/chic-checkout/
- * Description:       Remplace le panier, le checkout et la page de confirmation WooCommerce par un parcours en 3 étapes (Identification, Livraison, Paiement), basé sur la Store API.
- * Version:           1.18.0
+ * Description:       Replaces the WooCommerce cart, checkout and confirmation page with a 3-step journey (Sign-in, Shipping, Payment), built on the Store API.
+ * Version:           1.19.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
@@ -44,16 +44,19 @@ if ( defined( 'CHIC_CHECKOUT_VERSION' ) ) {
     }
     add_action( 'admin_notices', static function () {
         echo '<div class="notice notice-error"><p>';
-        esc_html_e( 'Chic-checkout est installé deux fois (deux dossiers dans wp-content/plugins). Désactivez puis supprimez la copie en double depuis la page Extensions.', 'chic-checkout' );
+        esc_html_e( 'Chic-checkout is installed twice (two folders in wp-content/plugins). Deactivate and then delete the duplicate copy from the Plugins page.', 'chic-checkout' );
         echo '</p></div>';
     } );
     return;
 }
-define( 'CHIC_CHECKOUT_VERSION', '1.18.0' );
+define( 'CHIC_CHECKOUT_VERSION', '1.19.0' );
 define( 'CHIC_CHECKOUT_FILE', __FILE__ );
 define( 'CHIC_CHECKOUT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CHIC_CHECKOUT_URL', plugin_dir_url( __FILE__ ) );
 define( 'CHIC_CHECKOUT_HAS_PRO', $chic_checkout_has_pro );
+// Traductions livrées (languages/), version gratuite comme Pro : avant tout appel à __().
+require_once CHIC_CHECKOUT_DIR . 'includes/class-translations.php';
+\ChicCheckout\Translations::register();
 // Portail d'idées public (version gratuite, onglet Support). Vide : seul le forum
 // WordPress.org est proposé.
 if ( !defined( 'CHIC_CHECKOUT_FEEDBACK_URL' ) ) {
@@ -129,7 +132,7 @@ if ( !function_exists( 'chic_checkout_bootstrap' ) ) {
         if ( !class_exists( 'WooCommerce' ) ) {
             add_action( 'admin_notices', function () {
                 echo '<div class="notice notice-error"><p>';
-                esc_html_e( 'Chic-checkout requiert WooCommerce pour fonctionner.', 'chic-checkout' );
+                esc_html_e( 'Chic-checkout requires WooCommerce to work.', 'chic-checkout' );
                 echo '</p></div>';
             } );
             return;

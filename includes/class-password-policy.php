@@ -63,16 +63,16 @@ final class Password_Policy {
 
     /** Libellé de chaque règle, dans l'ordre d'affichage (mêmes textes que le front). */
     public static function labels( array $rules ) : array {
-        /* translators: %d: nombre minimum de caractères. */
-        $min_length = sprintf( __( 'Au moins %d caractères', 'chic-checkout' ), (int) $rules['min_length'] );
+        /* translators: %d: minimum number of characters. */
+        $min_length = sprintf( __( 'At least %d characters', 'chic-checkout' ), (int) $rules['min_length'] );
         $labels = array(
             'min_length' => $min_length,
         );
         $texts = array(
-            'uppercase' => __( 'Une majuscule', 'chic-checkout' ),
-            'lowercase' => __( 'Une minuscule', 'chic-checkout' ),
-            'digit'     => __( 'Un chiffre', 'chic-checkout' ),
-            'special'   => __( 'Un caractère spécial (!, ?, #…)', 'chic-checkout' ),
+            'uppercase' => __( 'One uppercase letter', 'chic-checkout' ),
+            'lowercase' => __( 'One lowercase letter', 'chic-checkout' ),
+            'digit'     => __( 'One number', 'chic-checkout' ),
+            'special'   => __( 'One special character (!, ?, #…)', 'chic-checkout' ),
         );
         foreach ( $texts as $key => $text ) {
             if ( !empty( $rules[$key] ) ) {
@@ -108,8 +108,8 @@ final class Password_Policy {
         $missing = array_map( static function ( string $key ) use($labels) : string {
             return ( function_exists( 'mb_strtolower' ) ? mb_strtolower( $labels[$key] ) : strtolower( $labels[$key] ) );
         }, $failed );
-        /* translators: %s: règles manquantes, séparées par des virgules. */
-        return sprintf( __( 'Votre mot de passe doit contenir : %s.', 'chic-checkout' ), implode( ', ', $missing ) );
+        /* translators: %s: missing rules, separated by commas. */
+        return sprintf( __( 'Your password must contain: %s.', 'chic-checkout' ), implode( ', ', $missing ) );
     }
 
     /** Config transmise au front (voir src/lib/password-rules.ts). */

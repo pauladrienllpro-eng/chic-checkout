@@ -49,10 +49,10 @@ function showMountError(container) {
   wrapper.className = "chic-boot";
   wrapper.setAttribute("role", "alert");
   const text = document.createElement("p");
-  text.textContent = __("Le paiement n'a pas pu s'afficher correctement.");
+  text.textContent = __("The payment could not be displayed correctly.");
   const link = document.createElement("a");
   link.href = classicUrl();
-  link.textContent = __("Continuer avec la version standard");
+  link.textContent = __("Continue with the standard version");
   text.appendChild(document.createElement("br"));
   text.appendChild(link);
   wrapper.appendChild(text);

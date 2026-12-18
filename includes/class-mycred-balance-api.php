@@ -86,25 +86,25 @@ class Mycred_Balance_Api {
 	public function get_schema(): array {
 		return array(
 			'cost'          => array(
-				'description' => __( 'Coût de la commande en cours en points myCred, quel que soit le solde du client.', 'chic-checkout' ),
+				'description' => __( 'Cost of the current order in myCred points, whatever the customer’s balance.', 'chic-checkout' ),
 				'type'        => array( 'integer', 'null' ),
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => true,
 			),
 			'balance'       => array(
-				'description' => __( 'Solde actuel du client en points myCred (avant cette commande).', 'chic-checkout' ),
+				'description' => __( 'Customer’s current myCred points balance (before this order).', 'chic-checkout' ),
 				'type'        => array( 'integer', 'null' ),
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => true,
 			),
 			'total_label'   => array(
-				'description' => __( 'Libellé configuré par le marchand pour le coût de la commande en points.', 'chic-checkout' ),
+				'description' => __( 'Label set by the merchant for the order cost in points.', 'chic-checkout' ),
 				'type'        => 'string',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => true,
 			),
 			'balance_label' => array(
-				'description' => __( 'Libellé configuré par le marchand pour le solde en points.', 'chic-checkout' ),
+				'description' => __( 'Label set by the merchant for the points balance.', 'chic-checkout' ),
 				'type'        => 'string',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => true,

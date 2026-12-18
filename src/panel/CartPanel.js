@@ -7,7 +7,7 @@ import { useSheetTransition, trapFocus } from "../hooks/useSheetTransition.js";
 import { toNumericAmount, formatMoney } from "../lib/money.js";
 import { safeGetItem, safeSetItem } from "../lib/storage.js";
 import { initStats } from "../lib/stats.js";
-import { __ } from "../lib/i18n.js";
+import { __, _x, sprintf } from "../lib/i18n.js";
 import { CartItemsList } from "../components/cart/CartItemsList.js";
 import { useIsMobile } from "../components/cart/GiftMessage.js";
 import "react-dom";
@@ -31,13 +31,13 @@ function readableOn(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#0c0a09" : "#ffffff";
 }
 const SUB_THEN_PANEL_MS = 180;
-const NUDGE_LABELS = {
-  packaging: "emballage cadeau",
-  gift_message: "message cadeau",
-  gift_carousel: "cadeau offert",
-  promo: "code promo",
-  upsell: "suggestions"
-};
+const nudgeLabels = () => ({
+  packaging: __("gift wrapping"),
+  gift_message: __("gift message"),
+  gift_carousel: __("free gift"),
+  promo: __("promo code"),
+  upsell: __("suggestions")
+});
 function ChevronIcon({ direction = "right" }) {
   const d = direction === "right" ? "m9 6 6 6-6 6" : direction === "left" ? "m15 6-6 6 6 6" : "m6 9 6 6 6-6";
   return /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d, stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round", strokeLinejoin: "round" }) });
@@ -225,15 +225,15 @@ function CartPanel({ cartVersion, visible }) {
   function optionTitle(key) {
     switch (key) {
       case "packaging":
-        return __("Emballage cadeau");
+        return __("Gift wrapping");
       case "gift_message":
-        return __("Message cadeau");
+        return __("Gift message");
       case "gift_carousel":
-        return config.cartGiftCarousel?.title || __("Cadeau offert");
+        return config.cartGiftCarousel?.title || __("Free gift");
       case "promo":
-        return __("Code promo");
+        return __("Promo code");
       case "upsell":
-        return config.cartUpsell.title || __("Vous aimerez aussi");
+        return config.cartUpsell.title || __("You may also like");
     }
   }
   function optionSummary(key) {
@@ -246,34 +246,34 @@ function CartPanel({ cartVersion, visible }) {
           return packagingNotice;
         }
         if (!packagingItem) {
-          return __("Choisir un emballage");
+          return __("Choose a packaging");
         }
         const price = Number(packagingItem.totals.line_subtotal ?? packagingItem.totals.line_total);
-        return `${packagingItem.name} · ${price === 0 ? __("Offert") : formatMoney(String(price), cart.totals)}`;
+        return `${packagingItem.name} · ${price === 0 ? __("Free") : formatMoney(String(price), cart.totals)}`;
       }
       case "gift_message":
         if (!giftState.enabled) {
-          return __("Ajouter un message");
+          return __("Add a message");
         }
-        return giftState.message.trim() ? `« ${giftState.message.trim()} »` : __("Carte vierge");
+        return giftState.message.trim() ? sprintf(_x("“%s”", "quoted text"), giftState.message.trim()) : __("Blank card");
       case "gift_carousel": {
         if (giftItem) {
           return giftItem.name;
         }
         const threshold = config.cartGiftCarousel?.threshold ?? 0;
         if (merchandiseSubtotal >= threshold) {
-          return __("Choisissez votre cadeau");
+          return __("Choose your gift");
         }
         const remaining = formatMoney(
           String(Math.round((threshold - merchandiseSubtotal) * 10 ** cart.totals.currency_minor_unit)),
           cart.totals
         );
-        return `${__("Encore")} ${remaining} ${__("pour le débloquer")}`;
+        return sprintf(__("%s more to unlock it"), remaining);
       }
       case "promo":
-        return cart.coupons.length > 0 ? cart.coupons.map((coupon) => coupon.code.toUpperCase()).join(", ") : __("Ajouter un code");
+        return cart.coupons.length > 0 ? cart.coupons.map((coupon) => coupon.code.toUpperCase()).join(", ") : __("Add a code");
       case "upsell":
-        return __("Tout voir");
+        return __("See all");
     }
   }
   const packagingMinor = packagingItem ? Number(packagingItem.totals.line_subtotal ?? packagingItem.totals.line_total) : 0;
@@ -333,7 +333,7 @@ function CartPanel({ cartVersion, visible }) {
         return;
       }
       nudgeShownRef.current = true;
-      setNudge(hidden.map((key) => __(NUDGE_LABELS[key])));
+      setNudge(hidden.map((key) => nudgeLabels()[key]));
     }, 500);
     return () => window.clearTimeout(timer);
   }, [visible, cart?.items.length, options.length]);
@@ -347,7 +347,7 @@ function CartPanel({ cartVersion, visible }) {
   );
   function nudgeText(labels) {
     const shown = labels.slice(0, 2).join(", ");
-    return `${__("Plus bas")} : ${shown}${labels.length > 2 ? "…" : ""}`;
+    return sprintf(__("Further down: %s"), `${shown}${labels.length > 2 ? "…" : ""}`);
   }
   function onKeyDown(event) {
     if (event.key === "Escape" && event.target.closest?.(".chic-contact-popup")) {
@@ -366,10 +366,10 @@ function CartPanel({ cartVersion, visible }) {
   }
   function subTitle(key) {
     if (key === "express") {
-      return __("Paiement express");
+      return __("Express checkout");
     }
     if (key === "login-express" || key === "login-account") {
-      return __("Connexion");
+      return _x("Sign in", "sign-in window title");
     }
     return optionTitle(key);
   }
@@ -457,7 +457,7 @@ function CartPanel({ cartVersion, visible }) {
             children: [
               /* @__PURE__ */ jsxs("header", { className: "chic-cart-panel__head", children: [
                 /* @__PURE__ */ jsxs("h2", { className: "chic-cart-panel__title", id: titleId, children: [
-                  __("Votre panier"),
+                  __("Your cart"),
                   itemCount > 0 && /* @__PURE__ */ jsxs("span", { className: "chic-cart-panel__count", children: [
                     " (",
                     itemCount,
@@ -483,7 +483,7 @@ function CartPanel({ cartVersion, visible }) {
                     type: "button",
                     className: "chic-cart-panel__icon-btn",
                     onClick: closePanel,
-                    "aria-label": __("Fermer le panier"),
+                    "aria-label": __("Close the cart"),
                     children: /* @__PURE__ */ jsx(CloseIcon, {})
                   }
                 )
@@ -505,12 +505,12 @@ function CartPanel({ cartVersion, visible }) {
                       false,
                       !cart && /* @__PURE__ */ jsxs("div", { className: "chic-cart-panel__loading", role: "status", children: [
                         /* @__PURE__ */ jsx("span", { className: "chic-cart-panel__spinner", "aria-hidden": "true" }),
-                        /* @__PURE__ */ jsx("span", { className: "chic-sr-only", children: __("Chargement du panier") })
+                        /* @__PURE__ */ jsx("span", { className: "chic-sr-only", children: __("Loading the cart") })
                       ] }),
                       isEmpty && /* @__PURE__ */ jsxs("div", { className: "chic-cart-panel__empty", children: [
-                        /* @__PURE__ */ jsx("p", { className: "chic-cart-panel__empty-title", children: __("Votre panier est vide") }),
-                        /* @__PURE__ */ jsx("p", { children: config.emptyCartText || __("Votre panier est vide pour le moment.") }),
-                        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cta-btn", onClick: closePanel, children: __("Continuer mes achats") })
+                        /* @__PURE__ */ jsx("p", { className: "chic-cart-panel__empty-title", children: __("Your cart is empty") }),
+                        /* @__PURE__ */ jsx("p", { children: config.emptyCartText || __("Your cart is currently empty.") }),
+                        /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cta-btn", onClick: closePanel, children: __("Continue shopping") })
                       ] }),
                       cart && !isEmpty && /* @__PURE__ */ jsxs(Fragment, { children: [
                         /* @__PURE__ */ jsx(
@@ -550,20 +550,20 @@ function CartPanel({ cartVersion, visible }) {
                           },
                           key
                         )) }),
-                        /* @__PURE__ */ jsxs("section", { className: "chic-cart-panel__summary", "aria-label": __("Résumé"), children: [
+                        /* @__PURE__ */ jsxs("section", { className: "chic-cart-panel__summary", "aria-label": __("Summary"), children: [
                           /* @__PURE__ */ jsxs("div", { className: "chic-summary-row", children: [
-                            /* @__PURE__ */ jsx("span", { children: __("Sous-total") }),
+                            /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
                             /* @__PURE__ */ jsx("span", { children: formatMoney(String(subtotalMinor), cart.totals) })
                           ] }),
                           false,
                           discountMinor > 0 && /* @__PURE__ */ jsxs("div", { className: "chic-summary-row is-discount", children: [
-                            /* @__PURE__ */ jsx("span", { children: __("Réduction") }),
+                            /* @__PURE__ */ jsx("span", { children: __("Discount") }),
                             /* @__PURE__ */ jsxs("span", { children: [
                               "-",
                               formatMoney(String(discountMinor), cart.totals)
                             ] })
                           ] }),
-                          cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Livraison calculée à l’étape suivante.") }),
+                          cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Shipping calculated at the next step.") }),
                           false
                         ] }),
                         false,
@@ -622,7 +622,7 @@ function CartPanel({ cartVersion, visible }) {
                       }
                       setIsNavigating(true);
                     },
-                    children: isNavigating ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Aller au paiement") }) : __("Aller au paiement")
+                    children: isNavigating ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Proceed to payment") }) : __("Proceed to payment")
                   }
                 ) }),
                 false
@@ -650,7 +650,7 @@ function CartPanel({ cartVersion, visible }) {
                     type: "button",
                     className: "chic-cart-panel__icon-btn",
                     onClick: () => setSub(null),
-                    "aria-label": __("Retour au panier"),
+                    "aria-label": __("Back to cart"),
                     children: /* @__PURE__ */ jsx(ChevronIcon, { direction: "left" })
                   }
                 ),
@@ -661,13 +661,13 @@ function CartPanel({ cartVersion, visible }) {
                     type: "button",
                     className: "chic-cart-panel__icon-btn",
                     onClick: closePanel,
-                    "aria-label": __("Fermer le panier"),
+                    "aria-label": __("Close the cart"),
                     children: /* @__PURE__ */ jsx(CloseIcon, {})
                   }
                 )
               ] }),
               /* @__PURE__ */ jsx("div", { className: `chic-cart-panel__body chic-cart-panel__sub-body chic-cart-panel__sub-body--${shownSub}`, children: renderSub(shownSub) }),
-              withValidate && /* @__PURE__ */ jsx("footer", { className: "chic-cart-panel__foot", children: /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cta-btn", onClick: () => setSub(null), children: __("Valider") }) })
+              withValidate && /* @__PURE__ */ jsx("footer", { className: "chic-cart-panel__foot", children: /* @__PURE__ */ jsx("button", { type: "button", className: "chic-cta-btn", onClick: () => setSub(null), children: _x("Confirm", "side panel") }) })
             ]
           }
         )

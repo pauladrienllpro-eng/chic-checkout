@@ -2,7 +2,7 @@ import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useEffect } from "react";
 import { addressLocale } from "../lib/address-locale.js";
 import { getFieldPattern } from "../lib/validation.js";
-import { __ } from "../lib/i18n.js";
+import { __, sprintf } from "../lib/i18n.js";
 function AddressLocalityFields({
   country,
   city,
@@ -22,7 +22,7 @@ function AddressLocalityFields({
     }
   }, [country]);
   const cityField = locale.city.hidden ? null : /* @__PURE__ */ jsxs("label", { children: [
-    locale.city.label || __("Ville"),
+    locale.city.label || __("City"),
     /* @__PURE__ */ jsx(
       "input",
       {
@@ -41,7 +41,7 @@ function AddressLocalityFields({
     errors.city && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.city })
   ] }, "city");
   const postcodeField = locale.postcode.hidden ? null : /* @__PURE__ */ jsxs("label", { children: [
-    locale.postcode.label || __("Code postal"),
+    locale.postcode.label || __("Postcode"),
     /* @__PURE__ */ jsx(
       "input",
       {
@@ -59,12 +59,12 @@ function AddressLocalityFields({
     ),
     errors.postcode && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.postcode })
   ] }, "postcode");
-  const stateLabelText = locale.state.label || __("Région");
+  const stateLabelText = locale.state.label || __("Region");
   return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx("div", { className: "chic-field-row", children: locale.postcodeFirst ? [postcodeField, cityField] : [cityField, postcodeField] }),
     countryField,
     !locale.state.hidden && /* @__PURE__ */ jsxs("label", { children: [
-      locale.state.required ? stateLabelText : `${stateLabelText} ${__("(facultatif)")}`,
+      locale.state.required ? stateLabelText : sprintf(__("%s (optional)"), stateLabelText),
       locale.state.options ? /* @__PURE__ */ jsxs(
         "select",
         {
@@ -78,7 +78,7 @@ function AddressLocalityFields({
             clearError("state");
           },
           children: [
-            /* @__PURE__ */ jsx("option", { value: "", children: __("Choisir…") }),
+            /* @__PURE__ */ jsx("option", { value: "", children: __("Choose…") }),
             Object.entries(locale.state.options).map(([code, name]) => /* @__PURE__ */ jsx("option", { value: code, children: name }, code))
           ]
         }

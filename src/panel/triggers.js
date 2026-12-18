@@ -135,7 +135,7 @@ function showErrors(form, messages) {
   const list = document.createElement("ul");
   list.className = `woocommerce-error ${ERROR_CLASS}`;
   list.setAttribute("role", "alert");
-  list.setAttribute("aria-label", __("Impossible d’ajouter ce produit"));
+  list.setAttribute("aria-label", __("Unable to add this product"));
   messages.forEach((message) => {
     const item = document.createElement("li");
     item.textContent = message;

@@ -1,3 +1,4 @@
+import { __ } from "./i18n.js";
 let loadPromise = null;
 function loadGooglePlaces(apiKey) {
   if (window.google?.maps?.places) {
@@ -13,7 +14,7 @@ function loadGooglePlaces(apiKey) {
     script.onload = () => resolve();
     script.onerror = () => {
       loadPromise = null;
-      reject(new Error("Impossible de charger Google Places"));
+      reject(new Error(__("Unable to load Google Places")));
     };
     document.head.appendChild(script);
   });

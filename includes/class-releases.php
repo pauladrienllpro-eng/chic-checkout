@@ -3,11 +3,15 @@
 /**
  * Onglet « Nouveautés » : notes de version de Chic-checkout (numéro, date, améliorations).
  *
- * Version gratuite : changelog de readme.txt embarqué (versions jusqu'à celle installée,
- * sans date), aucun appel externe.
+ * Langue : notes en français (changelog-fr.txt, Chic Insights) pour une administration en
+ * français, changelog anglais de readme.txt pour toute autre langue.
  *
- * Version Pro : notes lues sur Chic Insights (fonction publique `releases`, les mêmes pour
- * toutes les boutiques) et gardées 12 h en cache, changelog embarqué en repli. La requête
+ * Version gratuite : changelog embarqué (versions jusqu'à celle installée, sans date),
+ * aucun appel externe.
+ *
+ * Version Pro, administration en français : notes lues sur Chic Insights (fonction
+ * publique `releases`, en français, les mêmes pour toutes les boutiques) et gardées 12 h
+ * en cache, changelog embarqué en repli. Autres langues : changelog embarqué (anglais). La requête
  * n'envoie rien sur la boutique : GET sans paramètre, agent utilisateur
  * « Chic-checkout/x.y.z » au lieu de celui de WordPress (qui contient l'adresse du site).
  *
@@ -46,15 +50,19 @@ class Releases {
         return self::bundled();
     }
 
+    /** Administration en français (langue de l'utilisateur, sinon celle du site). */
+    private static function french() : bool {
+        return 0 === strpos( get_user_locale(), 'fr' );
+    }
+
     /**
-     * Notes embarquées (« = 1.2.2 = » puis « * … ») : changelog-fr.txt (notes en français,
-     * l'interface du plugin est en français), sinon le changelog de readme.txt (en anglais
-     * pour WordPress.org).
+     * Notes embarquées (« = 1.2.2 = » puis « * … ») : changelog-fr.txt pour une
+     * administration en français, sinon le changelog de readme.txt (en anglais).
      *
      * @return array<int, array{version: string, date: string, notes: string[]}>
      */
     public static function bundled() : array {
-        $readme = ( is_readable( CHIC_CHECKOUT_DIR . 'changelog-fr.txt' ) ? CHIC_CHECKOUT_DIR . 'changelog-fr.txt' : CHIC_CHECKOUT_DIR . 'readme.txt' );
+        $readme = ( self::french() && is_readable( CHIC_CHECKOUT_DIR . 'changelog-fr.txt' ) ? CHIC_CHECKOUT_DIR . 'changelog-fr.txt' : CHIC_CHECKOUT_DIR . 'readme.txt' );
         $text = ( is_readable( $readme ) ? (string) file_get_contents( $readme ) : '' );
         $parts = preg_split( '/^== Changelog ==\\s*$/m', $text );
         $lines = explode( "\n", (string) ($parts[1] ?? '') );
@@ -93,7 +101,7 @@ class Releases {
     /** Ouverture de l'onglet (admin-settings.js) : dernière version marquée comme vue. */
     public function handle_seen() : void {
         if ( !current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( esc_html__( 'Action non autorisée.', 'chic-checkout' ), '', array(
+            wp_die( esc_html__( 'Action not allowed.', 'chic-checkout' ), '', array(
                 'response' => 403,
             ) );
         }

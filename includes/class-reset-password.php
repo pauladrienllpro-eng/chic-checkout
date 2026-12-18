@@ -151,7 +151,7 @@ class Reset_Password {
 	private function process_request(): void {
 		$nonce = isset( $_POST['_chic_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_chic_nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, self::NONCE_REQUEST ) ) {
-			$this->error = __( 'La page a expiré. Merci de réessayer.', 'chic-checkout' );
+			$this->error = __( 'The page has expired. Please try again.', 'chic-checkout' );
 			return;
 		}
 
@@ -163,7 +163,7 @@ class Reset_Password {
 
 		$email = isset( $_POST['chic_lost_password_email'] ) ? sanitize_email( wp_unslash( $_POST['chic_lost_password_email'] ) ) : '';
 		if ( ! is_email( $email ) ) {
-			$this->error = __( 'Adresse email invalide.', 'chic-checkout' );
+			$this->error = __( 'Invalid email address.', 'chic-checkout' );
 			return;
 		}
 
@@ -179,7 +179,7 @@ class Reset_Password {
 	private function process_reset(): void {
 		$nonce = isset( $_POST['_chic_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_chic_nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, self::NONCE_RESET ) ) {
-			$this->error = __( 'La page a expiré. Merci de réessayer.', 'chic-checkout' );
+			$this->error = __( 'The page has expired. Please try again.', 'chic-checkout' );
 			return;
 		}
 

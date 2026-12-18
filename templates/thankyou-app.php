@@ -113,16 +113,16 @@ if ( $chic_checkout_needs_login ) {
 				<div class="chic-thankyou-shell">
 					<div class="chic-thankyou-fallback">
 						<h1><?php 
-    esc_html_e( 'Connectez-vous pour voir cette commande', 'chic-checkout' );
+    esc_html_e( 'Sign in to view this order', 'chic-checkout' );
     ?></h1>
 						<p><?php 
-    esc_html_e( 'Cette commande est associée à un compte. Connectez-vous avec ce compte pour en voir le détail.', 'chic-checkout' );
+    esc_html_e( 'This order is linked to an account. Sign in with that account to see its details.', 'chic-checkout' );
     ?></p>
 						<a class="chic-thankyou-hero__cta" href="<?php 
     echo esc_url( wp_login_url( $chic_checkout_override->get_login_redirect_url() ) );
     ?>">
 							<?php 
-    esc_html_e( 'Se connecter', 'chic-checkout' );
+    esc_html_e( 'Sign in', 'chic-checkout' );
     ?>
 						</a>
 					</div>
@@ -135,17 +135,17 @@ if ( $chic_checkout_needs_login ) {
 				<div class="chic-thankyou-shell">
 					<div class="chic-thankyou-fallback">
 						<h1><?php 
-    esc_html_e( 'Confirmez votre adresse e-mail', 'chic-checkout' );
+    esc_html_e( 'Confirm your email address', 'chic-checkout' );
     ?></h1>
 						<p><?php 
-    esc_html_e( 'Pour protéger vos informations, saisissez l’adresse e-mail utilisée pour cette commande.', 'chic-checkout' );
+    esc_html_e( 'To protect your information, enter the email address used for this order.', 'chic-checkout' );
     ?></p>
 						<form method="post" class="chic-thankyou-verify">
 							<?php 
     wp_nonce_field( \ChicCheckout\Thankyou_Override::VERIFY_ACTION, '_chic_nonce' );
     ?>
 							<label for="chic-order-email"><?php 
-    esc_html_e( 'Adresse e-mail', 'chic-checkout' );
+    esc_html_e( 'Email address', 'chic-checkout' );
     ?></label>
 							<input id="chic-order-email" type="email" name="chic_order_email" autocomplete="email" required
 								<?php 
@@ -155,13 +155,13 @@ if ( $chic_checkout_needs_login ) {
     if ( $chic_checkout_override->email_verification_failed() ) {
         ?>
 								<p id="chic-order-email-error" class="chic-thankyou-verify__error" role="alert"><?php 
-        esc_html_e( 'Cette adresse ne correspond pas à la commande.', 'chic-checkout' );
+        esc_html_e( 'This address does not match the order.', 'chic-checkout' );
         ?></p>
 							<?php 
     }
     ?>
 							<button type="submit" class="chic-thankyou-hero__cta"><?php 
-    esc_html_e( 'Voir ma commande', 'chic-checkout' );
+    esc_html_e( 'View my order', 'chic-checkout' );
     ?></button>
 						</form>
 					</div>
@@ -174,10 +174,10 @@ if ( $chic_checkout_needs_login ) {
 				<div class="chic-thankyou-shell">
 					<div class="chic-thankyou-fallback">
 						<h1><?php 
-    esc_html_e( 'Merci !', 'chic-checkout' );
+    esc_html_e( 'Thank you!', 'chic-checkout' );
     ?></h1>
 						<p><?php 
-    esc_html_e( 'Votre commande est en cours de traitement.', 'chic-checkout' );
+    esc_html_e( 'Your order is being processed.', 'chic-checkout' );
     ?></p>
 					</div>
 				</div>
@@ -186,7 +186,22 @@ if ( $chic_checkout_needs_login ) {
 } else {
     $chic_checkout_first_name = $chic_checkout_order->get_billing_first_name();
     $chic_checkout_last_name = $chic_checkout_order->get_billing_last_name();
-    $chic_checkout_intro = str_replace( array('{prenom}', '{nom}'), array($chic_checkout_first_name, $chic_checkout_last_name), Polylang_Strings::translate( $chic_checkout_settings['thankyou_intro_text'] ) );
+    $chic_checkout_intro = str_replace( 
+        // {first_name}/{last_name}, et {prenom}/{nom} des textes enregistrés avant la 1.19.
+        array(
+            '{first_name}',
+            '{last_name}',
+            '{prenom}',
+            '{nom}'
+        ),
+        array(
+            $chic_checkout_first_name,
+            $chic_checkout_last_name,
+            $chic_checkout_first_name,
+            $chic_checkout_last_name
+        ),
+        Polylang_Strings::translate( $chic_checkout_settings['thankyou_intro_text'] )
+     );
     $chic_checkout_parcelpoint = $chic_checkout_override->get_parcelpoint( $chic_checkout_order );
     $chic_checkout_delivery_estimate = ( $chic_checkout_settings['thankyou_show_delivery_estimate'] ? $chic_checkout_override->get_delivery_estimate( $chic_checkout_order ) : '' );
     // Emballage, produit offert et message cadeau (version Pro) : affichés à part,
@@ -206,8 +221,8 @@ if ( $chic_checkout_needs_login ) {
 						<p class="chic-thankyou-hero__order">
 							<?php 
     printf( 
-        /* translators: %s: numéro de commande */
-        esc_html__( 'Commande %s', 'chic-checkout' ),
+        /* translators: %s: order number */
+        esc_html__( 'Order %s', 'chic-checkout' ),
         '<strong>' . esc_html( $chic_checkout_order->get_order_number() ) . '</strong>'
      );
     ?>
@@ -215,8 +230,8 @@ if ( $chic_checkout_needs_login ) {
 						<p class="chic-thankyou-hero__email">
 							<?php 
     printf( 
-        /* translators: %s: adresse email */
-        esc_html__( 'Un e-mail de confirmation a été envoyé à %s.', 'chic-checkout' ),
+        /* translators: %s: email address */
+        esc_html__( 'A confirmation email has been sent to %s.', 'chic-checkout' ),
         '<strong>' . esc_html( $chic_checkout_order->get_billing_email() ) . '</strong>'
      );
     ?>
@@ -228,7 +243,7 @@ if ( $chic_checkout_needs_login ) {
         echo esc_url( $chic_checkout_order->get_view_order_url() );
         ?>">
 								<?php 
-        esc_html_e( 'Voir ma commande', 'chic-checkout' );
+        esc_html_e( 'View my order', 'chic-checkout' );
         ?>
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 							</a>
@@ -289,8 +304,8 @@ if ( $chic_checkout_needs_login ) {
 											<p class="chic-thankyou-summary-item__qty">
 												<?php 
         printf( 
-            /* translators: %d: quantité */
-            esc_html__( 'Qté : %d', 'chic-checkout' ),
+            /* translators: %d: quantity */
+            esc_html__( 'Qty: %d', 'chic-checkout' ),
             (int) $chic_checkout_item->get_quantity()
          );
         ?>
@@ -327,7 +342,7 @@ if ( $chic_checkout_needs_login ) {
 
 									<div class="chic-thankyou-totals__row">
 										<span><?php 
-    esc_html_e( 'Livraison', 'chic-checkout' );
+    esc_html_e( 'Shipping', 'chic-checkout' );
     ?></span>
 										<span>
 											<?php 
@@ -354,14 +369,14 @@ if ( $chic_checkout_needs_login ) {
 							<div class="chic-thankyou-card">
 								<h2>
 									<?php 
-    esc_html_e( 'Livraison', 'chic-checkout' );
+    esc_html_e( 'Shipping', 'chic-checkout' );
     ?>
 									<?php 
     if ( $chic_checkout_delivery_estimate ) {
         ?>
 										<span class="chic-thankyou-card-eta">
 											(<?php 
-        esc_html_e( 'estimée à :', 'chic-checkout' );
+        esc_html_e( 'estimated:', 'chic-checkout' );
         ?> <?php 
         echo esc_html( $chic_checkout_delivery_estimate );
         ?>)
@@ -445,7 +460,7 @@ if ( $chic_checkout_needs_login ) {
 
 							<div class="chic-thankyou-card">
 								<h2><?php 
-    esc_html_e( 'Facturation', 'chic-checkout' );
+    esc_html_e( 'Billing', 'chic-checkout' );
     ?></h2>
 								<div class="chic-thankyou-address">
 									<strong><?php 
@@ -475,7 +490,7 @@ if ( $chic_checkout_needs_login ) {
 
 							<div class="chic-thankyou-card">
 								<h2><?php 
-    esc_html_e( 'Moyen de paiement', 'chic-checkout' );
+    esc_html_e( 'Payment method', 'chic-checkout' );
     ?></h2>
 								<?php 
     $chic_checkout_payment_method = $chic_checkout_order->get_payment_method();

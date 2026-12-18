@@ -202,7 +202,7 @@ class Compat {
 		}
 
 		echo '<div class="notice notice-warning"><p>';
-		esc_html_e( 'Chic-checkout : les fichiers compilés (dossier build/) sont absents ou incomplets. Le panier et le checkout WooCommerce standard sont affichés à la place. Réinstallez le zip complet du plugin.', 'chic-checkout' );
+		esc_html_e( 'Chic-checkout: the compiled files (build/ folder) are missing or incomplete. The standard WooCommerce cart and checkout are shown instead. Reinstall the complete plugin zip.', 'chic-checkout' );
 		echo '</p></div>';
 	}
 

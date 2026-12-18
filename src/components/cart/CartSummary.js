@@ -26,9 +26,9 @@ function CartSummary({
   const subtotalMinor = Number(cart.totals.total_items) - packagingMinor;
   const totalExcludingShippingMinor = Number(cart.totals.total_price) - Number(cart.totals.total_shipping || 0) - Number(cart.totals.total_shipping_tax || 0);
   return /* @__PURE__ */ jsxs("div", { className: "chic-cart-card", children: [
-    /* @__PURE__ */ jsx("div", { className: "chic-cart-card__head", children: /* @__PURE__ */ jsx("h2", { children: __("Résumé") }) }),
+    /* @__PURE__ */ jsx("div", { className: "chic-cart-card__head", children: /* @__PURE__ */ jsx("h2", { children: __("Summary") }) }),
     /* @__PURE__ */ jsxs("div", { className: "chic-summary-row", children: [
-      /* @__PURE__ */ jsx("span", { children: __("Sous-total") }),
+      /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
       /* @__PURE__ */ jsx("span", { children: formatMoney(String(subtotalMinor), cart.totals) })
     ] }),
     false,
@@ -37,7 +37,7 @@ function CartSummary({
       /* @__PURE__ */ jsx("span", { children: __("Total") }),
       /* @__PURE__ */ jsx("span", { children: formatMoney(String(totalExcludingShippingMinor), cart.totals) })
     ] }),
-    cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Frais de livraison calculés à l'étape suivante, selon votre adresse.") }),
+    cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Shipping costs calculated at the next step, based on your address.") }),
     /* @__PURE__ */ jsx(
       "a",
       {
@@ -51,7 +51,7 @@ function CartSummary({
           }
           setIsNavigating(true);
         },
-        children: isNavigating ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Aller au paiement") }) : __("Aller au paiement")
+        children: isNavigating ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Proceed to payment") }) : __("Proceed to payment")
       }
     ),
     paymentIcons.enabled && paymentIcons.gateways.length > 0 && /* @__PURE__ */ jsxs("div", { className: "chic-payment-icons", children: [

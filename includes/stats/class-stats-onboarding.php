@@ -62,7 +62,7 @@ final class Stats_Onboarding {
 
 	public function handle(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'Action non autorisée.', 'chic-checkout' ) );
+			wp_die( esc_html__( 'Action not allowed.', 'chic-checkout' ) );
 		}
 		check_admin_referer( self::ACTION );
 
@@ -99,19 +99,19 @@ final class Stats_Onboarding {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 					<?php wp_nonce_field( self::ACTION ); ?>
-					<h2 id="chic-onboarding-title"><?php esc_html_e( 'Vos statistiques de checkout', 'chic-checkout' ); ?></h2>
-					<p><?php esc_html_e( 'Suivez votre conversion panier → commande, l’abandon à chaque étape, votre panier moyen et l’effet de l’upsell et de l’option cadeau.', 'chic-checkout' ); ?></p>
+					<h2 id="chic-onboarding-title"><?php esc_html_e( 'Your checkout statistics', 'chic-checkout' ); ?></h2>
+					<p><?php esc_html_e( 'Track your cart → order conversion, drop-off at each step, your average order value and the effect of upsells and the gift option.', 'chic-checkout' ); ?></p>
 					<label class="chic-onboarding__share">
 						<input type="checkbox" name="share" value="1" />
 						<span>
 							<?php echo esc_html( Stats_Settings::share_label() ); ?>
-							<em><?php esc_html_e( 'Désactivable à tout moment.', 'chic-checkout' ); ?></em>
-							<a href="<?php echo esc_url( $learn_more ); ?>"><?php esc_html_e( 'En savoir plus', 'chic-checkout' ); ?></a>
+							<em><?php esc_html_e( 'Can be disabled at any time.', 'chic-checkout' ); ?></em>
+							<a href="<?php echo esc_url( $learn_more ); ?>"><?php esc_html_e( 'Learn more', 'chic-checkout' ); ?></a>
 						</span>
 					</label>
 					<div class="chic-onboarding__actions">
-						<button type="submit" name="choice" value="activate" class="button button-primary"><?php esc_html_e( 'Activer mes statistiques', 'chic-checkout' ); ?></button>
-						<button type="submit" name="choice" value="later" class="button-link"><?php esc_html_e( 'Plus tard', 'chic-checkout' ); ?></button>
+						<button type="submit" name="choice" value="activate" class="button button-primary"><?php esc_html_e( 'Enable my statistics', 'chic-checkout' ); ?></button>
+						<button type="submit" name="choice" value="later" class="button-link"><?php esc_html_e( 'Later', 'chic-checkout' ); ?></button>
 					</div>
 				</form>
 			</div>

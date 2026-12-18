@@ -26,7 +26,7 @@ function PromoCode({ cart, onChange, startEditing = false }) {
       onChange(updated);
     } catch (err) {
       countBrowser("coupon_applied", ["result", "failure"]);
-      setError(err instanceof Error ? decodeHtmlEntities(err.message) : __("Ce code promo n’est pas valide."));
+      setError(err instanceof Error ? decodeHtmlEntities(err.message) : __("This promo code is not valid."));
     } finally {
       setPending(false);
     }
@@ -61,13 +61,13 @@ function PromoCode({ cart, onChange, startEditing = false }) {
           className: "chic-promo-code__remove",
           disabled: pending,
           onClick: () => remove(coupon.code),
-          "aria-label": __("Retirer le code promo"),
+          "aria-label": __("Remove the promo code"),
           children: /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "14", height: "14", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M18 6 6 18M6 6l12 12", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round" }) })
         }
       )
     ] }, coupon.code)),
     editing ? /* @__PURE__ */ jsxs(Fragment, { children: [
-      /* @__PURE__ */ jsx("label", { className: "chic-sr-only", htmlFor: "chic-promo-code-input", children: __("Code promo") }),
+      /* @__PURE__ */ jsx("label", { className: "chic-sr-only", htmlFor: "chic-promo-code-input", children: __("Promo code") }),
       /* @__PURE__ */ jsxs("div", { className: `chic-promo-code__field ${error ? "has-error" : ""}`, children: [
         /* @__PURE__ */ jsx(
           "input",
@@ -85,7 +85,7 @@ function PromoCode({ cart, onChange, startEditing = false }) {
                 apply();
               }
             },
-            placeholder: __("Code promo"),
+            placeholder: __("Promo code"),
             autoComplete: "off",
             autoCapitalize: "characters",
             spellCheck: false,
@@ -102,14 +102,14 @@ function PromoCode({ cart, onChange, startEditing = false }) {
             disabled: pending || code.trim() === "",
             "aria-busy": pending || void 0,
             onClick: apply,
-            children: pending ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Vérification du code") }) : __("Appliquer")
+            children: pending ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Checking the code") }) : __("Apply")
           }
         )
       ] }),
       error && /* @__PURE__ */ jsx("p", { id: "chic-promo-code-error", className: "chic-promo-code__error", role: "alert", children: error })
     ] }) : /* @__PURE__ */ jsxs("button", { type: "button", className: "chic-promo-code__trigger", onClick: () => setEditing(true), children: [
       /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "13", height: "13", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M12 5v14M5 12h14", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }) }),
-      __("Ajouter un code promo")
+      __("Add a promo code")
     ] })
   ] });
 }

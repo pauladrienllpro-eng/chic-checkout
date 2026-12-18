@@ -43,7 +43,7 @@ class Shipping_Lead_Time {
 		$zones   = \WC_Shipping_Zones::get_zones();
 		$zones[] = array(
 			'zone_id'   => 0,
-			'zone_name' => __( 'Localités non couvertes par vos autres zones', 'chic-checkout' ),
+			'zone_name' => _x( 'Locations not covered by your other zones', 'delivery times', 'chic-checkout' ),
 		);
 
 		foreach ( $zones as $zone_data ) {

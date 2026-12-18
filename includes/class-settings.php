@@ -26,19 +26,19 @@ class Settings {
      */
     public static function layout() : array {
         $cart_subs = array(
-            'general' => __( 'Général', 'chic-checkout' ),
-            'upsell'  => __( 'Ventes additionnelles', 'chic-checkout' ),
+            'general' => __( 'General', 'chic-checkout' ),
+            'upsell'  => __( 'Upsells', 'chic-checkout' ),
         );
         $thankyou_subs = array(
-            'general' => __( 'Général', 'chic-checkout' ),
+            'general' => __( 'General', 'chic-checkout' ),
         );
         $general = array(
             'appearance'  => array(
-                'label' => __( 'Apparence', 'chic-checkout' ),
+                'label' => __( 'Appearance', 'chic-checkout' ),
                 'subs'  => array(),
             ),
             'reassurance' => array(
-                'label' => __( 'Réassurance', 'chic-checkout' ),
+                'label' => __( 'Reassurance', 'chic-checkout' ),
                 'subs'  => array(),
             ),
             'footer'      => array(
@@ -52,11 +52,11 @@ class Settings {
         );
         $system = array(
             'integrations' => array(
-                'label' => __( 'Intégrations', 'chic-checkout' ),
+                'label' => __( 'Integrations', 'chic-checkout' ),
                 'subs'  => array(),
             ),
             'news'         => array(
-                'label' => __( 'Nouveautés', 'chic-checkout' ),
+                'label' => __( 'What’s new', 'chic-checkout' ),
                 'subs'  => array(),
             ),
             'support'      => array(
@@ -69,30 +69,30 @@ class Settings {
                 'label' => __( 'Pages', 'chic-checkout' ),
                 'items' => array(
                     'cart'     => array(
-                        'label' => __( 'Panier', 'chic-checkout' ),
+                        'label' => __( 'Cart', 'chic-checkout' ),
                         'subs'  => $cart_subs,
                     ),
                     'checkout' => array(
                         'label' => __( 'Checkout', 'chic-checkout' ),
                         'subs'  => array(
-                            'general'  => __( 'Général', 'chic-checkout' ),
-                            'login'    => __( 'Identification', 'chic-checkout' ),
-                            'shipping' => __( 'Livraison', 'chic-checkout' ),
-                            'payment'  => __( 'Paiement', 'chic-checkout' ),
+                            'general'  => __( 'General', 'chic-checkout' ),
+                            'login'    => __( 'Sign-in', 'chic-checkout' ),
+                            'shipping' => __( 'Shipping', 'chic-checkout' ),
+                            'payment'  => __( 'Payment', 'chic-checkout' ),
                         ),
                     ),
                     'thankyou' => array(
-                        'label' => __( 'Page de confirmation', 'chic-checkout' ),
+                        'label' => __( 'Confirmation page', 'chic-checkout' ),
                         'subs'  => $thankyou_subs,
                     ),
                 ),
             ),
             array(
-                'label' => __( 'Général', 'chic-checkout' ),
+                'label' => __( 'General', 'chic-checkout' ),
                 'items' => $general,
             ),
             array(
-                'label' => __( 'Données & SEO', 'chic-checkout' ),
+                'label' => __( 'Data & SEO', 'chic-checkout' ),
                 'items' => array(
                     'seo'      => array(
                         'label' => __( 'SEO', 'chic-checkout' ),
@@ -103,13 +103,13 @@ class Settings {
                         'subs'  => array(),
                     ),
                     'stats'    => array(
-                        'label' => __( 'Statistiques', 'chic-checkout' ),
+                        'label' => __( 'Statistics', 'chic-checkout' ),
                         'subs'  => array(),
                     ),
                 ),
             ),
             array(
-                'label' => __( 'Système', 'chic-checkout' ),
+                'label' => __( 'System', 'chic-checkout' ),
                 'items' => $system,
             )
         );
@@ -347,27 +347,27 @@ class Settings {
      */
     public static function reassurance_icon_presets() : array {
         return array(
-            'card'     => __( 'Paiement (carte)', 'chic-checkout' ),
-            'shield'   => __( 'Sécurité', 'chic-checkout' ),
-            'delivery' => __( 'Livraison', 'chic-checkout' ),
-            'return'   => __( 'Retours', 'chic-checkout' ),
-            'support'  => __( 'Service client', 'chic-checkout' ),
-            'gift'     => __( 'Cadeau', 'chic-checkout' ),
-            'loyalty'  => __( 'Fidélité (étoile)', 'chic-checkout' ),
-            'account'  => __( 'Compte / suivi de commande', 'chic-checkout' ),
+            'card'     => __( 'Payment (card)', 'chic-checkout' ),
+            'shield'   => __( 'Security', 'chic-checkout' ),
+            'delivery' => __( 'Shipping', 'chic-checkout' ),
+            'return'   => __( 'Returns', 'chic-checkout' ),
+            'support'  => __( 'Customer service', 'chic-checkout' ),
+            'gift'     => __( 'Gift', 'chic-checkout' ),
+            'loyalty'  => __( 'Loyalty (star)', 'chic-checkout' ),
+            'account'  => __( 'Account / order tracking', 'chic-checkout' ),
         );
     }
 
     /** Jours ISO-8601 (1 = lundi ... 7 = dimanche), même convention que date('N'). */
     public static function weekdays() : array {
         return array(
-            1 => __( 'Lundi', 'chic-checkout' ),
-            2 => __( 'Mardi', 'chic-checkout' ),
-            3 => __( 'Mercredi', 'chic-checkout' ),
-            4 => __( 'Jeudi', 'chic-checkout' ),
-            5 => __( 'Vendredi', 'chic-checkout' ),
-            6 => __( 'Samedi', 'chic-checkout' ),
-            7 => __( 'Dimanche', 'chic-checkout' ),
+            1 => __( 'Monday', 'chic-checkout' ),
+            2 => __( 'Tuesday', 'chic-checkout' ),
+            3 => __( 'Wednesday', 'chic-checkout' ),
+            4 => __( 'Thursday', 'chic-checkout' ),
+            5 => __( 'Friday', 'chic-checkout' ),
+            6 => __( 'Saturday', 'chic-checkout' ),
+            7 => __( 'Sunday', 'chic-checkout' ),
         );
     }
 
@@ -432,34 +432,34 @@ class Settings {
             'logo_id'                         => 0,
             'logo_text'                       => '',
             'field_style'                     => 'boxed',
-            'order_summary_label'             => __( 'Récapitulatif de commande', 'chic-checkout' ),
+            'order_summary_label'             => __( 'Order summary', 'chic-checkout' ),
             'show_stepper'                    => true,
-            'step_name_1'                     => __( 'Identification', 'chic-checkout' ),
-            'step_name_2'                     => __( 'Livraison', 'chic-checkout' ),
-            'step_name_3'                     => __( 'Paiement', 'chic-checkout' ),
+            'step_name_1'                     => __( 'Sign-in', 'chic-checkout' ),
+            'step_name_2'                     => __( 'Shipping', 'chic-checkout' ),
+            'step_name_3'                     => __( 'Payment', 'chic-checkout' ),
             'step_numbering'                  => false,
-            'cta_billing_label'               => __( 'Continuer', 'chic-checkout' ),
-            'cta_payment_label'               => __( 'Payer', 'chic-checkout' ),
+            'cta_billing_label'               => __( 'Continue', 'chic-checkout' ),
+            'cta_payment_label'               => __( 'Pay', 'chic-checkout' ),
             'show_terms_checkbox'             => true,
-            'terms_checkbox_label'            => __( "J'ai lu et j'accepte les [conditions générales de vente] du site.", 'chic-checkout' ),
+            'terms_checkbox_label'            => __( 'I have read and accept the site’s [terms and conditions of sale].', 'chic-checkout' ),
             'progressive_shipping_form'       => true,
             'google_places_api_key'           => '',
-            'free_shipping_label'             => __( 'Offerte', 'chic-checkout' ),
-            'cta_shipping_address_label'      => __( 'Continuer', 'chic-checkout' ),
-            'cta_shipping_method_label'       => __( 'Continuer', 'chic-checkout' ),
+            'free_shipping_label'             => _x( 'Free', 'shipping price', 'chic-checkout' ),
+            'cta_shipping_address_label'      => __( 'Continue', 'chic-checkout' ),
+            'cta_shipping_method_label'       => __( 'Continue', 'chic-checkout' ),
             'shipping_lead_times'             => array(),
-            'back_label'                      => __( 'Panier', 'chic-checkout' ),
+            'back_label'                      => __( 'Cart', 'chic-checkout' ),
             'back_target'                     => 'default',
             'back_custom_url'                 => '',
             'login_intro_title'               => '',
             'login_intro_text'                => '',
-            'cta_login_email_label'           => __( 'Continuer', 'chic-checkout' ),
-            'cta_login_password_label'        => __( 'Se connecter', 'chic-checkout' ),
-            'cta_login_guest_label'           => __( 'Continuer en invité', 'chic-checkout' ),
-            'cta_login_register_label'        => __( 'Créer mon compte', 'chic-checkout' ),
+            'cta_login_email_label'           => __( 'Continue', 'chic-checkout' ),
+            'cta_login_password_label'        => __( 'Sign in', 'chic-checkout' ),
+            'cta_login_guest_label'           => __( 'Continue as guest', 'chic-checkout' ),
+            'cta_login_register_label'        => __( 'Create my account', 'chic-checkout' ),
             'contact_style'                   => 'icon',
             'contact_label'                   => __( 'Contact', 'chic-checkout' ),
-            'contact_popup_title'             => __( 'Nous contacter', 'chic-checkout' ),
+            'contact_popup_title'             => __( 'Contact us', 'chic-checkout' ),
             'contact_popup_text'              => '',
             'contact_page_enabled'            => false,
             'contact_page_url'                => '',
@@ -474,20 +474,20 @@ class Settings {
             'contact_phone_end'               => '',
             'footer_links'                    => array(),
             'footer_contrast_toggle_enabled'  => true,
-            'footer_contrast_toggle_label'    => __( 'Contraste élevé', 'chic-checkout' ),
+            'footer_contrast_toggle_label'    => __( 'High contrast', 'chic-checkout' ),
             'reassurance_items'               => array(),
             'reassurance_mobile_enabled'      => false,
-            'thankyou_intro_text'             => __( 'Merci pour votre commande, {prenom} !', 'chic-checkout' ),
+            'thankyou_intro_text'             => __( 'Thank you for your order, {first_name}!', 'chic-checkout' ),
             'thankyou_show_delivery_estimate' => true,
-            'thankyou_back_label'             => __( 'Continuer mes achats', 'chic-checkout' ),
+            'thankyou_back_label'             => __( 'Continue shopping', 'chic-checkout' ),
             'thankyou_back_target'            => 'default',
             'thankyou_back_custom_url'        => '',
             'cart_back_target'                => 'shop',
             'cart_back_custom_url'            => '',
-            'cart_back_label'                 => __( 'Continuer mes achats', 'chic-checkout' ),
-            'empty_cart_text'                 => __( 'Votre panier est vide pour le moment.', 'chic-checkout' ),
+            'cart_back_label'                 => __( 'Continue shopping', 'chic-checkout' ),
+            'empty_cart_text'                 => __( 'Your cart is currently empty.', 'chic-checkout' ),
             'cart_payment_icons_enabled'      => false,
-            'cart_payment_icons_label'        => __( 'Paiement 100% sécurisé', 'chic-checkout' ),
+            'cart_payment_icons_label'        => __( '100% secure payment', 'chic-checkout' ),
             'cart_promo_code_enabled'         => true,
             'cart_display'                    => 'page',
             'cart_panel_style'                => 'standard',
@@ -499,7 +499,7 @@ class Settings {
             'cart_panel_upsell_icon'          => 'plus',
             'cart_panel_nudge'                => true,
             'cart_upsell_enabled'             => false,
-            'cart_upsell_title'               => __( 'Vous aimerez aussi', 'chic-checkout' ),
+            'cart_upsell_title'               => __( 'You may also like', 'chic-checkout' ),
             'cart_upsell_count'               => 4,
             'seo_noindex'                     => true,
             'seo_nofollow'                    => true,
@@ -549,7 +549,7 @@ class Settings {
             true
         );
         $admin = array(
-            'chooseMedia'     => __( 'Choisir un média', 'chic-checkout' ),
+            'chooseMedia'     => __( 'Choose a media file', 'chic-checkout' ),
             'releasesSeenUrl' => ( Releases::has_unseen() ? Releases::seen_url() : '' ),
             'supportUrl'      => admin_url( 'admin.php?page=' . self::PAGE_SLUG . '&chic-tab=support' ),
         );
@@ -574,21 +574,21 @@ class Settings {
         );
         add_settings_field(
             'logo_text',
-            __( 'Texte alternatif', 'chic-checkout' ),
+            __( 'Alt text', 'chic-checkout' ),
             array($this, 'render_logo_text_field'),
             self::PAGE_SLUG . '_appearance',
             'chic_tab_appearance'
         );
         add_settings_field(
             'field_style',
-            __( 'Style des champs', 'chic-checkout' ),
+            __( 'Field style', 'chic-checkout' ),
             array($this, 'render_field_style_field'),
             self::PAGE_SLUG . '_appearance',
             'chic_tab_appearance'
         );
         add_settings_field(
             'order_summary_label',
-            __( 'Texte du récapitulatif', 'chic-checkout' ),
+            __( 'Summary text', 'chic-checkout' ),
             array($this, 'render_order_summary_label_field'),
             self::PAGE_SLUG . '_appearance',
             'chic_tab_appearance'
@@ -609,68 +609,68 @@ class Settings {
         );
         add_settings_field(
             'step_numbering',
-            __( 'Numérotation', 'chic-checkout' ),
+            __( 'Numbering', 'chic-checkout' ),
             array($this, 'render_step_numbering_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps'
         );
         add_settings_field(
             'step_name_1',
-            __( 'Nom - Étape 1', 'chic-checkout' ),
+            __( 'Name - Step 1', 'chic-checkout' ),
             array($this, 'render_step_name_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps',
             array(
                 'index'   => 1,
-                'default' => __( 'Identification', 'chic-checkout' ),
+                'default' => __( 'Sign-in', 'chic-checkout' ),
             )
         );
         add_settings_field(
             'step_name_2',
-            __( 'Nom - Étape 2', 'chic-checkout' ),
+            __( 'Name - Step 2', 'chic-checkout' ),
             array($this, 'render_step_name_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps',
             array(
                 'index'   => 2,
-                'default' => __( 'Livraison', 'chic-checkout' ),
+                'default' => __( 'Shipping', 'chic-checkout' ),
             )
         );
         add_settings_field(
             'step_name_3',
-            __( 'Nom - Étape 3', 'chic-checkout' ),
+            __( 'Name - Step 3', 'chic-checkout' ),
             array($this, 'render_step_name_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps',
             array(
                 'index'   => 3,
-                'default' => __( 'Paiement', 'chic-checkout' ),
+                'default' => __( 'Payment', 'chic-checkout' ),
             )
         );
         add_settings_field(
             'cta_billing_label',
-            __( 'Texte bouton - Facturation', 'chic-checkout' ),
+            __( 'Button text - Billing', 'chic-checkout' ),
             array($this, 'render_cta_billing_label_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps'
         );
         add_settings_field(
             'cta_payment_label',
-            __( 'Texte bouton - Paiement', 'chic-checkout' ),
+            __( 'Button text - Payment', 'chic-checkout' ),
             array($this, 'render_cta_payment_label_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps'
         );
         add_settings_field(
             'show_terms_checkbox',
-            __( 'Case CGV', 'chic-checkout' ),
+            __( 'Terms checkbox', 'chic-checkout' ),
             array($this, 'render_show_terms_checkbox_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps'
         );
         add_settings_field(
             'terms_checkbox_label',
-            __( 'Texte de la case CGV', 'chic-checkout' ),
+            __( 'Terms checkbox text', 'chic-checkout' ),
             array($this, 'render_terms_checkbox_label_field'),
             self::PAGE_SLUG . '_steps',
             'chic_tab_steps'
@@ -684,49 +684,49 @@ class Settings {
         );
         add_settings_field(
             'shipping_pickup_points_info',
-            __( 'Points relais', 'chic-checkout' ),
+            __( 'Pickup points', 'chic-checkout' ),
             array($this, 'render_shipping_pickup_points_info_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'progressive_shipping_form',
-            __( 'Formulaire progressif', 'chic-checkout' ),
+            __( 'Progressive form', 'chic-checkout' ),
             array($this, 'render_progressive_shipping_form_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'google_places_api_key',
-            __( 'Clé API Google Places', 'chic-checkout' ),
+            __( 'Google Places API key', 'chic-checkout' ),
             array($this, 'render_google_places_api_key_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'free_shipping_label',
-            __( 'Libellé livraison gratuite', 'chic-checkout' ),
+            __( 'Label for free shipping', 'chic-checkout' ),
             array($this, 'render_free_shipping_label_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'cta_shipping_address_label',
-            __( 'Texte bouton - Adresse', 'chic-checkout' ),
+            __( 'Button text - Address', 'chic-checkout' ),
             array($this, 'render_cta_shipping_address_label_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'cta_shipping_method_label',
-            __( 'Texte bouton - Mode de livraison', 'chic-checkout' ),
+            __( 'Button text - Shipping method', 'chic-checkout' ),
             array($this, 'render_cta_shipping_method_label_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
         );
         add_settings_field(
             'shipping_lead_times',
-            __( 'Délais de livraison', 'chic-checkout' ),
+            __( 'Delivery times', 'chic-checkout' ),
             array($this, 'render_shipping_lead_times_field'),
             self::PAGE_SLUG . '_shipping',
             'chic_tab_shipping'
@@ -740,7 +740,7 @@ class Settings {
         );
         add_settings_field(
             'back_label',
-            __( 'Texte du lien', 'chic-checkout' ),
+            __( 'Link text', 'chic-checkout' ),
             array($this, 'render_back_label_field'),
             self::PAGE_SLUG . '_back',
             'chic_tab_back'
@@ -761,42 +761,42 @@ class Settings {
         );
         add_settings_field(
             'login_intro_title',
-            __( 'Titre d\'introduction', 'chic-checkout' ),
+            __( 'Intro title', 'chic-checkout' ),
             array($this, 'render_login_intro_title_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
         );
         add_settings_field(
             'login_intro_text',
-            __( 'Texte d\'introduction', 'chic-checkout' ),
+            __( 'Intro text', 'chic-checkout' ),
             array($this, 'render_login_intro_text_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
         );
         add_settings_field(
             'cta_login_email_label',
-            __( 'Texte bouton - Vérifier l\'email', 'chic-checkout' ),
+            __( 'Button text - Check email', 'chic-checkout' ),
             array($this, 'render_cta_login_email_label_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
         );
         add_settings_field(
             'cta_login_password_label',
-            __( 'Texte bouton - Connexion', 'chic-checkout' ),
+            __( 'Button text - Sign in', 'chic-checkout' ),
             array($this, 'render_cta_login_password_label_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
         );
         add_settings_field(
             'cta_login_guest_label',
-            __( 'Texte bouton - Continuer en invité', 'chic-checkout' ),
+            __( 'Button text - Continue as guest', 'chic-checkout' ),
             array($this, 'render_cta_login_guest_label_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
         );
         add_settings_field(
             'cta_login_register_label',
-            __( 'Texte bouton - Créer un compte', 'chic-checkout' ),
+            __( 'Button text - Create an account', 'chic-checkout' ),
             array($this, 'render_cta_login_register_label_field'),
             self::PAGE_SLUG . '_login',
             'chic_tab_login'
@@ -817,21 +817,21 @@ class Settings {
         );
         add_settings_field(
             'contact_label',
-            __( 'Texte / info-bulle', 'chic-checkout' ),
+            __( 'Text / tooltip', 'chic-checkout' ),
             array($this, 'render_contact_label_field'),
             self::PAGE_SLUG . '_contact',
             'chic_tab_contact'
         );
         add_settings_field(
             'contact_popup_content',
-            __( 'Titre et texte de la popin', 'chic-checkout' ),
+            __( 'Popup title and text', 'chic-checkout' ),
             array($this, 'render_contact_popup_content_field'),
             self::PAGE_SLUG . '_contact',
             'chic_tab_contact'
         );
         add_settings_field(
             'contact_channels',
-            __( 'Canaux', 'chic-checkout' ),
+            __( 'Channels', 'chic-checkout' ),
             array($this, 'render_contact_channels_field'),
             self::PAGE_SLUG . '_contact',
             'chic_tab_contact'
@@ -845,14 +845,14 @@ class Settings {
         );
         add_settings_field(
             'footer_links',
-            __( 'Liens', 'chic-checkout' ),
+            __( 'Links', 'chic-checkout' ),
             array($this, 'render_footer_links_field'),
             self::PAGE_SLUG . '_footer',
             'chic_tab_footer'
         );
         add_settings_field(
             'footer_contrast_toggle',
-            __( 'Toggle contraste élevé', 'chic-checkout' ),
+            __( 'High contrast toggle', 'chic-checkout' ),
             array($this, 'render_footer_contrast_toggle_field'),
             self::PAGE_SLUG . '_footer',
             'chic_tab_footer'
@@ -866,7 +866,7 @@ class Settings {
         );
         add_settings_field(
             'reassurance_items',
-            __( 'Blocs de réassurance', 'chic-checkout' ),
+            __( 'Reassurance blocks', 'chic-checkout' ),
             array($this, 'render_reassurance_items_field'),
             self::PAGE_SLUG . '_reassurance',
             'chic_tab_reassurance'
@@ -880,28 +880,28 @@ class Settings {
         );
         add_settings_field(
             'thankyou_intro_text',
-            __( "Texte d'introduction", 'chic-checkout' ),
+            __( 'Intro text', 'chic-checkout' ),
             array($this, 'render_thankyou_intro_text_field'),
             self::PAGE_SLUG . '_thankyou',
             'chic_tab_thankyou'
         );
         add_settings_field(
             'thankyou_show_delivery_estimate',
-            __( 'Délai de livraison estimé', 'chic-checkout' ),
+            __( 'Estimated delivery time', 'chic-checkout' ),
             array($this, 'render_thankyou_show_delivery_estimate_field'),
             self::PAGE_SLUG . '_thankyou',
             'chic_tab_thankyou'
         );
         add_settings_field(
             'thankyou_back_label',
-            __( 'Texte du lien retour', 'chic-checkout' ),
+            __( 'Back link text', 'chic-checkout' ),
             array($this, 'render_thankyou_back_label_field'),
             self::PAGE_SLUG . '_thankyou',
             'chic_tab_thankyou'
         );
         add_settings_field(
             'thankyou_back_target',
-            __( 'Destination du lien retour', 'chic-checkout' ),
+            __( 'Back link destination', 'chic-checkout' ),
             array($this, 'render_thankyou_back_target_field'),
             self::PAGE_SLUG . '_thankyou',
             'chic_tab_thankyou'
@@ -915,7 +915,7 @@ class Settings {
         );
         add_settings_field(
             'cart_display',
-            __( 'Type de panier', 'chic-checkout' ),
+            __( 'Cart type', 'chic-checkout' ),
             array($this, 'render_cart_display_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
@@ -932,35 +932,35 @@ class Settings {
         );
         add_settings_field(
             'cart_back',
-            __( 'Flèche retour', 'chic-checkout' ),
+            __( 'Back arrow', 'chic-checkout' ),
             array($this, 'render_cart_back_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
         );
         add_settings_field(
             'empty_cart_text',
-            __( 'Panier vide', 'chic-checkout' ),
+            __( 'Empty cart', 'chic-checkout' ),
             array($this, 'render_empty_cart_text_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
         );
         add_settings_field(
             'cart_promo_code_enabled',
-            __( 'Code promo', 'chic-checkout' ),
+            __( 'Promo code', 'chic-checkout' ),
             array($this, 'render_cart_promo_code_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
         );
         add_settings_field(
             'cart_upsell',
-            __( 'Carousel upsell', 'chic-checkout' ),
+            __( 'Upsell carousel', 'chic-checkout' ),
             array($this, 'render_cart_upsell_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
         );
         add_settings_field(
             'cart_payment_icons',
-            __( 'Moyens de paiement sous le bouton', 'chic-checkout' ),
+            __( 'Payment methods below the button', 'chic-checkout' ),
             array($this, 'render_cart_payment_icons_field'),
             self::PAGE_SLUG . '_cart',
             'chic_tab_cart'
@@ -988,14 +988,14 @@ class Settings {
         );
         add_settings_field(
             'seo_robots',
-            __( 'Indexation', 'chic-checkout' ),
+            __( 'Indexing', 'chic-checkout' ),
             array($this, 'render_seo_robots_field'),
             self::PAGE_SLUG . '_seo',
             'chic_tab_seo'
         );
         add_settings_field(
             'seo_meta_title',
-            __( 'Titre de la page', 'chic-checkout' ),
+            __( 'Page title', 'chic-checkout' ),
             array($this, 'render_seo_meta_title_field'),
             self::PAGE_SLUG . '_seo',
             'chic_tab_seo'
@@ -1016,14 +1016,14 @@ class Settings {
         );
         add_settings_field(
             'integrations',
-            __( 'Intégrations tierces', 'chic-checkout' ),
+            __( 'Third-party integrations', 'chic-checkout' ),
             array($this, 'render_integrations_field'),
             self::PAGE_SLUG . '_integrations',
             'chic_tab_integrations'
         );
         add_settings_field(
             'payment_support',
-            __( 'Moyens de paiement compatibles', 'chic-checkout' ),
+            __( 'Compatible payment methods', 'chic-checkout' ),
             array($this, 'render_payment_support_field'),
             self::PAGE_SLUG . '_integrations',
             'chic_tab_integrations'
@@ -1037,7 +1037,7 @@ class Settings {
         );
         add_settings_field(
             'releases',
-            __( 'Notes de version', 'chic-checkout' ),
+            __( 'Release notes', 'chic-checkout' ),
             array($this, 'render_releases_field'),
             self::PAGE_SLUG . '_news',
             'chic_tab_news'
@@ -1052,7 +1052,7 @@ class Settings {
         );
         add_settings_field(
             'support_contact',
-            __( 'Obtenir de l’aide', 'chic-checkout' ),
+            __( 'Get help', 'chic-checkout' ),
             array($this, 'render_support_contact_field'),
             self::PAGE_SLUG . '_support',
             'chic_tab_support'
@@ -1073,7 +1073,7 @@ class Settings {
         );
         add_settings_field(
             'tracking_debug_mode',
-            __( 'Mode debug', 'chic-checkout' ),
+            __( 'Debug mode', 'chic-checkout' ),
             array($this, 'render_tracking_debug_field'),
             self::PAGE_SLUG . '_tracking',
             'chic_tab_tracking'
@@ -1089,34 +1089,34 @@ class Settings {
             'logo_id'                         => ( isset( $value['logo_id'] ) ? absint( $value['logo_id'] ) : 0 ),
             'logo_text'                       => sanitize_text_field( $value['logo_text'] ?? '' ),
             'field_style'                     => ( in_array( $value['field_style'] ?? '', array('boxed', 'underline'), true ) ? $value['field_style'] : 'boxed' ),
-            'order_summary_label'             => ( sanitize_text_field( $value['order_summary_label'] ?? '' ) ?: __( 'Récapitulatif de commande', 'chic-checkout' ) ),
+            'order_summary_label'             => ( sanitize_text_field( $value['order_summary_label'] ?? '' ) ?: __( 'Order summary', 'chic-checkout' ) ),
             'show_stepper'                    => !empty( $value['show_stepper'] ),
-            'step_name_1'                     => ( sanitize_text_field( $value['step_name_1'] ?? '' ) ?: __( 'Identification', 'chic-checkout' ) ),
-            'step_name_2'                     => ( sanitize_text_field( $value['step_name_2'] ?? '' ) ?: __( 'Livraison', 'chic-checkout' ) ),
-            'step_name_3'                     => ( sanitize_text_field( $value['step_name_3'] ?? '' ) ?: __( 'Paiement', 'chic-checkout' ) ),
+            'step_name_1'                     => ( sanitize_text_field( $value['step_name_1'] ?? '' ) ?: __( 'Sign-in', 'chic-checkout' ) ),
+            'step_name_2'                     => ( sanitize_text_field( $value['step_name_2'] ?? '' ) ?: __( 'Shipping', 'chic-checkout' ) ),
+            'step_name_3'                     => ( sanitize_text_field( $value['step_name_3'] ?? '' ) ?: __( 'Payment', 'chic-checkout' ) ),
             'step_numbering'                  => !empty( $value['step_numbering'] ),
-            'cta_billing_label'               => ( sanitize_text_field( $value['cta_billing_label'] ?? '' ) ?: __( 'Continuer', 'chic-checkout' ) ),
-            'cta_payment_label'               => ( sanitize_text_field( $value['cta_payment_label'] ?? '' ) ?: __( 'Payer', 'chic-checkout' ) ),
+            'cta_billing_label'               => ( sanitize_text_field( $value['cta_billing_label'] ?? '' ) ?: __( 'Continue', 'chic-checkout' ) ),
+            'cta_payment_label'               => ( sanitize_text_field( $value['cta_payment_label'] ?? '' ) ?: __( 'Pay', 'chic-checkout' ) ),
             'show_terms_checkbox'             => !empty( $value['show_terms_checkbox'] ),
-            'terms_checkbox_label'            => ( sanitize_text_field( $value['terms_checkbox_label'] ?? '' ) ?: __( "J'ai lu et j'accepte les [conditions générales de vente] du site.", 'chic-checkout' ) ),
+            'terms_checkbox_label'            => ( sanitize_text_field( $value['terms_checkbox_label'] ?? '' ) ?: __( 'I have read and accept the site’s [terms and conditions of sale].', 'chic-checkout' ) ),
             'progressive_shipping_form'       => !empty( $value['progressive_shipping_form'] ),
             'google_places_api_key'           => sanitize_text_field( $value['google_places_api_key'] ?? '' ),
-            'free_shipping_label'             => ( sanitize_text_field( $value['free_shipping_label'] ?? '' ) ?: __( 'Offerte', 'chic-checkout' ) ),
-            'cta_shipping_address_label'      => ( sanitize_text_field( $value['cta_shipping_address_label'] ?? '' ) ?: __( 'Continuer', 'chic-checkout' ) ),
-            'cta_shipping_method_label'       => ( sanitize_text_field( $value['cta_shipping_method_label'] ?? '' ) ?: __( 'Continuer', 'chic-checkout' ) ),
+            'free_shipping_label'             => ( sanitize_text_field( $value['free_shipping_label'] ?? '' ) ?: _x( 'Free', 'shipping price', 'chic-checkout' ) ),
+            'cta_shipping_address_label'      => ( sanitize_text_field( $value['cta_shipping_address_label'] ?? '' ) ?: __( 'Continue', 'chic-checkout' ) ),
+            'cta_shipping_method_label'       => ( sanitize_text_field( $value['cta_shipping_method_label'] ?? '' ) ?: __( 'Continue', 'chic-checkout' ) ),
             'shipping_lead_times'             => array_filter( array_map( 'sanitize_text_field', (array) ($value['shipping_lead_times'] ?? array()) ) ),
-            'back_label'                      => ( sanitize_text_field( $value['back_label'] ?? '' ) ?: __( 'Panier', 'chic-checkout' ) ),
+            'back_label'                      => ( sanitize_text_field( $value['back_label'] ?? '' ) ?: __( 'Cart', 'chic-checkout' ) ),
             'back_target'                     => ( in_array( $value['back_target'] ?? '', array('default', 'custom'), true ) ? $value['back_target'] : 'default' ),
             'back_custom_url'                 => esc_url_raw( $value['back_custom_url'] ?? '' ),
             'login_intro_title'               => sanitize_text_field( $value['login_intro_title'] ?? '' ),
             'login_intro_text'                => sanitize_textarea_field( $value['login_intro_text'] ?? '' ),
-            'cta_login_email_label'           => ( sanitize_text_field( $value['cta_login_email_label'] ?? '' ) ?: __( 'Continuer', 'chic-checkout' ) ),
-            'cta_login_password_label'        => ( sanitize_text_field( $value['cta_login_password_label'] ?? '' ) ?: __( 'Se connecter', 'chic-checkout' ) ),
-            'cta_login_guest_label'           => ( sanitize_text_field( $value['cta_login_guest_label'] ?? '' ) ?: __( 'Continuer en invité', 'chic-checkout' ) ),
-            'cta_login_register_label'        => ( sanitize_text_field( $value['cta_login_register_label'] ?? '' ) ?: __( 'Créer mon compte', 'chic-checkout' ) ),
+            'cta_login_email_label'           => ( sanitize_text_field( $value['cta_login_email_label'] ?? '' ) ?: __( 'Continue', 'chic-checkout' ) ),
+            'cta_login_password_label'        => ( sanitize_text_field( $value['cta_login_password_label'] ?? '' ) ?: __( 'Sign in', 'chic-checkout' ) ),
+            'cta_login_guest_label'           => ( sanitize_text_field( $value['cta_login_guest_label'] ?? '' ) ?: __( 'Continue as guest', 'chic-checkout' ) ),
+            'cta_login_register_label'        => ( sanitize_text_field( $value['cta_login_register_label'] ?? '' ) ?: __( 'Create my account', 'chic-checkout' ) ),
             'contact_style'                   => ( in_array( $value['contact_style'] ?? '', array('icon', 'icon-filled', 'text'), true ) ? $value['contact_style'] : 'icon' ),
             'contact_label'                   => ( sanitize_text_field( $value['contact_label'] ?? '' ) ?: __( 'Contact', 'chic-checkout' ) ),
-            'contact_popup_title'             => ( sanitize_text_field( $value['contact_popup_title'] ?? '' ) ?: __( 'Nous contacter', 'chic-checkout' ) ),
+            'contact_popup_title'             => ( sanitize_text_field( $value['contact_popup_title'] ?? '' ) ?: __( 'Contact us', 'chic-checkout' ) ),
             'contact_popup_text'              => sanitize_textarea_field( $value['contact_popup_text'] ?? '' ),
             'contact_page_enabled'            => !empty( $value['contact_page_enabled'] ),
             'contact_page_url'                => esc_url_raw( $value['contact_page_url'] ?? '' ),
@@ -1131,18 +1131,18 @@ class Settings {
             'contact_phone_end'               => $this->sanitize_time( $value['contact_phone_end'] ?? '' ),
             'footer_links'                    => $this->sanitize_footer_links( $value['footer_links'] ?? array() ),
             'footer_contrast_toggle_enabled'  => !empty( $value['footer_contrast_toggle_enabled'] ),
-            'footer_contrast_toggle_label'    => ( sanitize_text_field( $value['footer_contrast_toggle_label'] ?? '' ) ?: __( 'Contraste élevé', 'chic-checkout' ) ),
+            'footer_contrast_toggle_label'    => ( sanitize_text_field( $value['footer_contrast_toggle_label'] ?? '' ) ?: __( 'High contrast', 'chic-checkout' ) ),
             'reassurance_items'               => $this->sanitize_reassurance_items( $value['reassurance_items'] ?? array() ),
             'reassurance_mobile_enabled'      => !empty( $value['reassurance_mobile_enabled'] ),
-            'thankyou_intro_text'             => ( sanitize_text_field( $value['thankyou_intro_text'] ?? '' ) ?: __( 'Merci pour votre commande, {prenom} !', 'chic-checkout' ) ),
+            'thankyou_intro_text'             => ( sanitize_text_field( $value['thankyou_intro_text'] ?? '' ) ?: __( 'Thank you for your order, {first_name}!', 'chic-checkout' ) ),
             'thankyou_show_delivery_estimate' => !empty( $value['thankyou_show_delivery_estimate'] ),
-            'thankyou_back_label'             => ( sanitize_text_field( $value['thankyou_back_label'] ?? '' ) ?: __( 'Continuer mes achats', 'chic-checkout' ) ),
+            'thankyou_back_label'             => ( sanitize_text_field( $value['thankyou_back_label'] ?? '' ) ?: __( 'Continue shopping', 'chic-checkout' ) ),
             'thankyou_back_target'            => ( in_array( $value['thankyou_back_target'] ?? '', array('default', 'custom'), true ) ? $value['thankyou_back_target'] : 'default' ),
             'thankyou_back_custom_url'        => esc_url_raw( $value['thankyou_back_custom_url'] ?? '' ),
             'cart_back_target'                => ( in_array( $value['cart_back_target'] ?? '', array('last_product', 'shop', 'custom'), true ) ? $value['cart_back_target'] : 'shop' ),
             'cart_back_custom_url'            => esc_url_raw( $value['cart_back_custom_url'] ?? '' ),
-            'cart_back_label'                 => ( sanitize_text_field( $value['cart_back_label'] ?? '' ) ?: __( 'Continuer mes achats', 'chic-checkout' ) ),
-            'empty_cart_text'                 => ( sanitize_text_field( $value['empty_cart_text'] ?? '' ) ?: __( 'Votre panier est vide pour le moment.', 'chic-checkout' ) ),
+            'cart_back_label'                 => ( sanitize_text_field( $value['cart_back_label'] ?? '' ) ?: __( 'Continue shopping', 'chic-checkout' ) ),
+            'empty_cart_text'                 => ( sanitize_text_field( $value['empty_cart_text'] ?? '' ) ?: __( 'Your cart is currently empty.', 'chic-checkout' ) ),
             'cart_payment_icons_enabled'      => !empty( $value['cart_payment_icons_enabled'] ),
             'cart_payment_icons_label'        => sanitize_text_field( $value['cart_payment_icons_label'] ?? '' ),
             'cart_promo_code_enabled'         => !empty( $value['cart_promo_code_enabled'] ),
@@ -1156,7 +1156,7 @@ class Settings {
             'cart_panel_upsell_icon'          => ( in_array( $value['cart_panel_upsell_icon'] ?? '', array('plus', 'bag'), true ) ? $value['cart_panel_upsell_icon'] : 'plus' ),
             'cart_panel_nudge'                => !empty( $value['cart_panel_nudge'] ),
             'cart_upsell_enabled'             => !empty( $value['cart_upsell_enabled'] ),
-            'cart_upsell_title'               => ( sanitize_text_field( $value['cart_upsell_title'] ?? '' ) ?: __( 'Vous aimerez aussi', 'chic-checkout' ) ),
+            'cart_upsell_title'               => ( sanitize_text_field( $value['cart_upsell_title'] ?? '' ) ?: __( 'You may also like', 'chic-checkout' ) ),
             'cart_upsell_count'               => min( 5, max( 3, absint( $value['cart_upsell_count'] ?? 4 ) ) ),
             'seo_noindex'                     => !empty( $value['seo_noindex'] ),
             'seo_nofollow'                    => !empty( $value['seo_nofollow'] ),
@@ -1310,7 +1310,7 @@ class Settings {
         ?>"
 			>
 				<?php 
-        esc_html_e( 'Retirer', 'chic-checkout' );
+        esc_html_e( 'Remove', 'chic-checkout' );
         ?>
 			</button>
 			<p class="description chic-media-hint" style="margin-top:6px;"><?php 
@@ -1325,9 +1325,9 @@ class Settings {
         $this->render_media_field(
             'logo_id',
             (int) $settings['logo_id'],
-            __( 'Choisir un logo', 'chic-checkout' ),
-            __( 'Choisir un logo', 'chic-checkout' ),
-            __( 'Format conseillé : PNG à fond transparent (ou SVG si votre site l’accepte), 64 px de haut, largeur libre (affiché à 32 px de haut, doublé pour les écrans haute définition). Moins de 100 Ko. Un seul logo pour toutes les tailles d’écran.', 'chic-checkout' )
+            __( 'Choose a logo', 'chic-checkout' ),
+            __( 'Choose a logo', 'chic-checkout' ),
+            __( 'Recommended format: PNG with a transparent background (or SVG if your site allows it), 64 px high, any width (displayed 32 px high, doubled for high-resolution screens). Under 100 KB. A single logo for all screen sizes.', 'chic-checkout' )
         );
     }
 
@@ -1349,7 +1349,7 @@ class Settings {
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( "Utilisé si aucun logo n'est choisi ci-dessus. Ex : le nom de votre marque, ou un message comme \"Terminer ma commande\". Sans réglage, le nom ou le logo déjà configuré dans WordPress (Réglages > Général / Personnaliser) est utilisé automatiquement.", 'chic-checkout' );
+        esc_html_e( 'Used if no logo is chosen above. E.g. your brand name, or a message like "Complete my order". If left empty, the name or logo already set in WordPress (Settings > General / Customize) is used automatically.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1368,12 +1368,12 @@ class Settings {
         echo esc_attr( $settings['order_summary_label'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Récapitulatif de commande', 'chic-checkout' );
+        esc_attr_e( 'Order summary', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( "Affiché replié, avant que le client ne déplie le détail de sa commande.", 'chic-checkout' );
+        esc_html_e( 'Shown collapsed, before the customer expands the order details.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1394,12 +1394,12 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher la barre de progression (étapes)', 'chic-checkout' );
+        esc_html_e( 'Show the progress bar (steps)', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description">
 			<?php 
-        esc_html_e( "D'autres présentations du stepper (templates au choix) pourront être proposées ici plus tard.", 'chic-checkout' );
+        esc_html_e( 'Other stepper layouts (choice of templates) may be offered here later.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1420,7 +1420,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Numéroter les étapes (ex : "1 - Identification")', 'chic-checkout' );
+        esc_html_e( 'Number the steps (e.g. "1 - Sign in")', 'chic-checkout' );
         ?>
 		</label>
 		<?php 
@@ -1480,11 +1480,11 @@ class Settings {
     }
 
     public function render_cta_billing_label_field() : void {
-        $this->render_cta_label_field( 'cta_billing_label', __( 'Continuer', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_billing_label', __( 'Continue', 'chic-checkout' ) );
     }
 
     public function render_cta_payment_label_field() : void {
-        $this->render_cta_label_field( 'cta_payment_label', __( 'Payer', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_payment_label', __( 'Pay', 'chic-checkout' ) );
     }
 
     public function render_show_terms_checkbox_field() : void {
@@ -1502,12 +1502,12 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher une case à cocher CGV avant le bouton de paiement', 'chic-checkout' );
+        esc_html_e( 'Show a terms and conditions checkbox before the payment button', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description">
 			<?php 
-        esc_html_e( "Le contenu déplié au clic reprend automatiquement la page \"Conditions générales de vente\" configurée dans Réglages WooCommerce > Avancé > Pages. Sans page configurée, la case n'est pas affichée.", 'chic-checkout' );
+        esc_html_e( 'The content expanded on click automatically uses the "Terms and conditions" page set in WooCommerce Settings > Advanced > Pages. If no page is set, the checkbox is not shown.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1520,15 +1520,15 @@ class Settings {
 			<div class="notice notice-warning inline" style="margin:10px 0 0;padding:8px 12px;">
 				<p style="margin:0;">
 					<strong><?php 
-            esc_html_e( 'La case CGV ne s’affiche pas au checkout :', 'chic-checkout' );
+            esc_html_e( 'The terms checkbox is not showing at checkout:', 'chic-checkout' );
             ?></strong>
 					<?php 
-            echo ( $terms_page ? esc_html__( 'la page CGV choisie dans WooCommerce n’est pas publiée ou est vide.', 'chic-checkout' ) : esc_html__( 'aucune page CGV n’est choisie dans WooCommerce.', 'chic-checkout' ) );
+            echo ( $terms_page ? esc_html__( 'the terms page chosen in WooCommerce is not published or is empty.', 'chic-checkout' ) : esc_html__( 'no terms page is chosen in WooCommerce.', 'chic-checkout' ) );
             ?>
 					<a href="<?php 
             echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=advanced' ) );
             ?>"><?php 
-            esc_html_e( 'Choisir la page CGV (WooCommerce → Réglages → Avancé)', 'chic-checkout' );
+            esc_html_e( 'Choose the terms page (WooCommerce → Settings → Advanced)', 'chic-checkout' );
             ?></a>
 				</p>
 			</div>
@@ -1551,7 +1551,7 @@ class Settings {
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Le texte entre crochets devient un lien cliquable qui déplie le contenu de la page CGV en dessous.', 'chic-checkout' );
+        esc_html_e( 'The text in square brackets becomes a clickable link that expands the terms page content below.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1568,26 +1568,26 @@ class Settings {
         ?>
 		<p class="description" style="margin-top:4px;">
 			<?php 
-        esc_html_e( "Ce plugin affiche automatiquement le sélecteur de point relais dans le checkout dès que l'un de ces plugins est installé, actif, et sa méthode de livraison activée sur une zone (Réglages WooCommerce > Livraison) :", 'chic-checkout' );
+        esc_html_e( 'This plugin automatically shows the pickup point selector in the checkout as soon as one of these plugins is installed, active, and its shipping method enabled in a zone (WooCommerce Settings > Shipping):', 'chic-checkout' );
         ?>
 		</p>
 		<ul style="list-style:disc;margin-left:1.2em;">
 			<li>
 				<a href="https://wordpress.org/plugins/boxtal-connect/" target="_blank" rel="noopener noreferrer">Boxtal Connect</a>
 				— <?php 
-        esc_html_e( 'points relais Mondial Relay, Chronopost, UPS...', 'chic-checkout' );
+        esc_html_e( 'Mondial Relay, Chronopost, UPS pickup points...', 'chic-checkout' );
         ?>
 			</li>
 			<li>
 				<a href="https://wordpress.org/plugins/la-poste-pro-expeditions-woocommerce/" target="_blank" rel="noopener noreferrer">La Poste Pro Expéditions</a>
 				— <?php 
-        esc_html_e( 'points relais La Poste / Colissimo', 'chic-checkout' );
+        esc_html_e( 'La Poste / Colissimo pickup points', 'chic-checkout' );
         ?>
 			</li>
 		</ul>
 		<p class="description">
 			<?php 
-        esc_html_e( "Rien à configurer ici : identifiants, réseau de points relais, tarifs... se règlent entièrement dans ces plugins eux-mêmes.", 'chic-checkout' );
+        esc_html_e( 'Nothing to configure here: credentials, pickup point network, rates... are all set in these plugins themselves.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1608,12 +1608,12 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( "N'afficher que prénom, nom, pays et adresse au départ", 'chic-checkout' );
+        esc_html_e( 'Only show first name, last name, country and address at first', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description">
 			<?php 
-        esc_html_e( "Guide le client pas à pas et réduit le risque d'abandon en ne montrant que l'essentiel au départ. Le reste (adresse ligne 2, ville, code postal, téléphone) se déplie via un bouton \"Entrer mon adresse manuellement\", ou automatiquement si le client choisit une suggestion Google (voir ci-dessous).", 'chic-checkout' );
+        esc_html_e( 'Guides the customer step by step and reduces the risk of abandonment by only showing the essentials at first. The rest (address line 2, city, postcode, phone) expands via an "Enter my address manually" button, or automatically if the customer picks a Google suggestion (see below).', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1635,11 +1635,11 @@ class Settings {
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( "Active l'autocomplétion d'adresse (uniquement en mode formulaire progressif). Sans clé, le champ adresse reste un champ texte classique.", 'chic-checkout' );
+        esc_html_e( 'Enables address autocomplete (progressive form mode only). Without a key, the address field stays a regular text field.', 'chic-checkout' );
         ?>
 			<br />
 			<?php 
-        esc_html_e( 'Cette clé est destinée à être visible côté client (normal pour cette API) — restreins-la par référent HTTP dans Google Cloud Console.', 'chic-checkout' );
+        esc_html_e( 'This key is meant to be visible on the client side (normal for this API) — restrict it by HTTP referrer in the Google Cloud Console.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1658,23 +1658,23 @@ class Settings {
         echo esc_attr( $settings['free_shipping_label'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Offerte', 'chic-checkout' );
+        echo esc_attr_x( 'Free', 'shipping price', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Texte affiché à la place du prix quand un mode de livraison est gratuit (0€).', 'chic-checkout' );
+        esc_html_e( 'Text shown instead of the price when a shipping method is free (0).', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
     }
 
     public function render_cta_shipping_address_label_field() : void {
-        $this->render_cta_label_field( 'cta_shipping_address_label', __( 'Continuer', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_shipping_address_label', __( 'Continue', 'chic-checkout' ) );
     }
 
     public function render_cta_shipping_method_label_field() : void {
-        $this->render_cta_label_field( 'cta_shipping_method_label', __( 'Continuer', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_shipping_method_label', __( 'Continue', 'chic-checkout' ) );
     }
 
     public function render_shipping_lead_times_field() : void {
@@ -1684,7 +1684,7 @@ class Settings {
             ?>
 			<p class="description">
 				<?php 
-            esc_html_e( "Aucune méthode de livraison active pour le moment (Réglages WooCommerce > Livraison).", 'chic-checkout' );
+            esc_html_e( 'No active shipping method yet (WooCommerce Settings > Shipping).', 'chic-checkout' );
             ?>
 			</p>
 			<?php 
@@ -1710,7 +1710,7 @@ class Settings {
             echo esc_attr( $value );
             ?>"
 					placeholder="<?php 
-            esc_attr_e( 'ex : 6-8 jours', 'chic-checkout' );
+            esc_attr_e( 'e.g. 6-8 days', 'chic-checkout' );
             ?>"
 				/>
 			</p>
@@ -1719,7 +1719,7 @@ class Settings {
         ?>
 		<p class="description">
 			<?php 
-        esc_html_e( "Texte libre affiché tel quel sous le nom du mode de livraison (aucun calcul de date). Laissez vide pour ne rien afficher.", 'chic-checkout' );
+        esc_html_e( 'Free text shown as is below the shipping method name (no date calculation). Leave empty to show nothing.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1738,14 +1738,14 @@ class Settings {
         echo esc_attr( $settings['back_label'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Panier', 'chic-checkout' );
+        esc_attr_e( 'Cart', 'chic-checkout' );
         ?>"
 		/>
 		<?php 
         if ( 'panel' === $settings['cart_display'] ) {
             ?>
 			<p class="description"><?php 
-            esc_html_e( 'Panier en side panel : sauf adresse personnalisée, ce bouton devient « Continuer mes achats » et mène où mène le même bouton du panier (Panier › Général › Flèche retour).', 'chic-checkout' );
+            esc_html_e( 'Side panel cart: unless a custom address is set, this button becomes “Continue shopping” and goes where the same cart button goes (Cart › General › Back arrow).', 'chic-checkout' );
             ?></p>
 		<?php 
         }
@@ -1768,7 +1768,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Page panier WooCommerce par défaut', 'chic-checkout' );
+        esc_html_e( 'Default WooCommerce cart page', 'chic-checkout' );
         ?>
 		</label>
 		<label style="display:flex;align-items:center;gap:8px;">
@@ -1783,7 +1783,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'URL personnalisée :', 'chic-checkout' );
+        esc_html_e( 'Custom URL:', 'chic-checkout' );
         ?>
 			<input
 				type="url"
@@ -1813,12 +1813,12 @@ class Settings {
         echo esc_attr( $settings['login_intro_title'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Identification', 'chic-checkout' );
+        esc_attr_e( 'Sign-in', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Affiché au-dessus du champ email. Vide = "Identification".', 'chic-checkout' );
+        esc_html_e( 'Shown above the email field. Empty = "Sign in".', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1834,7 +1834,7 @@ class Settings {
         echo esc_attr( self::OPTION_KEY );
         ?>[login_intro_text]"
 			placeholder="<?php 
-        esc_attr_e( 'Connectez-vous pour continuer votre commande.', 'chic-checkout' );
+        esc_attr_e( 'Sign in to continue with your order.', 'chic-checkout' );
         ?>"
 		><?php 
         echo esc_textarea( $settings['login_intro_text'] );
@@ -1843,27 +1843,27 @@ class Settings {
     }
 
     public function render_cta_login_email_label_field() : void {
-        $this->render_cta_label_field( 'cta_login_email_label', __( 'Continuer', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_login_email_label', __( 'Continue', 'chic-checkout' ) );
     }
 
     public function render_cta_login_password_label_field() : void {
-        $this->render_cta_label_field( 'cta_login_password_label', __( 'Se connecter', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_login_password_label', __( 'Sign in', 'chic-checkout' ) );
     }
 
     public function render_cta_login_guest_label_field() : void {
-        $this->render_cta_label_field( 'cta_login_guest_label', __( 'Continuer en invité', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_login_guest_label', __( 'Continue as guest', 'chic-checkout' ) );
     }
 
     public function render_cta_login_register_label_field() : void {
-        $this->render_cta_label_field( 'cta_login_register_label', __( 'Créer mon compte', 'chic-checkout' ) );
+        $this->render_cta_label_field( 'cta_login_register_label', __( 'Create my account', 'chic-checkout' ) );
     }
 
     /** Champs du checkout, du panier et de la page de confirmation : encadrés ou soulignés. */
     public function render_field_style_field() : void {
         $settings = self::stored();
         $options = array(
-            'boxed'     => __( 'Encadrés : bordure tout autour du champ', 'chic-checkout' ),
-            'underline' => __( 'Soulignés : un simple trait sous le champ, plus épuré', 'chic-checkout' ),
+            'boxed'     => __( 'Boxed: border all around the field', 'chic-checkout' ),
+            'underline' => __( 'Underlined: a single line below the field, cleaner', 'chic-checkout' ),
         );
         foreach ( $options as $value => $option_label ) {
             ?>
@@ -1891,9 +1891,9 @@ class Settings {
     public function render_contact_style_field() : void {
         $settings = self::stored();
         $options = array(
-            'icon'        => __( 'Icône simple', 'chic-checkout' ),
-            'icon-filled' => __( 'Icône avec fond', 'chic-checkout' ),
-            'text'        => __( 'Texte en toutes lettres', 'chic-checkout' ),
+            'icon'        => __( 'Simple icon', 'chic-checkout' ),
+            'icon-filled' => __( 'Icon with background', 'chic-checkout' ),
+            'text'        => __( 'Text spelled out', 'chic-checkout' ),
         );
         foreach ( $options as $value => $option_label ) {
             ?>
@@ -1936,7 +1936,7 @@ class Settings {
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( "Affiché tel quel en mode 'texte', utilisé comme info-bulle en mode icône.", 'chic-checkout' );
+        esc_html_e( 'Shown as is in \'text\' mode, used as a tooltip in icon mode.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -1948,7 +1948,7 @@ class Settings {
 		<p>
 			<label>
 				<?php 
-        esc_html_e( 'Titre', 'chic-checkout' );
+        esc_html_e( 'Title', 'chic-checkout' );
         ?><br />
 				<input
 					type="text"
@@ -1960,7 +1960,7 @@ class Settings {
         echo esc_attr( $settings['contact_popup_title'] );
         ?>"
 					placeholder="<?php 
-        esc_attr_e( 'Nous contacter', 'chic-checkout' );
+        esc_attr_e( 'Contact us', 'chic-checkout' );
         ?>"
 				/>
 			</label>
@@ -1968,7 +1968,7 @@ class Settings {
 		<p>
 			<label>
 				<?php 
-        esc_html_e( 'Texte (facultatif)', 'chic-checkout' );
+        esc_html_e( 'Text (optional)', 'chic-checkout' );
         ?><br />
 				<textarea
 					class="large-text"
@@ -1977,7 +1977,7 @@ class Settings {
         echo esc_attr( self::OPTION_KEY );
         ?>[contact_popup_text]"
 					placeholder="<?php 
-        esc_attr_e( 'ex. Vous pouvez nous contacter par WhatsApp ou par téléphone, et via le formulaire de contact', 'chic-checkout' );
+        esc_attr_e( 'e.g. You can contact us via WhatsApp or by phone, and through the contact form', 'chic-checkout' );
         ?>"
 				><?php 
         echo esc_textarea( $settings['contact_popup_text'] );
@@ -1986,7 +1986,7 @@ class Settings {
 		</p>
 		<p class="description">
 			<?php 
-        esc_html_e( "Affichés en haut de la fenêtre de contact, si au moins deux canaux sont activés ci-dessous.", 'chic-checkout' );
+        esc_html_e( 'Shown at the top of the contact window, if at least two channels are enabled below.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -2010,7 +2010,7 @@ class Settings {
         ?>
 						/>
 						<?php 
-        esc_html_e( 'Page de contact', 'chic-checkout' );
+        esc_html_e( 'Contact page', 'chic-checkout' );
         ?>
 					</label>
 				</td>
@@ -2106,7 +2106,7 @@ class Settings {
         ?>
 						/>
 						<?php 
-        esc_html_e( 'Téléphone', 'chic-checkout' );
+        esc_html_e( 'Phone', 'chic-checkout' );
         ?>
 					</label>
 				</td>
@@ -2124,7 +2124,7 @@ class Settings {
 					/>
 					<p class="description" style="margin:10px 0 4px;">
 						<?php 
-        esc_html_e( 'Jours et horaires de disponibilité (affichés dans la popin, avec un point vert/rouge selon la disponibilité au moment où le client ouvre la fenêtre) :', 'chic-checkout' );
+        esc_html_e( 'Availability days and hours (shown in the popup, with a green/red dot depending on availability when the customer opens the window):', 'chic-checkout' );
         ?>
 					</p>
 					<div style="display:flex;flex-wrap:wrap;gap:2px 12px;margin-bottom:8px;">
@@ -2154,7 +2154,7 @@ class Settings {
 					</div>
 					<label>
 						<?php 
-        esc_html_e( 'De', 'chic-checkout' );
+        esc_html_e( 'From', 'chic-checkout' );
         ?>
 						<input
 							type="time"
@@ -2168,7 +2168,7 @@ class Settings {
 					</label>
 					<label>
 						<?php 
-        esc_html_e( 'à', 'chic-checkout' );
+        esc_html_e( 'to', 'chic-checkout' );
         ?>
 						<input
 							type="time"
@@ -2185,7 +2185,7 @@ class Settings {
 		</table>
 		<p class="description">
 			<?php 
-        esc_html_e( "Si plusieurs canaux sont activés, une fenêtre proposera le choix au client. Le chatbot arrivera dans une prochaine version.", 'chic-checkout' );
+        esc_html_e( 'If several channels are enabled, a window will let the customer choose. The chatbot will arrive in a future version.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -2208,20 +2208,20 @@ class Settings {
         ?>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Jusqu\'à 5 liens (CGV, mentions légales, politique de confidentialité, politique de retour...). Une ligne sans page ni lien choisi est simplement ignorée. Le footer ne s\'affiche que si au moins un lien est configuré.', 'chic-checkout' );
+        esc_html_e( 'Up to 5 links (terms and conditions, legal notice, privacy policy, returns policy...). A row with no page or link chosen is simply ignored. The footer is only shown if at least one link is set.', 'chic-checkout' );
         ?>
 		</p>
 		<table class="widefat chic-footer-links-table">
 			<thead>
 				<tr>
 					<th><?php 
-        esc_html_e( 'Nom affiché', 'chic-checkout' );
+        esc_html_e( 'Display name', 'chic-checkout' );
         ?></th>
 					<th><?php 
         esc_html_e( 'Type', 'chic-checkout' );
         ?></th>
 					<th><?php 
-        esc_html_e( 'Page ou lien', 'chic-checkout' );
+        esc_html_e( 'Page or link', 'chic-checkout' );
         ?></th>
 				</tr>
 			</thead>
@@ -2249,7 +2249,7 @@ class Settings {
             echo esc_attr( $label );
             ?>"
 								placeholder="<?php 
-            esc_attr_e( 'ex. Politique de retour', 'chic-checkout' );
+            esc_attr_e( 'e.g. Returns policy', 'chic-checkout' );
             ?>"
 							/>
 						</td>
@@ -2260,12 +2260,12 @@ class Settings {
 								<option value="page" <?php 
             selected( $type, 'page' );
             ?>><?php 
-            esc_html_e( 'Page WordPress', 'chic-checkout' );
+            esc_html_e( 'WordPress page', 'chic-checkout' );
             ?></option>
 								<option value="custom" <?php 
             selected( $type, 'custom' );
             ?>><?php 
-            esc_html_e( 'Lien personnalisé', 'chic-checkout' );
+            esc_html_e( 'Custom link', 'chic-checkout' );
             ?></option>
 							</select>
 						</td>
@@ -2280,7 +2280,7 @@ class Settings {
             ?>"
 							>
 								<option value="0">— <?php 
-            esc_html_e( 'Choisir une page', 'chic-checkout' );
+            esc_html_e( 'Choose a page', 'chic-checkout' );
             ?> —</option>
 								<?php 
             foreach ( $pages as $page ) {
@@ -2337,17 +2337,17 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher le toggle contraste élevé dans le footer', 'chic-checkout' );
+        esc_html_e( 'Show the high contrast toggle in the footer', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description" style="color:#b91c1c;">
 			<?php 
-        esc_html_e( "Le masquer n'est pas recommandé : ce toggle aide les clients malvoyants ou sensibles aux forts contrastes à utiliser le checkout.", 'chic-checkout' );
+        esc_html_e( 'Hiding it is not recommended: this toggle helps visually impaired customers, or those sensitive to strong contrast, use the checkout.', 'chic-checkout' );
         ?>
 		</p>
 		<p>
 			<label for="chic-footer-contrast-toggle-label"><?php 
-        esc_html_e( 'Texte affiché', 'chic-checkout' );
+        esc_html_e( 'Displayed text', 'chic-checkout' );
         ?></label><br />
 			<input
 				type="text"
@@ -2360,7 +2360,7 @@ class Settings {
         echo esc_attr( $settings['footer_contrast_toggle_label'] );
         ?>"
 				placeholder="<?php 
-        esc_attr_e( 'Contraste élevé', 'chic-checkout' );
+        esc_attr_e( 'High contrast', 'chic-checkout' );
         ?>"
 			/>
 		</p>
@@ -2374,8 +2374,8 @@ class Settings {
 		<p class="description">
 			<?php 
         printf( 
-            /* translators: 1: nombre max de caractères pour le titre, 2: pour le texte */
-            esc_html__( "Jusqu'à 4 blocs (ex. Paiement sécurisé, Livraison offerte, Retour sans frais, Retrait en magasin), affichés dans l'ordre ci-dessous (flèches ↑ ↓ pour le changer). Titre limité à %1\$d caractères, texte à %2\$d — au-delà, la mise en page casse. Un bloc sans titre est ignoré.", 'chic-checkout' ),
+            /* translators: 1: max number of characters for the title, 2: for the text */
+            esc_html__( 'Up to 4 blocks (e.g. Secure payment, Free shipping, Free returns, In-store pickup), shown in the order below (↑ ↓ arrows to change it). Title limited to %1$d characters, text to %2$d — beyond that, the layout breaks. A block without a title is ignored.', 'chic-checkout' ),
             (int) self::REASSURANCE_TITLE_MAX_LENGTH,
             (int) self::REASSURANCE_TEXT_MAX_LENGTH
          );
@@ -2400,15 +2400,15 @@ class Settings {
 					<p style="margin-top:0;display:flex;align-items:center;gap:6px;">
 						<strong class="chic-reassurance-item-number" style="flex:1;">
 							<?php 
-            /* translators: %d: position du bloc (1, 2, 3…) */
-            echo esc_html( sprintf( __( 'Bloc %d', 'chic-checkout' ), $index + 1 ) );
+            /* translators: %d: block position (1, 2, 3…) */
+            echo esc_html( sprintf( __( 'Block %d', 'chic-checkout' ), $index + 1 ) );
             ?>
 						</strong>
 						<button type="button" class="button button-small chic-reassurance-item-up" aria-label="<?php 
-            esc_attr_e( 'Monter ce bloc', 'chic-checkout' );
+            esc_attr_e( 'Move this block up', 'chic-checkout' );
             ?>">↑</button>
 						<button type="button" class="button button-small chic-reassurance-item-down" aria-label="<?php 
-            esc_attr_e( 'Descendre ce bloc', 'chic-checkout' );
+            esc_attr_e( 'Move this block down', 'chic-checkout' );
             ?>">↓</button>
 					</p>
 					<?php 
@@ -2427,7 +2427,7 @@ class Settings {
             echo esc_attr( $name_base );
             ?>[icon_preset]">
 							<option value="">— <?php 
-            esc_html_e( 'Choisir', 'chic-checkout' );
+            esc_html_e( 'Choose', 'chic-checkout' );
             ?> —</option>
 							<?php 
             foreach ( self::reassurance_icon_presets() as $preset_key => $preset_label ) {
@@ -2453,7 +2453,7 @@ class Settings {
 					<p>
 						<label>
 							<?php 
-            esc_html_e( 'Titre', 'chic-checkout' );
+            esc_html_e( 'Title', 'chic-checkout' );
             ?>
 							<input
 								type="text"
@@ -2470,7 +2470,7 @@ class Settings {
             echo esc_attr( $title );
             ?>"
 								placeholder="<?php 
-            esc_attr_e( 'ex. Paiement sécurisé', 'chic-checkout' );
+            esc_attr_e( 'e.g. Secure payment', 'chic-checkout' );
             ?>"
 							/>
 						</label>
@@ -2478,7 +2478,7 @@ class Settings {
 					<p>
 						<label>
 							<?php 
-            esc_html_e( 'Texte', 'chic-checkout' );
+            esc_html_e( 'Text', 'chic-checkout' );
             ?>
 							<textarea
 								class="large-text"
@@ -2492,7 +2492,7 @@ class Settings {
             echo esc_attr( $index );
             ?>][text]"
 								placeholder="<?php 
-            esc_attr_e( 'ex. Carte de crédit et de débit, PayPal et Apple Pay', 'chic-checkout' );
+            esc_attr_e( 'e.g. Credit and debit card, PayPal and Apple Pay', 'chic-checkout' );
             ?>"
 							><?php 
             echo esc_textarea( $text );
@@ -2502,7 +2502,7 @@ class Settings {
 					<p>
 						<label>
 							<?php 
-            esc_html_e( 'Lien (facultatif)', 'chic-checkout' );
+            esc_html_e( 'Link (optional)', 'chic-checkout' );
             ?>
 							<input
 								type="url"
@@ -2521,7 +2521,7 @@ class Settings {
 					</p>
 					<p class="description">
 						<?php 
-            esc_html_e( "Si renseigné, un bouton (chevron) apparaît sur le bloc pour ouvrir ce lien dans un nouvel onglet.", 'chic-checkout' );
+            esc_html_e( 'If set, a button (chevron) appears on the block to open this link in a new tab.', 'chic-checkout' );
             ?>
 					</p>
 					<p>
@@ -2539,13 +2539,13 @@ class Settings {
             ?>
 							/>
 							<?php 
-            esc_html_e( 'Afficher les logos des moyens de paiement disponibles', 'chic-checkout' );
+            esc_html_e( 'Show the logos of the available payment methods', 'chic-checkout' );
             ?>
 						</label>
 					</p>
 					<p class="description">
 						<?php 
-            esc_html_e( 'Sous le texte du bloc, mêmes logos que sous le bouton du panier (ceux fournis par chaque moyen de paiement activé dans WooCommerce).', 'chic-checkout' );
+            esc_html_e( 'Below the block text, the same logos as below the cart button (those provided by each payment method enabled in WooCommerce).', 'chic-checkout' );
             ?>
 					</p>
 				</div>
@@ -2567,7 +2567,7 @@ class Settings {
         ?>
 				/>
 				<?php 
-        esc_html_e( 'Afficher aussi sur mobile (tout en bas de page, sous le bouton de paiement)', 'chic-checkout' );
+        esc_html_e( 'Also show on mobile (at the very bottom of the page, below the payment button)', 'chic-checkout' );
         ?>
 			</label>
 		</p>
@@ -2587,12 +2587,12 @@ class Settings {
         echo esc_attr( $settings['thankyou_intro_text'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Merci pour votre commande, {prenom} !', 'chic-checkout' );
+        esc_attr_e( 'Thank you for your order, {first_name}!', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Jetons disponibles : {prenom} et {nom}, remplacés par le prénom/nom du client à l\'affichage.', 'chic-checkout' );
+        esc_html_e( 'Available tokens: {first_name} and {last_name}, replaced by the customer’s first/last name when displayed.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -2613,7 +2613,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher le délai de livraison estimé (déjà configuré par méthode dans l\'onglet Livraison)', 'chic-checkout' );
+        esc_html_e( 'Show the estimated delivery time (already set per method in the Shipping tab)', 'chic-checkout' );
         ?>
 		</label>
 		<?php 
@@ -2632,7 +2632,7 @@ class Settings {
         echo esc_attr( $settings['thankyou_back_label'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Continuer mes achats', 'chic-checkout' );
+        esc_attr_e( 'Continue shopping', 'chic-checkout' );
         ?>"
 		/>
 		<?php 
@@ -2653,7 +2653,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Page boutique par défaut', 'chic-checkout' );
+        esc_html_e( 'Default shop page', 'chic-checkout' );
         ?>
 		</label>
 		<label style="display:flex;align-items:center;gap:8px;">
@@ -2668,7 +2668,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'URL personnalisée :', 'chic-checkout' );
+        esc_html_e( 'Custom URL:', 'chic-checkout' );
         ?>
 			<input
 				type="url"
@@ -2698,11 +2698,11 @@ class Settings {
         echo esc_attr( $settings['empty_cart_text'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Votre panier est vide pour le moment.', 'chic-checkout' );
+        esc_attr_e( 'Your cart is currently empty.', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description"><?php 
-        esc_html_e( 'Affiché sous « Votre panier est vide », au-dessus du bouton de retour à la boutique.', 'chic-checkout' );
+        esc_html_e( 'Shown below “Your cart is empty”, above the back-to-shop button.', 'chic-checkout' );
         ?></p>
 		<?php 
     }
@@ -2713,7 +2713,7 @@ class Settings {
 		<p style="margin-top:0;">
 			<label for="chic-cart-back-label" style="display:block;font-weight:600;margin-bottom:4px;">
 				<?php 
-        esc_html_e( 'Texte du lien', 'chic-checkout' );
+        esc_html_e( 'Link text', 'chic-checkout' );
         ?>
 			</label>
 			<input
@@ -2727,7 +2727,7 @@ class Settings {
         echo esc_attr( $settings['cart_back_label'] );
         ?>"
 				placeholder="<?php 
-        esc_attr_e( 'Continuer mes achats', 'chic-checkout' );
+        esc_attr_e( 'Continue shopping', 'chic-checkout' );
         ?>"
 			/>
 		</p>
@@ -2744,7 +2744,7 @@ class Settings {
         ?>
 				/>
 				<?php 
-        esc_html_e( 'Dernière page produit consultée (via le suivi "produits vus récemment" de WooCommerce ; repli sur la boutique si aucune)', 'chic-checkout' );
+        esc_html_e( 'Last product page viewed (via WooCommerce’s "recently viewed products" tracking; falls back to the shop if none)', 'chic-checkout' );
         ?>
 			</label>
 			<label style="display:block;margin-bottom:8px;">
@@ -2759,7 +2759,7 @@ class Settings {
         ?>
 				/>
 				<?php 
-        esc_html_e( 'Page boutique', 'chic-checkout' );
+        esc_html_e( 'Shop page', 'chic-checkout' );
         ?>
 			</label>
 			<label style="display:flex;align-items:center;gap:8px;">
@@ -2774,7 +2774,7 @@ class Settings {
         ?>
 				/>
 				<?php 
-        esc_html_e( 'URL personnalisée :', 'chic-checkout' );
+        esc_html_e( 'Custom URL:', 'chic-checkout' );
         ?>
 				<input
 					type="url"
@@ -2807,7 +2807,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher le champ code promo sur le panier', 'chic-checkout' );
+        esc_html_e( 'Show the promo code field on the cart', 'chic-checkout' );
         ?>
 		</label>
 		<?php 
@@ -2820,13 +2820,13 @@ class Settings {
     public function render_cart_display_field() : void {
         $settings = self::stored();
         $choices = array(
-            'page'  => array(__( 'Page panier', 'chic-checkout' ), __( 'La page panier Chic-checkout, en pleine page.', 'chic-checkout' )),
-            'panel' => array(__( 'Side panel', 'chic-checkout' ), __( 'Le panier s’ouvre par-dessus la boutique, sans changer de page. Il remplace la page panier : une visite de celle-ci ramène à la boutique, panneau ouvert. Les options du panier (emballage, message, upsell…) restent celles réglées ici.', 'chic-checkout' )),
+            'page'  => array(__( 'Cart page', 'chic-checkout' ), __( 'The Chic-checkout cart page, full page.', 'chic-checkout' )),
+            'panel' => array(__( 'Side panel', 'chic-checkout' ), __( 'The cart opens over the shop, without changing pages. It replaces the cart page: visiting it takes the customer back to the shop, with the panel open. The cart options (packaging, message, upsell…) remain those set here.', 'chic-checkout' )),
         );
         ?>
 		<fieldset class="chic-choice-cards">
 			<legend class="screen-reader-text"><?php 
-        esc_html_e( 'Type de panier', 'chic-checkout' );
+        esc_html_e( 'Cart type', 'chic-checkout' );
         ?></legend>
 			<?php 
         foreach ( $choices as $value => $choice ) {
@@ -2973,18 +2973,18 @@ class Settings {
         $page = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="8" y="10" width="22" height="26" rx="2" fill="#dcdcde"/><rect x="34" y="10" width="22" height="26" rx="2" fill="#dcdcde"/><rect x="8" y="40" width="22" height="24" rx="2" fill="#dcdcde"/><rect x="34" y="40" width="22" height="24" rx="2" fill="#dcdcde"/>';
         $lines = '<rect x="80" y="10" width="22" height="4" rx="2" fill="#1d2327"/><rect x="80" y="20" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="22" width="16" height="3" rx="1.5" fill="#8c8f94"/><rect x="80" y="36" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="38" width="14" height="3" rx="1.5" fill="#8c8f94"/>';
         $styles = array(
-            'standard' => array(__( 'Standard', 'chic-checkout' ), __( 'Collé au bord de l’écran.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/>' . $lines . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
-            'solid'    => array(__( 'Uni', 'chic-checkout' ), __( 'Flottant, coins arrondis, titres en capitales.', 'chic-checkout' ), $page . '<rect x="72" y="4" width="44" height="64" rx="6" fill="#fff"/>' . $lines . '<rect x="78" y="56" width="32" height="7" rx="3.5" fill="#1d2327"/>'),
+            'standard' => array(__( 'Standard', 'chic-checkout' ), __( 'Stuck to the edge of the screen.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/>' . $lines . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
+            'solid'    => array(__( 'Solid', 'chic-checkout' ), __( 'Floating, rounded corners, uppercase titles.', 'chic-checkout' ), $page . '<rect x="72" y="4" width="44" height="64" rx="6" fill="#fff"/>' . $lines . '<rect x="78" y="56" width="32" height="7" rx="3.5" fill="#1d2327"/>'),
         );
         $panel_box = '<rect x="74" y="0" width="46" height="72" fill="#fff"/>' . $lines;
         $backdrops = array(
-            'darken' => array(__( 'Assombrir', 'chic-checkout' ), __( 'Voile sombre sur la boutique.', 'chic-checkout' ), $page . '<rect width="74" height="72" fill="#1d2327" opacity=".45"/>' . $panel_box),
-            'blur'   => array(__( 'Flouter', 'chic-checkout' ), __( 'La boutique devient floue.', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="4" y="6" width="30" height="32" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="8" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="4" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/>' . $panel_box),
-            'none'   => array(__( 'Rien', 'chic-checkout' ), __( 'La boutique reste visible telle quelle.', 'chic-checkout' ), $page . $panel_box),
+            'darken' => array(__( 'Darken', 'chic-checkout' ), __( 'Dark overlay on the shop.', 'chic-checkout' ), $page . '<rect width="74" height="72" fill="#1d2327" opacity=".45"/>' . $panel_box),
+            'blur'   => array(__( 'Blur', 'chic-checkout' ), __( 'The shop becomes blurred.', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="4" y="6" width="30" height="32" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="8" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="4" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/><rect x="32" y="38" width="30" height="30" rx="12" fill="#dcdcde" opacity=".8"/>' . $panel_box),
+            'none'   => array(__( 'Nothing', 'chic-checkout' ), __( 'The shop stays visible as is.', 'chic-checkout' ), $page . $panel_box),
         );
         $upsell_positions = array(
-            'below' => array(__( 'Carrousel sous le contenu', 'chic-checkout' ), __( 'Sur ordinateur comme sur mobile.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/><rect x="80" y="8" width="22" height="4" rx="2" fill="#1d2327"/><rect x="80" y="17" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="19" width="16" height="3" rx="1.5" fill="#8c8f94"/><rect x="80" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="93" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="106" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".4"/><rect x="80" y="62" width="34" height="6" rx="1.5" fill="#1d2327"/>'),
-            'left'  => array(__( 'Colonne à gauche', 'chic-checkout' ), __( 'Grandes photos, ordinateur uniquement (carrousel sur mobile).', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="8" y="10" width="20" height="26" rx="2" fill="#dcdcde"/><rect x="8" y="40" width="20" height="24" rx="2" fill="#dcdcde"/><rect x="50" y="0" width="24" height="72" fill="#fafafa"/><rect x="54" y="5" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="29" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="53" width="16" height="16" rx="2" fill="#2271b1" opacity=".4"/>' . $panel_box . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
+            'below' => array(__( 'Carousel below the content', 'chic-checkout' ), __( 'On desktop and mobile.', 'chic-checkout' ), $page . '<rect x="74" y="0" width="46" height="72" fill="#fff"/><rect x="80" y="8" width="22" height="4" rx="2" fill="#1d2327"/><rect x="80" y="17" width="12" height="12" rx="2" fill="#dcdcde"/><rect x="95" y="19" width="16" height="3" rx="1.5" fill="#8c8f94"/><rect x="80" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="93" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".75"/><rect x="106" y="40" width="10" height="13" rx="2" fill="#2271b1" opacity=".4"/><rect x="80" y="62" width="34" height="6" rx="1.5" fill="#1d2327"/>'),
+            'left'  => array(__( 'Column on the left', 'chic-checkout' ), __( 'Large photos, desktop only (carousel on mobile).', 'chic-checkout' ), '<rect width="120" height="72" fill="#f0f0f1"/><rect x="8" y="10" width="20" height="26" rx="2" fill="#dcdcde"/><rect x="8" y="40" width="20" height="24" rx="2" fill="#dcdcde"/><rect x="50" y="0" width="24" height="72" fill="#fafafa"/><rect x="54" y="5" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="29" width="16" height="20" rx="2" fill="#2271b1" opacity=".75"/><rect x="54" y="53" width="16" height="16" rx="2" fill="#2271b1" opacity=".4"/>' . $panel_box . '<rect x="80" y="60" width="34" height="7" rx="1.5" fill="#1d2327"/>'),
         );
         $plus_icon = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="40" y="6" width="40" height="60" rx="4" fill="#dcdcde"/><rect x="64" y="50" width="12" height="12" rx="3" fill="#1d2327" opacity=".55"/><path d="M70 53v6M67 56h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>';
         $bag_icon = '<rect width="120" height="72" fill="#f0f0f1"/><rect x="40" y="6" width="40" height="60" rx="4" fill="#dcdcde"/><rect x="64" y="50" width="12" height="12" rx="3" fill="#1d2327" opacity=".55"/><path d="M67 54h6l-.5 5h-5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M68.6 54v-.8a1.4 1.4 0 0 1 2.8 0v.8" fill="none" stroke="#fff" stroke-width="1.1"/>';
@@ -2993,24 +2993,24 @@ class Settings {
 		<div class="chic-cart-panel-settings">
 			<p class="description" style="margin-top:0;">
 				<?php 
-        esc_html_e( 'Un clic sur l’icône ou le lien panier du thème ouvre le side panel. La page panier n’est plus affichée : son adresse ramène à la boutique, panneau ouvert.', 'chic-checkout' );
+        esc_html_e( 'A click on the theme’s cart icon or link opens the side panel. The cart page is no longer shown: its address takes the customer back to the shop, with the panel open.', 'chic-checkout' );
         ?>
 			</p>
 
 			<section class="chic-settings-group">
 				<h4 class="chic-settings-group__title"><?php 
-        esc_html_e( 'Apparence', 'chic-checkout' );
+        esc_html_e( 'Appearance', 'chic-checkout' );
         ?></h4>
 				<?php 
         self::render_choice_cards(
             'cart_panel_style',
             (string) $settings['cart_panel_style'],
             $styles,
-            __( 'Style du panneau', 'chic-checkout' )
+            __( 'Panel style', 'chic-checkout' )
         );
         ?>
 				<p class="description"><?php 
-        esc_html_e( 'Fond du panneau et couleur des boutons : ceux de la page panier (Général › Apparence).', 'chic-checkout' );
+        esc_html_e( 'Panel background and button color: those of the cart page (General › Appearance).', 'chic-checkout' );
         ?></p>
 
 				<?php 
@@ -3018,14 +3018,14 @@ class Settings {
             'cart_panel_backdrop',
             (string) $settings['cart_panel_backdrop'],
             $backdrops,
-            __( 'Page derrière le panneau', 'chic-checkout' )
+            __( 'Page behind the panel', 'chic-checkout' )
         );
         ?>
 
 				<div class="chic-settings-inline">
 					<label>
 						<span class="chic-settings-label"><?php 
-        esc_html_e( 'Largeur sur ordinateur', 'chic-checkout' );
+        esc_html_e( 'Width on desktop', 'chic-checkout' );
         ?></span>
 						<select name="<?php 
         echo esc_attr( $name );
@@ -3046,7 +3046,7 @@ class Settings {
 						</select>
 					</label>
 					<span class="description"><?php 
-        esc_html_e( 'Sur mobile, le panneau prend tout l’écran.', 'chic-checkout' );
+        esc_html_e( 'On mobile, the panel takes up the whole screen.', 'chic-checkout' );
         ?></span>
 				</div>
 
@@ -3058,10 +3058,10 @@ class Settings {
         ?> />
 					<span>
 						<strong><?php 
-        esc_html_e( 'Articles en tuiles', 'chic-checkout' );
+        esc_html_e( 'Items as tiles', 'chic-checkout' );
         ?></strong>
 						<span class="description"><?php 
-        esc_html_e( 'Chaque article (et chaque suggestion) dans un cadre.', 'chic-checkout' );
+        esc_html_e( 'Each item (and each suggestion) in a frame.', 'chic-checkout' );
         ?></span>
 					</span>
 				</label>
@@ -3069,7 +3069,7 @@ class Settings {
 
 			<section class="chic-settings-group">
 				<h4 class="chic-settings-group__title"><?php 
-        esc_html_e( 'Ouverture', 'chic-checkout' );
+        esc_html_e( 'Opening', 'chic-checkout' );
         ?></h4>
 				<label class="chic-settings-check">
 					<input type="checkbox" name="<?php 
@@ -3079,10 +3079,10 @@ class Settings {
         ?> />
 					<span>
 						<strong><?php 
-        esc_html_e( 'Ouvrir le panneau après un ajout au panier', 'chic-checkout' );
+        esc_html_e( 'Open the panel after adding to cart', 'chic-checkout' );
         ?></strong>
 						<span class="description"><?php 
-        esc_html_e( 'À la place de la notification du thème, sans recharger la page (fiches produit comprises).', 'chic-checkout' );
+        esc_html_e( 'Instead of the theme’s notification, without reloading the page (product pages included).', 'chic-checkout' );
         ?></span>
 					</span>
 				</label>
@@ -3092,12 +3092,12 @@ class Settings {
 					<div class="notice notice-warning inline" style="margin:0 0 10px;">
 						<p>
 							<?php 
-            esc_html_e( 'Le réglage WooCommerce « Rediriger vers la page panier après un ajout réussi » est activé : il passe avant le side panel.', 'chic-checkout' );
+            esc_html_e( 'The WooCommerce setting “Redirect to the cart page after successful addition” is enabled: it takes precedence over the side panel.', 'chic-checkout' );
             ?>
 							<a href="<?php 
             echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=products' ) );
             ?>"><?php 
-            esc_html_e( 'Le désactiver dans WooCommerce', 'chic-checkout' );
+            esc_html_e( 'Disable it in WooCommerce', 'chic-checkout' );
             ?></a>
 						</p>
 					</div>
@@ -3112,10 +3112,10 @@ class Settings {
         ?> />
 					<span>
 						<strong><?php 
-        esc_html_e( 'Indication de défilement', 'chic-checkout' );
+        esc_html_e( 'Scroll hint', 'chic-checkout' );
         ?></strong>
 						<span class="description"><?php 
-        esc_html_e( 'Une pastille invite à descendre vers les options quand il y en a sous l’écran. Elle disparaît au premier défilement et ne revient plus.', 'chic-checkout' );
+        esc_html_e( 'A badge invites the customer to scroll down to the options when some are below the screen. It disappears at the first scroll and does not come back.', 'chic-checkout' );
         ?></span>
 					</span>
 				</label>
@@ -3130,7 +3130,7 @@ class Settings {
             'cart_panel_upsell_position',
             (string) $settings['cart_panel_upsell_position'],
             $upsell_positions,
-            __( 'Emplacement', 'chic-checkout' )
+            __( 'Position', 'chic-checkout' )
         );
         ?>
 				<?php 
@@ -3138,15 +3138,15 @@ class Settings {
             'cart_panel_upsell_icon',
             (string) $settings['cart_panel_upsell_icon'],
             array(
-                'plus' => array(__( 'Icône « + »', 'chic-checkout' ), '', $plus_icon),
-                'bag'  => array(__( 'Icône sac', 'chic-checkout' ), '', $bag_icon),
+                'plus' => array(__( '“+” icon', 'chic-checkout' ), '', $plus_icon),
+                'bag'  => array(__( 'Bag icon', 'chic-checkout' ), '', $bag_icon),
             ),
-            __( 'Colonne : bouton posé sur la photo', 'chic-checkout' ),
+            __( 'Column: button placed on the photo', 'chic-checkout' ),
             true
         );
         ?>
 				<p class="description"><?php 
-        esc_html_e( 'Les produits suggérés se règlent dans Panier › Upsell.', 'chic-checkout' );
+        esc_html_e( 'Suggested products are set in Cart › Upsell.', 'chic-checkout' );
         ?></p>
 			</section>
 
@@ -3180,16 +3180,16 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher les icônes des moyens de paiement activés sous le bouton "Aller au paiement"', 'chic-checkout' );
+        esc_html_e( 'Show the icons of the enabled payment methods below the "Proceed to payment" button', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description chic-cart-panel-hint"><?php 
-        esc_html_e( 'Page panier uniquement : jamais affichées dans le side panel, où elles prennent trop de hauteur.', 'chic-checkout' );
+        esc_html_e( 'Cart page only: never shown in the side panel, where they take up too much height.', 'chic-checkout' );
         ?></p>
 		<p>
 			<label style="display:block;">
 				<?php 
-        esc_html_e( 'Texte affiché au-dessus des icônes :', 'chic-checkout' );
+        esc_html_e( 'Text shown above the icons:', 'chic-checkout' );
         ?><br>
 				<input
 					type="text"
@@ -3201,16 +3201,16 @@ class Settings {
         echo esc_attr( $settings['cart_payment_icons_label'] );
         ?>"
 					placeholder="<?php 
-        esc_attr_e( 'ex. Paiement 100% sécurisé', 'chic-checkout' );
+        esc_attr_e( 'e.g. 100% secure payment', 'chic-checkout' );
         ?>"
 				/>
 			</label>
 			<p class="description">
 				<?php 
-        esc_html_e( 'Laisser vide pour n\'afficher que les icônes, sans texte.', 'chic-checkout' );
+        esc_html_e( 'Leave empty to show only the icons, without text.', 'chic-checkout' );
         ?>
 				<?php 
-        esc_html_e( 'Les icônes proviennent directement des moyens de paiement WooCommerce activés (Réglages > Paiements) — rien à téléverser ici. Un moyen de paiement sans icône configurée n\'apparaît simplement pas.', 'chic-checkout' );
+        esc_html_e( 'The icons come directly from the enabled WooCommerce payment methods (Settings > Payments) — nothing to upload here. A payment method without a configured icon simply does not appear.', 'chic-checkout' );
         ?>
 			</p>
 		</p>
@@ -3232,13 +3232,13 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher un carousel de produits recommandés sur le panier', 'chic-checkout' );
+        esc_html_e( 'Show a carousel of recommended products on the cart', 'chic-checkout' );
         ?>
 		</label>
 		<p>
 			<label style="display:block;">
 				<?php 
-        esc_html_e( 'Titre du bloc :', 'chic-checkout' );
+        esc_html_e( 'Block title:', 'chic-checkout' );
         ?><br>
 				<input
 					type="text"
@@ -3255,7 +3255,7 @@ class Settings {
 		<p>
 			<label>
 				<?php 
-        esc_html_e( 'Nombre de produits affichés :', 'chic-checkout' );
+        esc_html_e( 'Number of products shown:', 'chic-checkout' );
         ?>
 				<input
 					type="number"
@@ -3272,7 +3272,7 @@ class Settings {
 				/>
 			</label>
 			<p class="description"><?php 
-        esc_html_e( 'Entre 3 et 5 — au-delà, le carousel devient long à parcourir en défilement horizontal.', 'chic-checkout' );
+        esc_html_e( 'Between 3 and 5 — beyond that, the carousel becomes long to browse with horizontal scrolling.', 'chic-checkout' );
         ?></p>
 		</p>
 		<?php 
@@ -3280,7 +3280,7 @@ class Settings {
             ?>
 			<p class="description">
 				<?php 
-            esc_html_e( 'Produits proposés : les ventes croisées (onglet Produits liés de la fiche produit) des articles du panier, puis les produits liés de WooCommerce (même catégorie ou étiquette). Un produit déjà dans le panier n’est jamais reproposé.', 'chic-checkout' );
+            esc_html_e( 'Products offered: the cross-sells (Linked Products tab of the product page) of the cart items, then WooCommerce related products (same category or tag). A product already in the cart is never offered again.', 'chic-checkout' );
             ?>
 			</p>
 			<?php 
@@ -3297,16 +3297,16 @@ class Settings {
         ?>
 		<p style="margin-top:0;">
 			<?php 
-        esc_html_e( 'Une question, un problème ? Posez-la sur le forum de support de l’extension : nous y répondons, et la réponse peut aider d’autres boutiques.', 'chic-checkout' );
+        esc_html_e( 'A question, a problem? Ask it on the plugin’s support forum: we answer there, and the answer can help other stores.', 'chic-checkout' );
         ?>
 		</p>
 		<p>
 			<a class="button" href="<?php 
         echo esc_url( Edition::FORUM_URL );
         ?>" target="_blank" rel="noopener noreferrer"><?php 
-        esc_html_e( 'Forum de support WordPress.org', 'chic-checkout' );
+        esc_html_e( 'WordPress.org support forum', 'chic-checkout' );
         ?><span class="screen-reader-text"> <?php 
-        esc_html_e( '(nouvel onglet)', 'chic-checkout' );
+        esc_html_e( '(new tab)', 'chic-checkout' );
         ?></span></a>
 			<?php 
         if ( '' !== (string) CHIC_CHECKOUT_FEEDBACK_URL ) {
@@ -3314,9 +3314,9 @@ class Settings {
 				<a class="button" href="<?php 
             echo esc_url( (string) CHIC_CHECKOUT_FEEDBACK_URL );
             ?>" target="_blank" rel="noopener noreferrer"><?php 
-            esc_html_e( 'Proposer une idée', 'chic-checkout' );
+            esc_html_e( 'Suggest an idea', 'chic-checkout' );
             ?><span class="screen-reader-text"> <?php 
-            esc_html_e( '(nouvel onglet)', 'chic-checkout' );
+            esc_html_e( '(new tab)', 'chic-checkout' );
             ?></span></a>
 			<?php 
         }
@@ -3327,20 +3327,20 @@ class Settings {
             ?>
 			<details style="margin-top:16px;max-width:720px;">
 				<summary style="cursor:pointer;font-weight:600;"><?php 
-            esc_html_e( 'Vous avez acheté la version Pro ? Installez-la en 4 étapes', 'chic-checkout' );
+            esc_html_e( 'Have you bought the Pro version? Install it in 4 steps', 'chic-checkout' );
             ?></summary>
 				<ol>
 					<li><?php 
-            esc_html_e( 'Téléchargez le zip de la version Pro : lien dans l’e-mail de confirmation d’achat, ou dans votre espace client Freemius (users.freemius.com).', 'chic-checkout' );
+            esc_html_e( 'Download the Pro version zip: link in the purchase confirmation email, or in your Freemius customer area (users.freemius.com).', 'chic-checkout' );
             ?></li>
 					<li><?php 
-            esc_html_e( 'Dans Extensions → Ajouter une extension → Téléverser une extension, choisissez ce zip, puis « Installer maintenant ».', 'chic-checkout' );
+            esc_html_e( 'In Plugins → Add New Plugin → Upload Plugin, choose this zip, then “Install Now”.', 'chic-checkout' );
             ?></li>
 					<li><?php 
-            esc_html_e( 'Activez « Chic-checkout Pro » : la version gratuite est désactivée automatiquement, vos réglages sont repris tels quels et le checkout reste en ligne.', 'chic-checkout' );
+            esc_html_e( 'Activate “Chic-checkout Pro”: the free version is deactivated automatically, your settings are kept as they are and the checkout stays online.', 'chic-checkout' );
             ?></li>
 					<li><?php 
-            esc_html_e( 'Saisissez votre clé de licence si elle vous est demandée (même e-mail), puis supprimez la version gratuite depuis la page Extensions.', 'chic-checkout' );
+            esc_html_e( 'Enter your license key if asked (same email), then delete the free version from the Plugins page.', 'chic-checkout' );
             ?></li>
 				</ol>
 			</details>
@@ -3371,7 +3371,7 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Ne pas indexer cette page (noindex)', 'chic-checkout' );
+        esc_html_e( 'Do not index this page (noindex)', 'chic-checkout' );
         ?>
 		</label>
 		<label style="display:block;">
@@ -3386,12 +3386,12 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Ne pas suivre les liens présents sur cette page (nofollow)', 'chic-checkout' );
+        esc_html_e( 'Do not follow the links on this page (nofollow)', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description">
 			<?php 
-        esc_html_e( "Recommandé (coché par défaut) : le contenu de cette page est propre à chaque client et n'a jamais rien à faire dans des résultats de recherche.", 'chic-checkout' );
+        esc_html_e( 'Recommended (ticked by default): the content of this page is specific to each customer and never belongs in search results.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -3410,12 +3410,12 @@ class Settings {
         echo esc_attr( $settings['seo_meta_title'] );
         ?>"
 			placeholder="<?php 
-        esc_attr_e( 'Laisser vide pour garder le titre généré automatiquement', 'chic-checkout' );
+        esc_attr_e( 'Leave empty to keep the automatically generated title', 'chic-checkout' );
         ?>"
 		/>
 		<p class="description">
 			<?php 
-        esc_html_e( "Remplace la balise <title> (onglet du navigateur, résultats de recherche) sur cette page uniquement.", 'chic-checkout' );
+        esc_html_e( 'Replaces the <title> tag (browser tab, search results) on this page only.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -3431,14 +3431,14 @@ class Settings {
         echo esc_attr( self::OPTION_KEY );
         ?>[seo_meta_description]"
 			placeholder="<?php 
-        esc_attr_e( 'Laisser vide pour garder la meta description générée automatiquement', 'chic-checkout' );
+        esc_attr_e( 'Leave empty to keep the automatically generated meta description', 'chic-checkout' );
         ?>"
 		><?php 
         echo esc_textarea( $settings['seo_meta_description'] );
         ?></textarea>
 		<p class="description">
 			<?php 
-        esc_html_e( 'Sans effet ici si la page est réglée en noindex ci-dessus : les moteurs de recherche ignorent la meta description des pages non indexées.', 'chic-checkout' );
+        esc_html_e( 'No effect here if the page is set to noindex above: search engines ignore the meta description of non-indexed pages.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -3454,7 +3454,7 @@ class Settings {
         ?>
 		<p style="margin-top:0;">
 			<?php 
-        esc_html_e( 'Envoyer les événements du funnel de commande à Google Analytics 4', 'chic-checkout' );
+        esc_html_e( 'Send checkout funnel events to Google Analytics 4', 'chic-checkout' );
         ?>
 			<?php 
         $this->render_integration_state( 'ga4' );
@@ -3462,22 +3462,22 @@ class Settings {
 		</p>
 		<p class="description">
 			<?php 
-        esc_html_e( "Ce plugin ne charge pas GA4 lui-même : il pousse les événements dans window.dataLayer (Google Tag Manager) et les envoie aussi directement à window.gtag si déjà présent sur le site (GA4 chargé sans GTM) — à vous de configurer GA4 comme d'habitude, ces événements viennent simplement s'y brancher.", 'chic-checkout' );
+        esc_html_e( 'This plugin does not load GA4 itself: it pushes the events to window.dataLayer (Google Tag Manager) and also sends them directly to window.gtag if already present on the site (GA4 loaded without GTM) — set up GA4 as usual, these events simply plug into it.', 'chic-checkout' );
         ?>
 		</p>
 		<p class="description">
 			<?php 
-        esc_html_e( "Ces événements ne sont envoyés qu'aux visiteurs ayant accepté les statistiques (catégorie \"statistics\" de WP Consent API). Sans WP Consent API, aucun événement n'est envoyé — voir l'encart en haut de cet onglet.", 'chic-checkout' );
+        esc_html_e( 'These events are only sent for visitors who accepted statistics (WP Consent API "statistics" category). Without WP Consent API, no event is sent — see the notice at the top of this tab.', 'chic-checkout' );
         ?>
 		</p>
 		<table class="widefat" style="max-width:640px;margin-top:10px;">
 			<thead>
 				<tr>
 					<th><?php 
-        esc_html_e( 'Événement', 'chic-checkout' );
+        esc_html_e( 'Event', 'chic-checkout' );
         ?></th>
 					<th><?php 
-        esc_html_e( 'Déclenché', 'chic-checkout' );
+        esc_html_e( 'Triggered', 'chic-checkout' );
         ?></th>
 				</tr>
 			</thead>
@@ -3485,31 +3485,31 @@ class Settings {
 				<tr>
 					<td><code>begin_checkout</code></td>
 					<td><?php 
-        esc_html_e( "À l'arrivée sur le checkout, dès que le panier est disponible", 'chic-checkout' );
+        esc_html_e( 'On arrival at the checkout, as soon as the cart is available', 'chic-checkout' );
         ?></td>
 				</tr>
 				<tr>
 					<td><code>login</code> / <code>sign_up</code></td>
 					<td><?php 
-        esc_html_e( 'Connexion ou création de compte réussie (email/mot de passe, Google, Apple)', 'chic-checkout' );
+        esc_html_e( 'Successful sign-in or account creation (email/password, Google, Apple)', 'chic-checkout' );
         ?></td>
 				</tr>
 				<tr>
 					<td><code>add_shipping_info</code></td>
 					<td><?php 
-        esc_html_e( 'Mode de livraison confirmé (fin de l\'étape Livraison)', 'chic-checkout' );
+        esc_html_e( 'Shipping method confirmed (end of the Shipping step)', 'chic-checkout' );
         ?></td>
 				</tr>
 				<tr>
 					<td><code>add_payment_info</code></td>
 					<td><?php 
-        esc_html_e( "Entrée dans l'étape Paiement, moyen de paiement sélectionné", 'chic-checkout' );
+        esc_html_e( 'Entering the Payment step, payment method selected', 'chic-checkout' );
         ?></td>
 				</tr>
 				<tr>
 					<td><code>purchase</code></td>
 					<td><?php 
-        esc_html_e( 'Commande validée — inclut un paramètre personnalisé checkout_duration_seconds (temps écoulé depuis begin_checkout)', 'chic-checkout' );
+        esc_html_e( 'Order placed — includes a custom checkout_duration_seconds parameter (time elapsed since begin_checkout)', 'chic-checkout' );
         ?></td>
 				</tr>
 			</tbody>
@@ -3532,12 +3532,12 @@ class Settings {
         ?>
 			/>
 			<?php 
-        esc_html_e( 'Afficher chaque événement envoyé dans la console du navigateur', 'chic-checkout' );
+        esc_html_e( 'Show each event sent in the browser console', 'chic-checkout' );
         ?>
 		</label>
 		<p class="description">
 			<?php 
-        esc_html_e( "Utile pour vérifier la configuration (GTM, gtag.js) sans avoir besoin d'ouvrir GA4 DebugView. À décocher une fois la mise en place terminée.", 'chic-checkout' );
+        esc_html_e( 'Useful to check the setup (GTM, gtag.js) without opening GA4 DebugView. Untick once the setup is done.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
@@ -3549,11 +3549,11 @@ class Settings {
      */
     private function render_integration_state( string $key ) : void {
         if ( Integrations::is_enabled( $key ) ) {
-            echo ' <span style="color:#008a20;font-weight:400;">● ' . esc_html__( 'activée', 'chic-checkout' ) . '</span>';
+            echo ' <span style="color:#008a20;font-weight:400;">● ' . esc_html__( 'enabled', 'chic-checkout' ) . '</span>';
         } else {
-            echo ' <span style="color:#787c82;font-weight:400;">○ ' . esc_html__( 'désactivée', 'chic-checkout' ) . '</span>';
+            echo ' <span style="color:#787c82;font-weight:400;">○ ' . esc_html__( 'disabled', 'chic-checkout' ) . '</span>';
         }
-        echo ' <a href="#" class="chic-goto-tab" data-tab="integrations" style="font-weight:400;">' . esc_html__( "Gérer dans l'onglet Intégrations", 'chic-checkout' ) . '</a>';
+        echo ' <a href="#" class="chic-goto-tab" data-tab="integrations" style="font-weight:400;">' . esc_html__( 'Manage in the Integrations tab', 'chic-checkout' ) . '</a>';
     }
 
     public function render_integrations_field() : void {
@@ -3561,7 +3561,7 @@ class Settings {
         ?>
 		<p class="description" style="margin-top:0;max-width:720px;">
 			<?php 
-        esc_html_e( 'Une intégration ne fonctionne que si son plugin est installé et activé, et que son interrupteur est activé ici.', 'chic-checkout' );
+        esc_html_e( 'An integration only works if its plugin is installed and active, and its switch is turned on here.', 'chic-checkout' );
         ?>
 		</p>
 		<table class="widefat striped" style="max-width:860px;margin-top:10px;">
@@ -3606,7 +3606,7 @@ class Settings {
                 if ( $detected ) {
                     ?>
 								<span style="color:#008a20;margin-left:8px;">● <?php 
-                    esc_html_e( 'Plugin détecté', 'chic-checkout' );
+                    esc_html_e( 'Plugin detected', 'chic-checkout' );
                     ?></span>
 							<?php 
                 } elseif ( !empty( $definition['slug'] ) ) {
@@ -3618,7 +3618,7 @@ class Settings {
                 } else {
                     ?>
 								<span style="color:#787c82;margin-left:8px;">○ <?php 
-                    esc_html_e( 'Plugin non installé', 'chic-checkout' );
+                    esc_html_e( 'Plugin not installed', 'chic-checkout' );
                     ?></span>
 							<?php 
                 }
@@ -3627,7 +3627,7 @@ class Settings {
             } else {
                 ?>
 							<span style="color:#787c82;margin-left:8px;"><?php 
-                esc_html_e( 'Aucun plugin requis', 'chic-checkout' );
+                esc_html_e( 'No plugin required', 'chic-checkout' );
                 ?></span>
 						<?php 
             }
@@ -3657,20 +3657,20 @@ class Settings {
         ?>
 		<p class="description" style="margin-top:0;max-width:720px;">
 			<?php 
-        esc_html_e( 'Pris en charge : la carte bancaire, Apple Pay, Google Pay, Klarna, Wero et Alma (via « Universal Payment Method », Alma coché) de Payment Plugins for Stripe WooCommerce, le bouton PayPal de Payment Plugins for PayPal WooCommerce, myCred, et les moyens de paiement sans formulaire (virement, chèque, paiement à la livraison, redirection vers la banque). Les autres sont masqués dans le checkout.', 'chic-checkout' );
+        esc_html_e( 'Supported: card, Apple Pay, Google Pay, Klarna, Wero and Alma (via “Universal Payment Method”, Alma ticked) from Payment Plugins for Stripe WooCommerce, the PayPal button from Payment Plugins for PayPal WooCommerce, myCred, and payment methods without a form (bank transfer, check, cash on delivery, redirect to the bank). The others are hidden in the checkout.', 'chic-checkout' );
         ?>
 		</p>
 		<p class="description" style="max-width:720px;">
 			<?php 
-        esc_html_e( 'Attention aux homonymes : les extensions officielles « WooCommerce Stripe Gateway », « WooPayments » et « WooCommerce PayPal Payments » ne sont pas compatibles. Installez celles de Payment Plugins ci-dessous.', 'chic-checkout' );
+        esc_html_e( 'Beware of similar names: the official “WooCommerce Stripe Gateway”, “WooPayments” and “WooCommerce PayPal Payments” plugins are not compatible. Install the Payment Plugins ones below.', 'chic-checkout' );
         ?>
 		</p>
 		<table class="widefat striped" style="max-width:860px;margin-top:10px;">
 			<tbody>
 				<?php 
         $compatible = array(
-            Payment_Support::STRIPE_PLUGIN => __( 'Carte bancaire, Apple Pay, Google Pay, Klarna, Wero, Alma', 'chic-checkout' ),
-            Payment_Support::PAYPAL_PLUGIN => __( 'Bouton PayPal', 'chic-checkout' ),
+            Payment_Support::STRIPE_PLUGIN => __( 'Card, Apple Pay, Google Pay, Klarna, Wero, Alma', 'chic-checkout' ),
+            Payment_Support::PAYPAL_PLUGIN => __( 'PayPal button', 'chic-checkout' ),
         );
         ?>
 				<?php 
@@ -3695,13 +3695,13 @@ class Settings {
 			</tbody>
 		</table>
 		<h4 style="margin:1.5em 0 0;"><?php 
-        esc_html_e( 'Moyens de paiement activés dans WooCommerce', 'chic-checkout' );
+        esc_html_e( 'Payment methods enabled in WooCommerce', 'chic-checkout' );
         ?></h4>
 		<?php 
         if ( !$enabled ) {
             ?>
 			<p><?php 
-            esc_html_e( 'Aucun moyen de paiement activé dans WooCommerce.', 'chic-checkout' );
+            esc_html_e( 'No payment method enabled in WooCommerce.', 'chic-checkout' );
             ?></p>
 		<?php 
         } else {
@@ -3732,7 +3732,7 @@ class Settings {
                 } else {
                     ?>
 								<span style="color:#b32d2e;">⚠ <?php 
-                    esc_html_e( 'Masqué dans le checkout', 'chic-checkout' );
+                    esc_html_e( 'Hidden in the checkout', 'chic-checkout' );
                     ?></span>
 								<?php 
                     if ( $plugin ) {
@@ -3741,7 +3741,7 @@ class Settings {
 									<?php 
                         printf( 
                             /* translators: %s: plugin name */
-                            esc_html__( 'Installez %s pour proposer ce moyen de paiement.', 'chic-checkout' ),
+                            esc_html__( 'Install %s to offer this payment method.', 'chic-checkout' ),
                             '<strong>' . esc_html( Plugin_Links::name( $plugin ) ) . '</strong>'
                          );
                         echo '<br />' . wp_kses_post( Plugin_Links::render( $plugin ) );
@@ -3766,7 +3766,7 @@ class Settings {
 			<a href="<?php 
         echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout' ) );
         ?>"><?php 
-        esc_html_e( 'Gérer les moyens de paiement dans WooCommerce', 'chic-checkout' );
+        esc_html_e( 'Manage payment methods in WooCommerce', 'chic-checkout' );
         ?></a>
 		</p>
 		<?php 
@@ -3782,14 +3782,14 @@ class Settings {
         ?>
 		<p class="description" style="margin-top:0;max-width:720px;">
 			<?php 
-        esc_html_e( 'Chic-checkout s’améliore chaque mois. Retrouvez ici chaque version, sa date et ce qu’elle apporte.', 'chic-checkout' );
+        esc_html_e( 'Chic-checkout improves every month. Find each version here, its date and what it brings.', 'chic-checkout' );
         ?>
 		</p>
 		<?php 
         if ( !$releases ) {
             ?>
 			<p><?php 
-            esc_html_e( 'Les notes de version ne sont pas disponibles pour le moment.', 'chic-checkout' );
+            esc_html_e( 'Release notes are not available at the moment.', 'chic-checkout' );
             ?></p>
 			<?php 
             return;
@@ -3803,7 +3803,7 @@ class Settings {
             $newer = version_compare( $release['version'], $installed, '>' );
             $is_installed = $release['version'] === $installed;
             if ( 6 === $index ) {
-                echo '<details style="margin-top:4px;"><summary style="cursor:pointer;margin-bottom:12px;">' . esc_html__( 'Versions précédentes', 'chic-checkout' ) . '</summary>';
+                echo '<details style="margin-top:4px;"><summary style="cursor:pointer;margin-bottom:12px;">' . esc_html__( 'Previous versions', 'chic-checkout' ) . '</summary>';
             }
             ?>
 				<div style="background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:12px 16px;margin-bottom:10px;">
@@ -3827,18 +3827,18 @@ class Settings {
             if ( $is_installed ) {
                 ?>
 							<span style="margin-left:8px;color:#008a20;">● <?php 
-                esc_html_e( 'Installée', 'chic-checkout' );
+                esc_html_e( 'Installed', 'chic-checkout' );
                 ?></span>
 						<?php 
             } elseif ( $newer ) {
                 ?>
 							<span style="margin-left:8px;color:#996800;">● <?php 
-                esc_html_e( 'Disponible', 'chic-checkout' );
+                esc_html_e( 'Available', 'chic-checkout' );
                 ?></span>
 							<a href="<?php 
                 echo esc_url( admin_url( 'update-core.php' ) );
                 ?>" style="margin-left:6px;"><?php 
-                esc_html_e( 'Mettre à jour', 'chic-checkout' );
+                esc_html_e( 'Update', 'chic-checkout' );
                 ?></a>
 						<?php 
             }
@@ -3981,16 +3981,16 @@ class Settings {
 			<div class="notice notice-info inline" style="margin:0 0 1em;padding:12px;">
 				<p style="margin:0;">
 					<?php 
-            esc_html_e( 'Le "checkout invité" (proposer de continuer sans créer de compte) est géré par le réglage WooCommerce existant, pas par ce plugin.', 'chic-checkout' );
+            esc_html_e( 'The "guest checkout" (offering to continue without creating an account) is managed by the existing WooCommerce setting, not by this plugin.', 'chic-checkout' );
             ?>
 					<?php 
-            esc_html_e( 'Pour le désactiver, rendez-vous dans', 'chic-checkout' );
+            esc_html_e( 'To disable it, go to', 'chic-checkout' );
             ?>
 					<a href="<?php 
             echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=account' ) );
             ?>">
 						<?php 
-            esc_html_e( 'WooCommerce → Réglages → Comptes et confidentialité', 'chic-checkout' );
+            esc_html_e( 'WooCommerce → Settings → Accounts & Privacy', 'chic-checkout' );
             ?>
 					</a>.
 				</p>
@@ -3999,13 +3999,13 @@ class Settings {
         } elseif ( 'appearance' === $panel && self::uses_theme_design() ) {
             ?>
 			<p class="description" style="margin:0 0 1em;"><?php 
-            esc_html_e( 'Le panier, le checkout et la page de confirmation reprennent les couleurs et les polices de votre thème actif (theme.json).', 'chic-checkout' );
+            esc_html_e( 'The cart, the checkout and the confirmation page use the colors and fonts of your active theme (theme.json).', 'chic-checkout' );
             ?></p>
 			<?php 
         } elseif ( 'reassurance' === $panel ) {
             ?>
 			<p class="description" style="margin:0 0 1em;"><?php 
-            esc_html_e( 'Les blocs de réassurance s’affichent sur le panier et sur le checkout.', 'chic-checkout' );
+            esc_html_e( 'The reassurance blocks are shown on the cart and on the checkout.', 'chic-checkout' );
             ?></p>
 			<?php 
         } elseif ( 'seo' === $panel && (defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' )) ) {
@@ -4016,13 +4016,13 @@ class Settings {
             if ( defined( 'WPSEO_VERSION' ) ) {
                 ?>
 						<?php 
-                esc_html_e( 'Yoast SEO détecté : les réglages ci-dessous remplacent, sur cette page uniquement, ce que Yoast aurait généré pour elle.', 'chic-checkout' );
+                esc_html_e( 'Yoast SEO detected: the settings below replace, on this page only, what Yoast would have generated for it.', 'chic-checkout' );
                 ?>
 					<?php 
             } else {
                 ?>
 						<?php 
-                esc_html_e( 'Rank Math détecté : les réglages ci-dessous remplacent, sur cette page uniquement, ce que Rank Math aurait généré pour elle.', 'chic-checkout' );
+                esc_html_e( 'Rank Math detected: the settings below replace, on this page only, what Rank Math would have generated for it.', 'chic-checkout' );
                 ?>
 					<?php 
             }
@@ -4040,15 +4040,15 @@ class Settings {
             if ( function_exists( 'wp_has_consent' ) ) {
                 ?>
 						<?php 
-                esc_html_e( "WP Consent API détecté : GA4, Google Places (autocomplétion d'adresse) et la connexion sociale (Google/Apple) ne se chargeront qu'après consentement du visiteur (catégories \"statistics\"/\"marketing\"), à condition que votre bandeau de consentement s'y branche (CookieYes le fait nativement).", 'chic-checkout' );
+                esc_html_e( 'WP Consent API detected: GA4, Google Places (address autocomplete) and social login (Google/Apple) will only load after the visitor’s consent ("statistics"/"marketing" categories), provided your consent banner connects to it (CookieYes does so natively).', 'chic-checkout' );
                 ?>
 					<?php 
             } else {
                 ?>
 						<?php 
                 printf( 
-                    /* translators: %s: lien vers la page d'installation du plugin WP Consent API */
-                    esc_html__( "Aucune API de consentement détectée : aucun événement GA4 n'est envoyé, faute de pouvoir connaître le choix du visiteur. Google Places et la connexion sociale (Google/Apple) se chargent sans vérification de consentement dès qu'ils sont configurés. Installez %s (compatible avec la plupart des bandeaux de consentement, dont CookieYes) pour activer GA4 et faire respecter le choix du visiteur à ces services.", 'chic-checkout' ),
+                    /* translators: %s: link to the WP Consent API plugin install page */
+                    esc_html__( 'No consent API detected: no GA4 event is sent, since the visitor’s choice cannot be known. Google Places and social login (Google/Apple) load without a consent check as soon as they are configured. Install %s (compatible with most consent banners, including CookieYes) to enable GA4 and have these services respect the visitor’s choice.', 'chic-checkout' ),
                     '<a href="' . esc_url( admin_url( 'plugin-install.php?s=wp-consent-api&tab=search&type=term' ) ) . '" target="_blank" rel="noopener noreferrer">WP Consent API</a>'
                  );
                 ?>
@@ -4088,7 +4088,7 @@ class Settings {
         ?>
 				<div class="chic-settings__layout">
 					<nav class="chic-settings__nav" aria-label="<?php 
-        esc_attr_e( 'Réglages Chic-checkout', 'chic-checkout' );
+        esc_attr_e( 'Chic-checkout settings', 'chic-checkout' );
         ?>">
 						<?php 
         foreach ( $layout as $group ) {
@@ -4122,7 +4122,7 @@ class Settings {
                 if ( 'news' === $tab && Releases::has_unseen() ) {
                     ?>
 												<span class="chic-news-badge"><?php 
-                    esc_html_e( 'Nouveau', 'chic-checkout' );
+                    esc_html_e( 'New', 'chic-checkout' );
                     ?></span>
 											<?php 
                 }

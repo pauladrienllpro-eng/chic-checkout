@@ -1,4 +1,4 @@
-import { __ } from "./i18n.js";
+import { sprintf, _n, __ } from "./i18n.js";
 const DEFAULT_RULES = {
   minLength: 8,
   uppercase: false,
@@ -19,15 +19,15 @@ function checkPassword(password, rules) {
   const checks = [
     {
       key: "min_length",
-      label: __("Au moins %d caractères").replace("%d", String(rules.minLength)),
+      label: sprintf(_n("At least %d character", "At least %d characters", rules.minLength), rules.minLength),
       met: Array.from(password).length >= rules.minLength
     }
   ];
   const labels = {
-    uppercase: __("Une majuscule"),
-    lowercase: __("Une minuscule"),
-    digit: __("Un chiffre"),
-    special: __("Un caractère spécial (!, ?, #…)")
+    uppercase: __("One uppercase letter"),
+    lowercase: __("One lowercase letter"),
+    digit: __("One number"),
+    special: __("One special character (!, ?, #…)")
   };
   Object.keys(TESTS).forEach((key) => {
     if (rules[key]) {

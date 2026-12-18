@@ -12,7 +12,7 @@ function loadPaypalScript(clientId, currency) {
       script.onload = () => resolve();
       script.onerror = () => {
         scriptPromise = null;
-        reject(new Error("Impossible de charger le SDK PayPal"));
+        reject(new Error(__("Unable to load the PayPal SDK")));
       };
       document.head.appendChild(script);
     });
@@ -22,7 +22,7 @@ function loadPaypalScript(clientId, currency) {
 async function loadPaypalSdk(clientId, currency) {
   await loadPaypalScript(clientId, currency);
   if (!window.paypal) {
-    throw new Error(__("PayPal est indisponible pour le moment, merci de réessayer."));
+    throw new Error(__("PayPal is unavailable at the moment, please try again."));
   }
   return window.paypal;
 }
@@ -65,7 +65,7 @@ async function ppcpRequest(path, body) {
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     const message = data && typeof data === "object" && "message" in data ? String(data.message) : "";
-    throw new Error(message || "Erreur PayPal");
+    throw new Error(message || __("PayPal error"));
   }
   return data;
 }

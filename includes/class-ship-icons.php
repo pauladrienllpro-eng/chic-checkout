@@ -42,18 +42,18 @@ final class Ship_Icons {
 
 	public static function labels(): array {
 		return array(
-			'truck'    => __( 'Camion', 'chic-checkout' ),
-			'package'  => __( 'Colis', 'chic-checkout' ),
-			'gift'     => __( 'Cadeau', 'chic-checkout' ),
-			'bag'      => __( 'Sac', 'chic-checkout' ),
-			'house'    => __( 'Maison', 'chic-checkout' ),
-			'bike'     => __( 'Coursier', 'chic-checkout' ),
-			'plane'    => __( 'Avion', 'chic-checkout' ),
-			'rocket'   => __( 'Fusée', 'chic-checkout' ),
-			'leaf'     => __( 'Feuille', 'chic-checkout' ),
-			'heart'    => __( 'Cœur', 'chic-checkout' ),
-			'sparkles' => __( 'Étincelle', 'chic-checkout' ),
-			'star'     => __( 'Étoile', 'chic-checkout' ),
+			'truck'    => __( 'Truck', 'chic-checkout' ),
+			'package'  => __( 'Parcel', 'chic-checkout' ),
+			'gift'     => __( 'Gift', 'chic-checkout' ),
+			'bag'      => __( 'Bag', 'chic-checkout' ),
+			'house'    => __( 'House', 'chic-checkout' ),
+			'bike'     => __( 'Courier', 'chic-checkout' ),
+			'plane'    => __( 'Plane', 'chic-checkout' ),
+			'rocket'   => __( 'Rocket', 'chic-checkout' ),
+			'leaf'     => __( 'Leaf', 'chic-checkout' ),
+			'heart'    => __( 'Heart', 'chic-checkout' ),
+			'sparkles' => __( 'Sparkle', 'chic-checkout' ),
+			'star'     => __( 'Star', 'chic-checkout' ),
 		);
 	}
 

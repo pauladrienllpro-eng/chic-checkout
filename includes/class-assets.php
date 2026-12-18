@@ -85,7 +85,7 @@ class Assets {
         // chaînes wrappées avec __() côté React (voir lib/i18n.ts) — Loco Translate sait
         // générer ce format pour un script enregistré ainsi, pas de outillage propre à
         // construire ici.
-        wp_set_script_translations( self::HANDLE, 'chic-checkout', CHIC_CHECKOUT_DIR . 'languages' );
+        wp_set_script_translations( self::HANDLE, 'chic-checkout', untrailingslashit( Translations::dir() ) );
         self::enqueue_shell_styles( true );
         $this->localize_config();
         $this->maybe_enqueue_boxtal_connect();
@@ -446,8 +446,8 @@ class Assets {
                 'payment'         => Polylang_Strings::translate( $settings['cta_payment_label'] ),
             ),
             'termsCheckbox'               => $this->resolve_terms_checkbox( $settings ),
-            'loginIntroTitle'             => ( Polylang_Strings::translate( $settings['login_intro_title'] ) ?: __( 'Identification', 'chic-checkout' ) ),
-            'loginIntroText'              => ( Polylang_Strings::translate( $settings['login_intro_text'] ) ?: __( 'Connectez-vous pour continuer votre commande.', 'chic-checkout' ) ),
+            'loginIntroTitle'             => ( Polylang_Strings::translate( $settings['login_intro_title'] ) ?: __( 'Sign-in', 'chic-checkout' ) ),
+            'loginIntroText'              => ( Polylang_Strings::translate( $settings['login_intro_text'] ) ?: __( 'Sign in to continue with your order.', 'chic-checkout' ) ),
             'isLoggedIn'                  => is_user_logged_in(),
             'userEmail'                   => ( is_user_logged_in() ? wp_get_current_user()->user_email : '' ),
             'guestCheckoutEnabled'        => 'yes' === get_option( 'woocommerce_enable_guest_checkout' ),

@@ -125,7 +125,7 @@ class Cart_Panel {
                 true
             );
         }
-        wp_set_script_translations( self::HANDLE, 'chic-checkout', CHIC_CHECKOUT_DIR . 'languages' );
+        wp_set_script_translations( self::HANDLE, 'chic-checkout', untrailingslashit( Translations::dir() ) );
         Assets::enqueue_shell_styles( false );
         $settings = Settings::get();
         $redirect_add = 'yes' === get_option( 'woocommerce_cart_redirect_after_add' );

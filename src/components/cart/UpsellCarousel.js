@@ -2,7 +2,7 @@ import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useState, useRef, useMemo, useEffect } from "react";
 import { storeApi } from "../../lib/store-api-client.js";
 import { trackAddToCartFromUpsell } from "../../lib/ga4.js";
-import { __ } from "../../lib/i18n.js";
+import { sprintf, __ } from "../../lib/i18n.js";
 import { isLatestMutation, startMutation } from "../../lib/optimistic-cart.js";
 import { countBrowserOnce, countBrowser } from "../../lib/stats.js";
 function UpsellCarousel({
@@ -58,7 +58,7 @@ function UpsellCarousel({
           toastTimerRef.current = setTimeout(() => setToastProduct(null), 2400);
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : __("Impossible d'ajouter ce produit."));
+        setError(err instanceof Error ? err.message : __("Unable to add this product."));
         setLeavingIds((current) => {
           const next = new Set(current);
           next.delete(product.id);
@@ -80,7 +80,7 @@ function UpsellCarousel({
             className: "chic-upsell-card__add",
             disabled: leavingIds.has(product.id),
             onClick: () => add(product),
-            "aria-label": `${__("Ajouter au panier")} : ${product.name}`,
+            "aria-label": sprintf(__("Add to cart: %s"), product.name),
             children: addIcon === "bag" ? /* @__PURE__ */ jsxs(
               "svg",
               {
@@ -117,7 +117,7 @@ function UpsellCarousel({
       ) }),
       /* @__PURE__ */ jsx("img", { className: "chic-upsell-toast__thumb", src: toastProduct.image, alt: "" }),
       /* @__PURE__ */ jsxs("div", { className: "chic-upsell-toast__body", children: [
-        /* @__PURE__ */ jsx("p", { className: "chic-upsell-toast__title", children: __("Ajouté au panier") }),
+        /* @__PURE__ */ jsx("p", { className: "chic-upsell-toast__title", children: __("Added to cart") }),
         /* @__PURE__ */ jsx("p", { className: "chic-upsell-toast__name", children: toastProduct.name })
       ] })
     ] }) })

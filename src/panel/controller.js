@@ -46,7 +46,7 @@ function openPanel(options = {}) {
     open: true,
     // Panier déjà chargé : il a pu changer depuis (ajout, mini-panier du thème).
     cartVersion: state.config ? state.cartVersion + 1 : state.cartVersion,
-    announce: options.added ? __("Article ajouté au panier") : ""
+    announce: options.added ? __("Item added to cart") : ""
   });
   loadConfig().catch(() => {
     window.location.href = panelBoot().fallbackUrl ?? panelBoot().cartUrls[0];

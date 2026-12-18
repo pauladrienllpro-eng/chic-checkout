@@ -35,15 +35,15 @@ class Payment_Messages {
 	 * @return array<string, string>
 	 */
 	public static function messages(): array {
-		$declined     = __( 'Votre carte a été refusée. Contactez votre banque ou choisissez un autre moyen de paiement.', 'chic-checkout' );
-		$number       = __( 'Le numéro de carte est incorrect.', 'chic-checkout' );
-		$cvc          = __( 'Le code de sécurité (CVC) est incorrect.', 'chic-checkout' );
-		$expiry       = __( 'La date d’expiration de la carte est incorrecte.', 'chic-checkout' );
-		$authenticate = __( 'Votre banque n’a pas pu confirmer le paiement. Réessayez ou choisissez un autre moyen de paiement.', 'chic-checkout' );
+		$declined     = __( 'Your card was declined. Contact your bank or choose another payment method.', 'chic-checkout' );
+		$number       = __( 'The card number is incorrect.', 'chic-checkout' );
+		$cvc          = __( 'The security code (CVC) is incorrect.', 'chic-checkout' );
+		$expiry       = __( 'The card’s expiry date is incorrect.', 'chic-checkout' );
+		$authenticate = __( 'Your bank could not confirm the payment. Try again or choose another payment method.', 'chic-checkout' );
 
 		return array(
-			'stripe_cc_generic'                    => __( 'Le paiement par carte n’a pas abouti. Merci de réessayer.', 'chic-checkout' ),
-			'processing_error'                     => __( 'Une erreur est survenue pendant le traitement de la carte. Merci de réessayer.', 'chic-checkout' ),
+			'stripe_cc_generic'                    => __( 'The card payment did not go through. Please try again.', 'chic-checkout' ),
+			'processing_error'                     => __( 'An error occurred while processing the card. Please try again.', 'chic-checkout' ),
 			'card_declined'                        => $declined,
 			'generic_decline'                      => $declined,
 			'do_not_honor'                         => $declined,
@@ -55,25 +55,25 @@ class Payment_Messages {
 			'restricted_card'                      => $declined,
 			'security_violation'                   => $declined,
 			'transaction_not_allowed'              => $declined,
-			'insufficient_funds'                   => __( 'Votre carte a été refusée : solde insuffisant. Choisissez une autre carte ou un autre moyen de paiement.', 'chic-checkout' ),
-			'expired_card'                         => __( 'Votre carte a expiré. Choisissez une autre carte.', 'chic-checkout' ),
-			'card_not_supported'                   => __( 'Cette carte ne permet pas ce type d’achat. Choisissez une autre carte.', 'chic-checkout' ),
-			'currency_not_supported'               => __( 'Cette carte ne permet pas de payer dans cette devise. Choisissez une autre carte.', 'chic-checkout' ),
-			'card_velocity_exceeded'               => __( 'Trop de tentatives avec cette carte. Réessayez plus tard ou choisissez une autre carte.', 'chic-checkout' ),
-			'card_decline_rate_limit_exceeded'     => __( 'Trop de tentatives avec cette carte. Réessayez plus tard ou choisissez une autre carte.', 'chic-checkout' ),
+			'insufficient_funds'                   => __( 'Your card was declined: insufficient funds. Choose another card or another payment method.', 'chic-checkout' ),
+			'expired_card'                         => __( 'Your card has expired. Choose another card.', 'chic-checkout' ),
+			'card_not_supported'                   => __( 'This card does not allow this type of purchase. Choose another card.', 'chic-checkout' ),
+			'currency_not_supported'               => __( 'This card does not allow payments in this currency. Choose another card.', 'chic-checkout' ),
+			'card_velocity_exceeded'               => __( 'Too many attempts with this card. Try again later or choose another card.', 'chic-checkout' ),
+			'card_decline_rate_limit_exceeded'     => __( 'Too many attempts with this card. Try again later or choose another card.', 'chic-checkout' ),
 			'incorrect_number'                     => $number,
 			'invalid_number'                       => $number,
-			'incomplete_number'                    => __( 'Le numéro de carte est incomplet.', 'chic-checkout' ),
+			'incomplete_number'                    => __( 'The card number is incomplete.', 'chic-checkout' ),
 			'incorrect_cvc'                        => $cvc,
 			'invalid_cvc'                          => $cvc,
-			'incomplete_cvc'                       => __( 'Le code de sécurité (CVC) est incomplet.', 'chic-checkout' ),
+			'incomplete_cvc'                       => __( 'The security code (CVC) is incomplete.', 'chic-checkout' ),
 			'invalid_expiry_month'                 => $expiry,
 			'invalid_expiry_year'                  => $expiry,
 			'invalid_expiry_year_past'             => $expiry,
-			'incomplete_expiry'                    => __( 'La date d’expiration de la carte est incomplète.', 'chic-checkout' ),
+			'incomplete_expiry'                    => __( 'The card’s expiry date is incomplete.', 'chic-checkout' ),
 			'authentication_required'              => $authenticate,
 			'payment_intent_authentication_failure' => $authenticate,
-			'payment_cancelled'                    => __( 'Le paiement a été annulé.', 'chic-checkout' ),
+			'payment_cancelled'                    => __( 'The payment was cancelled.', 'chic-checkout' ),
 		);
 	}
 

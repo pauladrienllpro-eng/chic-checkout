@@ -184,7 +184,7 @@ class Payment_Support {
         if ( !$gateways ) {
             return;
         }
-        echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Chic-checkout : moyens de paiement masqués dans le checkout', 'chic-checkout' ) . '</strong></p><ul style="list-style:disc;padding-left:20px;">';
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Chic-checkout: payment methods hidden in the checkout', 'chic-checkout' ) . '</strong></p><ul style="list-style:disc;padding-left:20px;">';
         foreach ( $gateways as $gateway ) {
             $title = self::label( $gateway );
             $plugin = self::recommended_plugin( $gateway );
@@ -192,13 +192,13 @@ class Payment_Support {
             if ( self::UPM_ID === $gateway->id ) {
                 printf( 
                     /* translators: %s: payment gateway name */
-                    esc_html__( '%s : seul Alma est proposé dans le checkout Chic-checkout. Cochez Alma dans les réglages de cette passerelle pour l\'afficher.', 'chic-checkout' ),
+                    esc_html__( '%s: only Alma is offered in the Chic-checkout checkout. Tick Alma in this gateway’s settings to show it.', 'chic-checkout' ),
                     '<strong>' . esc_html( $title ) . '</strong>'
                  );
             } elseif ( $plugin ) {
                 printf( 
                     /* translators: 1: payment gateway name, 2: plugin name */
-                    esc_html__( '%1$s n\'est pas compatible avec le checkout Chic-checkout. Pour accepter ce moyen de paiement, installez %2$s.', 'chic-checkout' ),
+                    esc_html__( '%1$s is not compatible with the Chic-checkout checkout. To accept this payment method, install %2$s.', 'chic-checkout' ),
                     '<strong>' . esc_html( $title ) . '</strong>',
                     '<strong>' . esc_html( Plugin_Links::name( $plugin ) ) . '</strong>'
                  );
@@ -206,7 +206,7 @@ class Payment_Support {
             } else {
                 printf( 
                     /* translators: %s: payment gateway name */
-                    esc_html__( '%s n\'est pas compatible avec le checkout Chic-checkout et n\'y est pas proposé.', 'chic-checkout' ),
+                    esc_html__( '%s is not compatible with the Chic-checkout checkout and is not offered there.', 'chic-checkout' ),
                     '<strong>' . esc_html( $title ) . '</strong>'
                  );
             }
