@@ -433,6 +433,15 @@ if ( $chic_checkout_needs_login ) {
 										<strong><?php 
         echo esc_html( $chic_checkout_order->get_shipping_first_name() . ' ' . $chic_checkout_order->get_shipping_last_name() );
         ?></strong>
+										<?php 
+        if ( \ChicCheckout\Checkout_Fields::rule( 'shipping', 'company' )['visible'] && $chic_checkout_order->get_shipping_company() ) {
+            ?>
+											<span><?php 
+            echo esc_html( $chic_checkout_order->get_shipping_company() );
+            ?></span>
+										<?php 
+        }
+        ?>
 										<span>
 											<?php 
         echo esc_html( implode( ', ', array_filter( array($chic_checkout_order->get_shipping_address_1(), $chic_checkout_order->get_shipping_address_2()) ) ) );
@@ -466,6 +475,15 @@ if ( $chic_checkout_needs_login ) {
 									<strong><?php 
     echo esc_html( $chic_checkout_order->get_billing_first_name() . ' ' . $chic_checkout_order->get_billing_last_name() );
     ?></strong>
+									<?php 
+    if ( \ChicCheckout\Checkout_Fields::rule( 'billing', 'company' )['visible'] && $chic_checkout_order->get_billing_company() ) {
+        ?>
+										<span><?php 
+        echo esc_html( $chic_checkout_order->get_billing_company() );
+        ?></span>
+									<?php 
+    }
+    ?>
 									<span>
 										<?php 
     echo esc_html( implode( ', ', array_filter( array($chic_checkout_order->get_billing_address_1(), $chic_checkout_order->get_billing_address_2()) ) ) );
@@ -487,6 +505,9 @@ if ( $chic_checkout_needs_login ) {
     ?>
 								</div>
 							</div>
+
+							<?php 
+    ?>
 
 							<div class="chic-thankyou-card">
 								<h2><?php 

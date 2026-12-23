@@ -26,6 +26,8 @@ final class Plugin {
         require_once CHIC_CHECKOUT_DIR . 'includes/class-pro-upsell.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-settings.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-integrations.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-checkout-fields.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-checkout-fields-admin.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-polylang-strings.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-seo.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-checkout-override.php';
@@ -66,6 +68,8 @@ final class Plugin {
         new Privacy();
         new Compat();
         new Settings();
+        new Checkout_Fields();
+        new Checkout_Fields_Admin();
         new Polylang_Strings();
         new Seo();
         new Checkout_Override();

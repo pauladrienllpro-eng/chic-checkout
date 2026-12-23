@@ -111,6 +111,23 @@ final class Pro_Upsell {
 					'text'  => __( 'Replace a payment method’s logo with your own, and show it next to its name or instead of it.', 'chic-checkout' ),
 				),
 			),
+			'checkout-fields'   => array(
+				array(
+					'key'   => 'ordre-des-champs',
+					'title' => __( 'Reorder fields', 'chic-checkout' ),
+					'text'  => __( 'Drag and drop the checkout fields into the order your customers expect, while keeping each country’s address format.', 'chic-checkout' ),
+				),
+				array(
+					'key'   => 'champs-personnalises',
+					'title' => __( 'Custom fields', 'chic-checkout' ),
+					'text'  => __( 'Ask for a VAT number, delivery instructions or a date: nine field types, at the step of your choice, saved on the order and shown in emails.', 'chic-checkout' ),
+				),
+				array(
+					'key'   => 'champs-conditionnels',
+					'title' => __( 'Conditional fields', 'chic-checkout' ),
+					'text'  => __( 'Show a field only when it is useful: depending on another answer, the product category, the shipping method or the country.', 'chic-checkout' ),
+				),
+			),
 			'thankyou-general'  => array(
 				array(
 					'key'   => 'avis-clients',

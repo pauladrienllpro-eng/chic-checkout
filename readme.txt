@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.19.0
+Stable tag: 1.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,7 @@ Chic-checkout replaces the WooCommerce cart, checkout and order confirmation pag
 * Sign in by email: log in, create an account or check out as a guest (following your WooCommerce settings).
 * Shipping: progressive address form, Google Places address autocomplete (with your own API key), delivery times per shipping method, Boxtal and La Poste pickup points chosen on their map.
 * Payment: the payment methods of your WooCommerce gateways, including Payment Plugins for Stripe (card, Apple Pay, Google Pay, Klarna, Wero, Alma), PayPal, myCred, bank transfer, check and cash on delivery.
+* Checkout fields: show or hide the company, address line 2 and phone fields, make them required or optional, rename any field.
 * Numbered or plain steps, editable step and button labels, terms and conditions checkbox.
 
 = Order confirmation =
@@ -51,7 +52,7 @@ The React bundle in build/ is compiled. Its readable source, and the tools to re
 
 = Pro version =
 
-The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar (3 styles, icon gallery), a glass side panel style, confirmation before removing a cart item, loyalty points, Google and Apple sign-in, customer reviews, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=pro#tarifs)
+The Pro version, sold separately, adds: Apple Pay, Google Pay and PayPal express checkout from the cart, gift options (wrapping, gift message, free gifts), a free shipping progress bar (3 styles, icon gallery), a glass side panel style, confirmation before removing a cart item, loyalty points, Google and Apple sign-in, customer reviews, custom checkout fields with conditions, field order and width, the Chic-checkout design with custom colors, the full Performance screen with store benchmarks, and priority support. [Discover the Pro version](https://pauladrien.fr/chic-checkout/?utm_source=wordpress.org&utm_medium=plugin-page&utm_campaign=pro#tarifs)
 
 The free version has no order limit and no time limit.
 
@@ -114,6 +115,19 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.20.0 =
+* New: Checkout fields (Checkout → Checkout fields). Show or hide the company, address line 2 and phone fields, make them required or optional, and change the label and example text of every field. Fields needed by WooCommerce, taxes or payment stay locked, with the reason. One button restores the original form.
+* Pro: drag and drop to reorder the fields, and set their width (full, 1/2 or 1/3 of the line).
+* Pro: custom fields (short or long text, email, phone, number, date, dropdown, radio buttons, checkbox). Answers are saved on the order and can be shown on the confirmation page and in emails.
+* Pro: conditional fields, depending on another field, the product categories in the cart, the shipping method or the country.
+* Pro: format checks (regular expressions, Advanced tab) now also apply to custom fields.
+* Fix (Pro): recent browsers silently ignored some regular expressions, such as those with an unescaped hyphen. They now apply: please review the ones you saved in the Advanced tab, especially for phone numbers if you ship abroad.
+* Fix (Pro): the gift message is now saved on orders paid with PayPal.
+* Nothing changes on your checkout until you edit a field.
+
+= 1.19.1 =
+* Fix: a site could run out of memory (fatal error) when Loco Translate was active alongside the bundled translations.
 
 = 1.19.0 =
 * New: the plugin is now available in English. The admin and the storefront (cart, side panel, checkout, confirmation) follow the site language: English, or French with the bundled translation. Other languages can be added through translate.wordpress.org or a translation plugin.

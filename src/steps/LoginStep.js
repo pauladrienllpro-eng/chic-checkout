@@ -6,8 +6,11 @@ import { toSentenceCase } from "../lib/text.js";
 import { ButtonSpinner } from "../components/ButtonSpinner.js";
 import { __ } from "../lib/i18n.js";
 import { useConfig } from "../lib/config.js";
+import { emailField } from "../lib/fields.js";
+import { FieldError, focusFirstError } from "../components/FieldError.js";
 import { trackLogin, trackSignUp } from "../lib/ga4.js";
 import { useConsent } from "../lib/consent.js";
+import { customFieldNodes } from "../components/CustomFields.js";
 import { checkPassword, resolvePasswordRules } from "../lib/password-rules.js";
 function EyeIcon({ open }) {
   return open ? /* @__PURE__ */ jsxs("svg", { viewBox: "0 0 24 24", width: "18", height: "18", fill: "none", "aria-hidden": "true", children: [
@@ -34,6 +37,7 @@ function EyeIcon({ open }) {
   ) });
 }
 function LoginStep({
+  customFields = null,
   introTitle,
   introText,
   socialLogins,
@@ -97,7 +101,9 @@ function LoginStep({
     event.preventDefault();
     const formErrors = validateForm(event.currentTarget);
     setErrors(formErrors);
-    if (Object.keys(formErrors).length > 0) {
+    const customFieldsValid = customFields?.validate("login") ?? true;
+    if (Object.keys(formErrors).length > 0 || !customFieldsValid) {
+      focusFirstError(event.currentTarget);
       return;
     }
     setServerError("");
@@ -153,6 +159,11 @@ function LoginStep({
     email,
     /* @__PURE__ */ jsx("button", { type: "button", onClick: resetToEmail, children: __("Edit") })
   ] });
+  const customNodes = customFieldNodes(customFields, customFields?.list("login") ?? []);
+  const loginOrder = [];
+  const fieldsBeforeEmail = Object.keys(customNodes).filter(
+    (id) => loginOrder.includes(id) && loginOrder.indexOf(id) < loginOrder.indexOf("email")
+  );
   return /* @__PURE__ */ jsxs("div", { className: "chic-step", children: [
     /* @__PURE__ */ jsxs("div", { className: "chic-login-intro", children: [
       /* @__PURE__ */ jsx("h2", { children: introTitle }),
@@ -162,14 +173,17 @@ function LoginStep({
       false,
       false,
       phase === "email" || phase === "checking" ? /* @__PURE__ */ jsxs("form", { onSubmit: handleEmailSubmit, className: "chic-login-form", noValidate: true, children: [
+        fieldsBeforeEmail.map((id) => customNodes[id]),
         /* @__PURE__ */ jsxs("label", { children: [
-          __("Email"),
+          emailField().label,
           /* @__PURE__ */ jsx(
             "input",
             {
               type: "email",
               name: "email",
               required: true,
+              placeholder: emailField().placeholder || void 0,
+              "aria-describedby": errors.email ? "chic-login-email-error" : void 0,
               value: email,
               "aria-invalid": Boolean(errors.email),
               disabled: phase === "checking",
@@ -181,8 +195,9 @@ function LoginStep({
               }
             }
           ),
-          errors.email && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.email })
+          /* @__PURE__ */ jsx(FieldError, { id: "chic-login-email-error", message: errors.email })
         ] }),
+        Object.keys(customNodes).filter((id) => !fieldsBeforeEmail.includes(id)).map((id) => customNodes[id]),
         serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
         /* @__PURE__ */ jsx("button", { type: "submit", disabled: phase === "checking", children: phase === "checking" ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Checking") }) : toSentenceCase(ctaLabels.loginEmail) })
       ] }) : emailChip,

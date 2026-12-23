@@ -432,6 +432,7 @@ class Assets {
             'googlePlacesApiKey'          => ( Integrations::is_enabled( 'google_places' ) ? $settings['google_places_api_key'] : '' ),
             'shippingCountries'           => WC()->countries->get_shipping_countries(),
             'addressLocales'              => self::resolve_address_locales( array_keys( WC()->countries->get_shipping_countries() ) ),
+            'checkoutFields'              => Checkout_Fields::front_config(),
             'storeCountry'                => WC()->countries->get_base_country(),
             'freeShippingLabel'           => Polylang_Strings::translate( $settings['free_shipping_label'] ),
             'pricesIncludeTax'            => 'incl' === get_option( 'woocommerce_tax_display_cart' ),

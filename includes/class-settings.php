@@ -79,6 +79,7 @@ class Settings {
                             'login'    => __( 'Sign-in', 'chic-checkout' ),
                             'shipping' => __( 'Shipping', 'chic-checkout' ),
                             'payment'  => __( 'Payment', 'chic-checkout' ),
+                            'fields'   => __( 'Checkout fields', 'chic-checkout' ),
                         ),
                     ),
                     'thankyou' => array(
@@ -1599,6 +1600,7 @@ class Settings {
 		<label>
 			<input
 				type="checkbox"
+				id="chic-progressive-form"
 				name="<?php 
         echo esc_attr( self::OPTION_KEY );
         ?>[progressive_shipping_form]"
@@ -4204,6 +4206,11 @@ class Settings {
                     ?>>
 											<?php 
                     self::render_panel_notice( $panel );
+                    ?>
+											<?php 
+                    if ( 'checkout-fields' === $panel ) {
+                        Checkout_Fields_Admin::render();
+                    }
                     ?>
 											<table class="form-table" role="presentation">
 												<?php 

@@ -1,16 +1,13 @@
 import { __ } from "./i18n.js";
 import "./config.js";
 function getFieldErrorMessage(input) {
-  if (input.validity.valid) {
-    return "";
-  }
   if (input.validity.valueMissing) {
     return __("This field is required.");
   }
   if (input.validity.typeMismatch && input.type === "email") {
     return __("Please enter a valid email address.");
   }
-  return __("This field is invalid.");
+  return input.validity.valid ? "" : __("This field is invalid.");
 }
 function getFieldPattern(name) {
   {

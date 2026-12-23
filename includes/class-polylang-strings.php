@@ -99,6 +99,9 @@ class Polylang_Strings {
                 $index + 1
              ), (string) ($row['text'] ?? '') );
         }
+        foreach ( Checkout_Fields::translatable_strings() as $name => $value ) {
+            self::register( $name, $value );
+        }
     }
 
     private static function register( string $name, string $value ) : void {

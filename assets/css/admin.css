@@ -117,3 +117,29 @@
 .chic-choice-card__preview--panel span:last-child { position: absolute; top: 0; right: 0; bottom: 0; width: 38%; background: #fff; box-shadow: -4px 0 12px rgba(0, 0, 0, .15); }
 .chic-cart-panel-settings h4 { margin: 18px 0 8px; }
 .chic-cart-panel-settings h4:first-of-type { margin-top: 12px; }
+
+/* Checkout → Champs du checkout */
+.chic-fields { max-width: 960px; }
+.chic-fields__intro { max-width: 760px; margin: 12px 0 16px; }
+.chic-fields__step { padding-bottom: 14px; }
+.chic-fields__subtitle { margin: -4px 0 10px; color: #50575e; }
+.chic-fields__list { margin: 0; }
+.chic-fields__item { margin: 0; border: 1px solid #dcdcde; border-bottom-width: 0; background: #fff; }
+.chic-fields__item:first-child { border-radius: 4px 4px 0 0; }
+.chic-fields__item:last-child { border-bottom-width: 1px; border-radius: 0 0 4px 4px; }
+.chic-fields__item:only-child { border-radius: 4px; }
+.chic-fields__row { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 6px 12px; }
+.chic-fields__name { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; overflow-wrap: anywhere; }
+.chic-fields__original { color: #646970; font-size: 12px; }
+.chic-fields__lock { flex-basis: 100%; color: #646970; font-size: 12px; line-height: 1.4; }
+.chic-fields__flag { display: inline-flex; align-items: center; white-space: nowrap; }
+.chic-fields__details { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 4px 12px 14px; }
+.chic-fields__details[hidden] { display: none; }
+.chic-fields__details > label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; max-width: 420px; font-weight: 600; }
+.chic-fields__details > label input[type="text"] { width: 100%; font-weight: 400; }
+.chic-fields__details .description { flex-basis: 100%; margin: 0; }
+@media (max-width: 782px) {
+	.chic-fields__row { flex-wrap: wrap; }
+	.chic-fields__name { flex-basis: 100%; }
+}
+

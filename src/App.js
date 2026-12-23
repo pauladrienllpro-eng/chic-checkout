@@ -11,12 +11,13 @@ import { LoginStep } from "./steps/LoginStep.js";
 import { ShippingStep } from "./steps/ShippingStep.js";
 import { PaymentStep } from "./steps/PaymentStep.js";
 import { useCart } from "./hooks/useCart.js";
+import { useConfig, styleMode, computeColors } from "./lib/config.js";
+import "./lib/optimistic-cart.js";
+import { __, sprintf } from "./lib/i18n.js";
 import { authApi } from "./lib/auth-api-client.js";
 import { useAutoScrollFocusedField } from "./hooks/useAutoScrollFocusedField.js";
 import { useScrollIntoViewOnChange } from "./hooks/useScrollIntoViewOnChange.js";
-import { __, sprintf } from "./lib/i18n.js";
 import { trackBeginCheckout, trackAddShippingInfo } from "./lib/ga4.js";
-import { useConfig, styleMode, computeColors } from "./lib/config.js";
 import { safeGetItem, safeSetItem } from "./lib/storage.js";
 import { initStats, stepCompleted, stepEntered, countBrowser } from "./lib/stats.js";
 const HIGH_CONTRAST_STORAGE_KEY = "chic-checkout-high-contrast";
@@ -35,6 +36,7 @@ function App() {
   const colors = computeColors();
   const { cart, refresh } = useCart();
   const needsShipping = cart?.needs_shipping ?? true;
+  const customFields = null;
   const stepNamesForFlow = needsShipping ? config.stepNames : [config.stepNames[0], config.stepNames[2]];
   const STEPS = stepNamesForFlow.map((name, index) => ({
     id: index + 1,
@@ -173,6 +175,7 @@ function App() {
             /* @__PURE__ */ jsx(Collapse, { open: activeStep === 1, innerRef: activeStep === 1 ? activeStepRef : void 0, children: /* @__PURE__ */ jsx(
               LoginStep,
               {
+                customFields,
                 introTitle: config.loginIntroTitle,
                 introText: config.loginIntroText,
                 socialLogins: [],
@@ -223,6 +226,7 @@ function App() {
             needsShipping && /* @__PURE__ */ jsx(Collapse, { open: activeStep === 2, innerRef: activeStep === 2 ? activeStepRef : void 0, children: /* @__PURE__ */ jsx(
               ShippingStep,
               {
+                customFields,
                 stepName: STEPS[1].label,
                 cart,
                 isAccount,
@@ -250,6 +254,7 @@ function App() {
             highestStepReached >= PAYMENT_STEP && /* @__PURE__ */ jsx(Collapse, { open: activeStep === PAYMENT_STEP, innerRef: activeStep === PAYMENT_STEP ? activeStepRef : void 0, children: /* @__PURE__ */ jsx(
               PaymentStep,
               {
+                customFields,
                 stepName: STEPS[PAYMENT_STEP_LABEL_INDEX].label,
                 shippingAddress: shipping,
                 email,

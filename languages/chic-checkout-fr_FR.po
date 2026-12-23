@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chic-checkout\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chic-checkout\n"
-"POT-Creation-Date: 2026-12-18T09:51:38+00:00\n"
+"POT-Creation-Date: 2026-12-23T13:22:31+00:00\n"
 "PO-Revision-Date: 2026-12-18 12:00+0100\n"
 "Last-Translator: Paul-Adrien\n"
 "Language-Team: French\n"
@@ -17,8 +17,8 @@ msgstr ""
 "X-Domain: chic-checkout\n"
 
 #. Plugin Name of the plugin
-#: chic-checkout.php includes/class-settings.php:387
-#: includes/class-settings.php:388 includes/class-settings.php:3193
+#: chic-checkout.php includes/class-settings.php:388
+#: includes/class-settings.php:389 includes/class-settings.php:3195
 msgid "Chic-checkout"
 msgstr "Chic-checkout"
 
@@ -60,14 +60,14 @@ msgstr ""
 msgid "Chic-checkout requires WooCommerce to work."
 msgstr "Chic-checkout requiert WooCommerce pour fonctionner."
 
-#: includes/class-assets.php:427 includes/class-cart-assets.php:240
-#: includes/class-settings.php:67 includes/class-settings.php:273
-#: includes/class-settings.php:504 includes/class-settings.php:1011
-#: includes/class-settings.php:1652
+#: includes/class-assets.php:429 includes/class-cart-assets.php:240
+#: includes/class-settings.php:67 includes/class-settings.php:274
+#: includes/class-settings.php:505 includes/class-settings.php:1012
+#: includes/class-settings.php:1654
 msgid "Sign-in"
 msgstr "Identification"
 
-#: includes/class-assets.php:428 includes/class-settings.php:1667
+#: includes/class-assets.php:430 includes/class-settings.php:1669
 msgid "Sign in to continue with your order."
 msgstr "Connectez-vous pour continuer votre commande."
 
@@ -75,7 +75,7 @@ msgstr "Connectez-vous pour continuer votre commande."
 msgid "Invalid nonce."
 msgstr "Nonce invalide."
 
-#: includes/class-auth-api.php:131 src/steps/LoginStep.tsx:274
+#: includes/class-auth-api.php:131 src/steps/LoginStep.tsx:284
 msgid "Incorrect email or password."
 msgstr "Email ou mot de passe incorrect."
 
@@ -127,6 +127,180 @@ msgstr ""
 #: src/panel/CartPanel.tsx:823
 msgid "Free"
 msgstr "Offert"
+
+#: includes/class-checkout-fields-admin.php:39
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas l’autorisation de faire cela."
+
+#: includes/class-checkout-fields-admin.php:57
+msgid ""
+"Go back to the original checkout fields? Your changes to the default fields "
+"will be lost."
+msgstr ""
+"Revenir aux champs d’origine du checkout ? Vos modifications des champs par "
+"défaut seront perdues."
+
+#: includes/class-checkout-fields-admin.php:63
+msgid "The checkout fields are back to their original settings."
+msgstr "Les champs du checkout ont retrouvé leurs réglages d’origine."
+
+#: includes/class-checkout-fields-admin.php:66
+msgid ""
+"Choose what your checkout asks for. “Edit” changes the label and the example "
+"text shown in an empty field; leave them empty to keep the original text, "
+"translated automatically."
+msgstr ""
+"Choisissez ce que votre checkout demande. « Modifier » change le libellé et "
+"le texte d’exemple affiché dans un champ vide ; laissez-les vides pour "
+"garder le texte d’origine, traduit automatiquement."
+
+#: includes/class-checkout-fields-admin.php:72
+msgid ""
+"These address fields appear when the billing address differs from the "
+"shipping address."
+msgstr ""
+"Ces champs d’adresse apparaissent quand l’adresse de facturation diffère de "
+"l’adresse de livraison."
+
+#: includes/class-checkout-fields-admin.php:75
+msgid "Reset to default fields"
+msgstr "Rétablir les champs par défaut"
+
+#: includes/class-checkout-fields-admin.php:157
+msgid "Shown"
+msgstr "Affiché"
+
+#: includes/class-checkout-fields-admin.php:158
+msgid "Required"
+msgstr "Obligatoire"
+
+#: includes/class-checkout-fields-admin.php:177 src/App.tsx:291
+#: src/components/StepSummary.tsx:11 src/components/cart/GiftMessage.tsx:202
+#: src/steps/LoginStep.tsx:328
+msgid "Edit"
+msgstr "Modifier"
+
+#: includes/class-checkout-fields-admin.php:182
+msgid "Label"
+msgstr "Libellé"
+
+#: includes/class-checkout-fields-admin.php:187
+msgid "Example text (placeholder)"
+msgstr "Texte d’exemple (placeholder)"
+
+#: includes/class-checkout-fields-admin.php:192
+msgid ""
+"In some countries, WooCommerce uses the local name instead (“ZIP Code” in "
+"the United States)."
+msgstr ""
+"Dans certains pays, WooCommerce utilise le nom local à la place (« ZIP "
+"Code » aux États-Unis)."
+
+#: includes/class-checkout-fields.php:117
+msgid ""
+"WooCommerce needs the email to create the order and send the confirmation."
+msgstr ""
+"WooCommerce a besoin de l’e-mail pour créer la commande et envoyer la "
+"confirmation."
+
+#: includes/class-checkout-fields.php:119
+msgid "The country sets the taxes, shipping methods and address format."
+msgstr ""
+"Le pays détermine les taxes, les modes de livraison et le format de "
+"l’adresse."
+
+#: includes/class-checkout-fields.php:121
+msgid "Shown and required according to the customer’s country."
+msgstr "Affiché et obligatoire selon le pays du client."
+
+#: includes/class-checkout-fields.php:123
+msgid "Required by WooCommerce and payment methods."
+msgstr "Exigé par WooCommerce et les moyens de paiement."
+
+#. translators: %s: name of the active shipping plugin(s)
+#: includes/class-checkout-fields.php:133
+#, php-format
+msgid "Needed by %s to notify the customer of the delivery."
+msgstr "Nécessaire à %s pour prévenir le client de la livraison."
+
+#. translators: %s: step and field name
+#: includes/class-checkout-fields.php:202
+#, php-format
+msgid "Checkout field - %s - Label"
+msgstr "Champ du checkout - %s - Libellé"
+
+#. translators: %s: step and field name
+#: includes/class-checkout-fields.php:204
+#, php-format
+msgid "Checkout field - %s - Placeholder"
+msgstr "Champ du checkout - %s - Texte d’exemple"
+
+#: includes/class-checkout-fields.php:214 includes/class-settings.php:1821
+#: src/components/ContactBubble.tsx:23 src/lib/fields.ts:200
+msgid "Email"
+msgstr "Email"
+
+#: includes/class-checkout-fields.php:215 src/lib/fields.ts:146
+msgid "First name"
+msgstr "Prénom"
+
+#: includes/class-checkout-fields.php:216 src/lib/fields.ts:148
+msgid "Last name"
+msgstr "Nom"
+
+#: includes/class-checkout-fields.php:217 src/lib/fields.ts:150
+msgid "Company"
+msgstr "Société"
+
+#: includes/class-checkout-fields.php:218 src/lib/fields.ts:154
+msgid "Address"
+msgstr "Adresse"
+
+#: includes/class-checkout-fields.php:219 src/lib/fields.ts:156
+msgid "Address (line 2)"
+msgstr "Adresse (ligne 2)"
+
+#: includes/class-checkout-fields.php:220 src/lib/fields.ts:158
+msgid "City"
+msgstr "Ville"
+
+#: includes/class-checkout-fields.php:221 src/lib/fields.ts:160
+msgid "Postcode"
+msgstr "Code postal"
+
+#: includes/class-checkout-fields.php:222 src/lib/fields.ts:152
+msgid "Country"
+msgstr "Pays"
+
+#: includes/class-checkout-fields.php:223 src/lib/fields.ts:162
+msgid "Region"
+msgstr "Région"
+
+#: includes/class-checkout-fields.php:224 includes/class-settings.php:1865
+#: src/components/ContactBubble.tsx:25 src/lib/fields.ts:164
+msgid "Phone"
+msgstr "Téléphone"
+
+#: includes/class-checkout-fields.php:234 includes/class-settings.php:43
+#: includes/class-settings.php:300 includes/class-settings.php:1045
+#: includes/class-settings.php:1746
+msgid "Contact"
+msgstr "Contact"
+
+#: includes/class-checkout-fields.php:235 src/steps/ShippingStep.tsx:591
+msgid "Shipping address"
+msgstr "Adresse de livraison"
+
+#: includes/class-checkout-fields.php:236 src/steps/PaymentStep.tsx:981
+#: src/steps/PaymentStep.tsx:1220
+msgid "Billing address"
+msgstr "Adresse de facturation"
+
+#. translators: %s: field label
+#: includes/class-checkout-fields.php:409
+#, php-format
+msgid "%s is a required field."
+msgstr "Le champ « %s » est obligatoire."
 
 #: includes/class-compat.php:205
 msgid ""
@@ -194,7 +368,7 @@ msgstr ""
 "Autocomplétion d'adresse à l'étape Livraison (formulaire progressif). Clé "
 "API à renseigner dans l'onglet Livraison."
 
-#: includes/class-integrations.php:68 includes/class-settings.php:984
+#: includes/class-integrations.php:68 includes/class-settings.php:985
 msgid "Google Analytics 4"
 msgstr "Google Analytics 4"
 
@@ -832,10 +1006,47 @@ msgstr ""
 "de son nom ou à sa place."
 
 #: includes/class-pro-upsell.php:117
+msgid "Reorder fields"
+msgstr "Ordre des champs"
+
+#: includes/class-pro-upsell.php:118
+msgid ""
+"Drag and drop the checkout fields into the order your customers expect, "
+"while keeping each country’s address format."
+msgstr ""
+"Glissez-déposez les champs du checkout dans l’ordre attendu par vos clients, "
+"en gardant le format d’adresse de chaque pays."
+
+#: includes/class-pro-upsell.php:122
+msgid "Custom fields"
+msgstr "Champs personnalisés"
+
+#: includes/class-pro-upsell.php:123
+msgid ""
+"Ask for a VAT number, delivery instructions or a date: nine field types, at "
+"the step of your choice, saved on the order and shown in emails."
+msgstr ""
+"Demandez un numéro de TVA, des instructions de livraison ou une date : neuf "
+"types de champs, à l’étape de votre choix, enregistrés sur la commande et "
+"affichés dans les e-mails."
+
+#: includes/class-pro-upsell.php:127
+msgid "Conditional fields"
+msgstr "Champs conditionnels"
+
+#: includes/class-pro-upsell.php:128
+msgid ""
+"Show a field only when it is useful: depending on another answer, the "
+"product category, the shipping method or the country."
+msgstr ""
+"Affichez un champ seulement quand il est utile : selon une autre réponse, la "
+"catégorie de produit, le mode de livraison ou le pays."
+
+#: includes/class-pro-upsell.php:134
 msgid "Customer reviews"
 msgstr "Avis clients"
 
-#: includes/class-pro-upsell.php:118
+#: includes/class-pro-upsell.php:135
 msgid ""
 "After the order, a rating out of 5 and an optional comment, saved on your "
 "site: keep track of your buyers’ satisfaction."
@@ -843,11 +1054,11 @@ msgstr ""
 "Après la commande, une note sur 5 et un commentaire facultatif, enregistrés "
 "sur votre site : suivez la satisfaction de vos acheteurs."
 
-#: includes/class-pro-upsell.php:124
+#: includes/class-pro-upsell.php:141
 msgid "Chic-checkout design and colors"
 msgstr "Design Chic-checkout et couleurs"
 
-#: includes/class-pro-upsell.php:125
+#: includes/class-pro-upsell.php:142
 msgid ""
 "Instead of following your theme, use the Chic-checkout design and choose the "
 "background, accent and button colors."
@@ -855,11 +1066,11 @@ msgstr ""
 "Au lieu de reprendre votre thème, utilisez le design Chic-checkout et "
 "choisissez la couleur du fond, de l’accent et des boutons."
 
-#: includes/class-pro-upsell.php:129
+#: includes/class-pro-upsell.php:146
 msgid "Custom texts"
 msgstr "Textes personnalisés"
 
-#: includes/class-pro-upsell.php:130
+#: includes/class-pro-upsell.php:147
 msgid ""
 "Replace any text shown to your customers (cart, checkout, confirmation), "
 "without translation or code."
@@ -867,11 +1078,11 @@ msgstr ""
 "Remplacez n’importe quel texte affiché à vos clients (panier, checkout, "
 "confirmation), sans traduction ni code."
 
-#: includes/class-pro-upsell.php:134
+#: includes/class-pro-upsell.php:151
 msgid "White label"
 msgstr "Marque blanche"
 
-#: includes/class-pro-upsell.php:135
+#: includes/class-pro-upsell.php:152
 msgid ""
 "For agencies: no mention of Chic-checkout, neither on the store nor in your "
 "clients’ admin."
@@ -879,11 +1090,11 @@ msgstr ""
 "Pour les agences : aucune mention de Chic-checkout, ni sur la boutique ni "
 "dans l’administration de vos clients."
 
-#: includes/class-pro-upsell.php:141
+#: includes/class-pro-upsell.php:158
 msgid "Custom images"
 msgstr "Images personnalisées"
 
-#: includes/class-pro-upsell.php:142
+#: includes/class-pro-upsell.php:159
 msgid ""
 "Use your own images for the reassurance blocks, in addition to the icons "
 "provided."
@@ -891,19 +1102,19 @@ msgstr ""
 "Utilisez vos propres images pour les blocs de réassurance, en plus des "
 "icônes fournies."
 
-#: includes/class-pro-upsell.php:148
+#: includes/class-pro-upsell.php:165
 msgid "Custom icon"
 msgstr "Icône personnalisée"
 
-#: includes/class-pro-upsell.php:149
+#: includes/class-pro-upsell.php:166
 msgid "Replace the Contact button icon with your own."
 msgstr "Remplacez l’icône du bouton Contact par la vôtre."
 
-#: includes/class-pro-upsell.php:155
+#: includes/class-pro-upsell.php:172
 msgid "Full Performance screen"
 msgstr "Écran Performances complet"
 
-#: includes/class-pro-upsell.php:156
+#: includes/class-pro-upsell.php:173
 msgid ""
 "Drop-offs at each step, average order value with or without upsells and gift "
 "options, payment failures, and comparison with similar stores."
@@ -911,11 +1122,11 @@ msgstr ""
 "Abandons à chaque étape, panier moyen avec ou sans upsell et options cadeau, "
 "échecs de paiement, et comparaison avec les boutiques comparables."
 
-#: includes/class-pro-upsell.php:162
+#: includes/class-pro-upsell.php:179
 msgid "Priority support"
 msgstr "Support prioritaire"
 
-#: includes/class-pro-upsell.php:163
+#: includes/class-pro-upsell.php:180
 msgid ""
 "A reply by email, bug reports with screenshots from the admin, and secure "
 "temporary support access."
@@ -923,38 +1134,38 @@ msgstr ""
 "Une réponse par e-mail, signalement de bug avec captures depuis "
 "l’administration et accès support temporaire et sécurisé."
 
-#: includes/class-pro-upsell.php:192
+#: includes/class-pro-upsell.php:209
 msgid "The side panel in the Pro version"
 msgstr "Le side panel en version Pro"
 
-#: includes/class-pro-upsell.php:193 includes/class-pro-upsell.php:229
+#: includes/class-pro-upsell.php:210 includes/class-pro-upsell.php:246
 msgid "Pro"
 msgstr "Pro"
 
-#: includes/class-pro-upsell.php:204 includes/class-pro-upsell.php:237
+#: includes/class-pro-upsell.php:221 includes/class-pro-upsell.php:254
 msgid "Upgrade to Pro"
 msgstr "Passer en Pro"
 
-#: includes/class-pro-upsell.php:205 includes/class-pro-upsell.php:238
+#: includes/class-pro-upsell.php:222 includes/class-pro-upsell.php:255
 msgid "Discover the Pro version"
 msgstr "Découvrir la version Pro"
 
-#: includes/class-pro-upsell.php:205 includes/class-pro-upsell.php:238
-#: includes/class-review-request.php:165 includes/class-settings.php:2658
-#: includes/class-settings.php:2660
+#: includes/class-pro-upsell.php:222 includes/class-pro-upsell.php:255
+#: includes/class-review-request.php:165 includes/class-settings.php:2660
+#: includes/class-settings.php:2662
 msgid "(new tab)"
 msgstr "(nouvel onglet)"
 
-#: includes/class-pro-upsell.php:222
+#: includes/class-pro-upsell.php:239
 msgid "With the Pro version"
 msgstr "Avec la version Pro"
 
-#: includes/class-pro-upsell.php:230
+#: includes/class-pro-upsell.php:247
 msgid "What is it for?"
 msgstr "À quoi ça sert ?"
 
 #. translators: %s: Pro feature name.
-#: includes/class-pro-upsell.php:233
+#: includes/class-pro-upsell.php:250
 #, php-format
 msgid "Preview: %s"
 msgstr "Aperçu : %s"
@@ -1041,7 +1252,7 @@ msgid "Something wrong? Let us know"
 msgstr "Un souci ? Dites-le-nous"
 
 #: includes/class-settings.php:31 includes/class-settings.php:35
-#: includes/class-settings.php:66 includes/class-settings.php:79
+#: includes/class-settings.php:66 includes/class-settings.php:80
 msgid "General"
 msgstr "Général"
 
@@ -1049,7 +1260,7 @@ msgstr "Général"
 msgid "Upsells"
 msgstr "Ventes additionnelles"
 
-#: includes/class-settings.php:38 includes/class-settings.php:2473
+#: includes/class-settings.php:38 includes/class-settings.php:2475
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -1060,11 +1271,6 @@ msgstr "Réassurance"
 #: includes/class-settings.php:42
 msgid "Footer"
 msgstr "Footer"
-
-#: includes/class-settings.php:43 includes/class-settings.php:299
-#: includes/class-settings.php:1044 includes/class-settings.php:1744
-msgid "Contact"
-msgstr "Contact"
 
 #: includes/class-settings.php:46
 msgid "Integrations"
@@ -1082,8 +1288,8 @@ msgstr "Support"
 msgid "Pages"
 msgstr "Pages"
 
-#: includes/class-settings.php:60 includes/class-settings.php:288
-#: includes/class-settings.php:1028 includes/class-settings.php:1605
+#: includes/class-settings.php:60 includes/class-settings.php:289
+#: includes/class-settings.php:1029 includes/class-settings.php:1607
 msgid "Cart"
 msgstr "Panier"
 
@@ -1091,408 +1297,412 @@ msgstr "Panier"
 msgid "Checkout"
 msgstr "Checkout"
 
-#: includes/class-settings.php:68 includes/class-settings.php:186
-#: includes/class-settings.php:274 includes/class-settings.php:516
-#: includes/class-settings.php:1012 templates/thankyou-app.php:239
+#: includes/class-settings.php:68 includes/class-settings.php:187
+#: includes/class-settings.php:275 includes/class-settings.php:517
+#: includes/class-settings.php:1013 templates/thankyou-app.php:239
 #: templates/thankyou-app.php:262 src/components/OrderSummary.tsx:165
 msgid "Shipping"
 msgstr "Livraison"
 
-#: includes/class-settings.php:69 includes/class-settings.php:275
-#: includes/class-settings.php:528 includes/class-settings.php:1013
+#: includes/class-settings.php:69 includes/class-settings.php:276
+#: includes/class-settings.php:529 includes/class-settings.php:1014
 msgid "Payment"
 msgstr "Paiement"
 
-#: includes/class-settings.php:73
+#: includes/class-settings.php:70
+msgid "Checkout fields"
+msgstr "Champs du checkout"
+
+#: includes/class-settings.php:74
 msgid "Confirmation page"
 msgstr "Page de confirmation"
 
-#: includes/class-settings.php:83
+#: includes/class-settings.php:84
 msgid "Data & SEO"
 msgstr "Données & SEO"
 
-#: includes/class-settings.php:85
+#: includes/class-settings.php:86
 msgid "SEO"
 msgstr "SEO"
 
-#: includes/class-settings.php:86
+#: includes/class-settings.php:87
 msgid "Tracking"
 msgstr "Tracking"
 
-#: includes/class-settings.php:87
+#: includes/class-settings.php:88
 msgid "Statistics"
 msgstr "Statistiques"
 
-#: includes/class-settings.php:91
+#: includes/class-settings.php:92
 msgid "System"
 msgstr "Système"
 
-#: includes/class-settings.php:184
+#: includes/class-settings.php:185
 msgid "Payment (card)"
 msgstr "Paiement (carte)"
 
-#: includes/class-settings.php:185
+#: includes/class-settings.php:186
 msgid "Security"
 msgstr "Sécurité"
 
-#: includes/class-settings.php:187
+#: includes/class-settings.php:188
 msgid "Returns"
 msgstr "Retours"
 
-#: includes/class-settings.php:188
+#: includes/class-settings.php:189
 msgid "Customer service"
 msgstr "Service client"
 
-#: includes/class-settings.php:189 includes/class-ship-icons.php:47
+#: includes/class-settings.php:190 includes/class-ship-icons.php:47
 msgid "Gift"
 msgstr "Cadeau"
 
-#: includes/class-settings.php:190
+#: includes/class-settings.php:191
 msgid "Loyalty (star)"
 msgstr "Fidélité (étoile)"
 
-#: includes/class-settings.php:191
+#: includes/class-settings.php:192
 msgid "Account / order tracking"
 msgstr "Compte / suivi de commande"
 
-#: includes/class-settings.php:198
+#: includes/class-settings.php:199
 msgid "Monday"
 msgstr "Lundi"
 
-#: includes/class-settings.php:199
+#: includes/class-settings.php:200
 msgid "Tuesday"
 msgstr "Mardi"
 
-#: includes/class-settings.php:200
+#: includes/class-settings.php:201
 msgid "Wednesday"
 msgstr "Mercredi"
 
-#: includes/class-settings.php:201
+#: includes/class-settings.php:202
 msgid "Thursday"
 msgstr "Jeudi"
 
-#: includes/class-settings.php:202
+#: includes/class-settings.php:203
 msgid "Friday"
 msgstr "Vendredi"
 
-#: includes/class-settings.php:203
+#: includes/class-settings.php:204
 msgid "Saturday"
 msgstr "Samedi"
 
-#: includes/class-settings.php:204
+#: includes/class-settings.php:205
 msgid "Sunday"
 msgstr "Dimanche"
 
-#: includes/class-settings.php:270 includes/class-settings.php:1009
-#: includes/class-settings.php:1320
+#: includes/class-settings.php:271 includes/class-settings.php:1010
+#: includes/class-settings.php:1321
 msgid "Order summary"
 msgstr "Récapitulatif de commande"
 
-#: includes/class-settings.php:277 includes/class-settings.php:284
-#: includes/class-settings.php:285 includes/class-settings.php:294
-#: includes/class-settings.php:1015 includes/class-settings.php:1023
-#: includes/class-settings.php:1024 includes/class-settings.php:1036
-#: includes/class-settings.php:1399 includes/class-settings.php:1550
-#: includes/class-settings.php:1554 includes/class-settings.php:1675
+#: includes/class-settings.php:278 includes/class-settings.php:285
+#: includes/class-settings.php:286 includes/class-settings.php:295
+#: includes/class-settings.php:1016 includes/class-settings.php:1024
+#: includes/class-settings.php:1025 includes/class-settings.php:1037
+#: includes/class-settings.php:1400 includes/class-settings.php:1552
+#: includes/class-settings.php:1556 includes/class-settings.php:1677
 msgid "Continue"
 msgstr "Continuer"
 
-#: includes/class-settings.php:278 includes/class-settings.php:1016
-#: includes/class-settings.php:1403
+#: includes/class-settings.php:279 includes/class-settings.php:1017
+#: includes/class-settings.php:1404
 msgid "Pay"
 msgstr "Payer"
 
-#: includes/class-settings.php:280 includes/class-settings.php:1018
+#: includes/class-settings.php:281 includes/class-settings.php:1019
 msgid "I have read and accept the site’s [terms and conditions of sale]."
 msgstr "J'ai lu et j'accepte les [conditions générales de vente] du site."
 
-#: includes/class-settings.php:283 includes/class-settings.php:1022
-#: includes/class-settings.php:1541
+#: includes/class-settings.php:284 includes/class-settings.php:1023
+#: includes/class-settings.php:1543
 msgctxt "shipping price"
 msgid "Free"
 msgstr "Offerte"
 
-#: includes/class-settings.php:295 includes/class-settings.php:1037
-#: includes/class-settings.php:1679 templates/thankyou-app.php:81
+#: includes/class-settings.php:296 includes/class-settings.php:1038
+#: includes/class-settings.php:1681 templates/thankyou-app.php:81
 #: src/components/cart/AccountChip.tsx:30
 #: src/components/cart/AccountChip.tsx:34
 msgid "Sign in"
 msgstr "Se connecter"
 
-#: includes/class-settings.php:296 includes/class-settings.php:1038
-#: includes/class-settings.php:1683
+#: includes/class-settings.php:297 includes/class-settings.php:1039
+#: includes/class-settings.php:1685
 msgid "Continue as guest"
 msgstr "Continuer en invité"
 
-#: includes/class-settings.php:297 includes/class-settings.php:1039
-#: includes/class-settings.php:1687
+#: includes/class-settings.php:298 includes/class-settings.php:1040
+#: includes/class-settings.php:1689
 msgid "Create my account"
 msgstr "Créer mon compte"
 
-#: includes/class-settings.php:300 includes/class-settings.php:1045
-#: includes/class-settings.php:1763
+#: includes/class-settings.php:301 includes/class-settings.php:1046
+#: includes/class-settings.php:1765
 msgid "Contact us"
 msgstr "Nous contacter"
 
-#: includes/class-settings.php:316 includes/class-settings.php:1062
-#: includes/class-settings.php:2017
+#: includes/class-settings.php:317 includes/class-settings.php:1063
+#: includes/class-settings.php:2019
 msgid "High contrast"
 msgstr "Contraste élevé"
 
-#: includes/class-settings.php:322 includes/class-settings.php:1067
-#: includes/class-settings.php:2180
+#: includes/class-settings.php:323 includes/class-settings.php:1068
+#: includes/class-settings.php:2182
 msgid "Thank you for your order, {first_name}!"
 msgstr "Merci pour votre commande, {prenom} !"
 
-#: includes/class-settings.php:327 includes/class-settings.php:333
-#: includes/class-settings.php:1069 includes/class-settings.php:1079
-#: includes/class-settings.php:2211 includes/class-settings.php:2282
+#: includes/class-settings.php:328 includes/class-settings.php:334
+#: includes/class-settings.php:1070 includes/class-settings.php:1080
+#: includes/class-settings.php:2213 includes/class-settings.php:2284
 #: templates/reset-password-app.php:134 src/components/cart/EmptyCart.tsx:22
 #: src/panel/CartPanel.tsx:762
 msgid "Continue shopping"
 msgstr "Continuer mes achats"
 
-#: includes/class-settings.php:334 includes/class-settings.php:1080
-#: includes/class-settings.php:2263 src/components/cart/EmptyCart.tsx:20
+#: includes/class-settings.php:335 includes/class-settings.php:1081
+#: includes/class-settings.php:2265 src/components/cart/EmptyCart.tsx:20
 #: src/panel/CartPanel.tsx:760
 msgid "Your cart is currently empty."
 msgstr "Votre panier est vide pour le moment."
 
-#: includes/class-settings.php:336
+#: includes/class-settings.php:337
 msgid "100% secure payment"
 msgstr "Paiement 100% sécurisé"
 
-#: includes/class-settings.php:355 includes/class-settings.php:1100
+#: includes/class-settings.php:356 includes/class-settings.php:1101
 #: src/panel/CartPanel.tsx:350
 msgid "You may also like"
 msgstr "Vous aimerez aussi"
 
-#: includes/class-settings.php:423
+#: includes/class-settings.php:424
 msgid "Choose a media file"
 msgstr "Choisir un média"
 
-#: includes/class-settings.php:439
+#: includes/class-settings.php:440
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/class-settings.php:447
+#: includes/class-settings.php:448
 msgid "Alt text"
 msgstr "Texte alternatif"
 
-#: includes/class-settings.php:455
+#: includes/class-settings.php:456
 msgid "Field style"
 msgstr "Style des champs"
 
-#: includes/class-settings.php:471
+#: includes/class-settings.php:472
 msgid "Summary text"
 msgstr "Texte du récapitulatif"
 
-#: includes/class-settings.php:482
+#: includes/class-settings.php:483
 msgid "Stepper"
 msgstr "Stepper"
 
-#: includes/class-settings.php:490
+#: includes/class-settings.php:491
 msgid "Numbering"
 msgstr "Numérotation"
 
-#: includes/class-settings.php:498
+#: includes/class-settings.php:499
 msgid "Name - Step 1"
 msgstr "Nom - Étape 1"
 
-#: includes/class-settings.php:510
+#: includes/class-settings.php:511
 msgid "Name - Step 2"
 msgstr "Nom - Étape 2"
 
-#: includes/class-settings.php:522
+#: includes/class-settings.php:523
 msgid "Name - Step 3"
 msgstr "Nom - Étape 3"
 
-#: includes/class-settings.php:534
+#: includes/class-settings.php:535
 msgid "Button text - Billing"
 msgstr "Texte bouton - Facturation"
 
-#: includes/class-settings.php:542
+#: includes/class-settings.php:543
 msgid "Button text - Payment"
 msgstr "Texte bouton - Paiement"
 
-#: includes/class-settings.php:550
+#: includes/class-settings.php:551
 msgid "Terms checkbox"
 msgstr "Case CGV"
 
-#: includes/class-settings.php:558
+#: includes/class-settings.php:559
 msgid "Terms checkbox text"
 msgstr "Texte de la case CGV"
 
-#: includes/class-settings.php:573
+#: includes/class-settings.php:574
 msgid "Pickup points"
 msgstr "Points relais"
 
-#: includes/class-settings.php:581
+#: includes/class-settings.php:582
 msgid "Progressive form"
 msgstr "Formulaire progressif"
 
-#: includes/class-settings.php:589
+#: includes/class-settings.php:590
 msgid "Google Places API key"
 msgstr "Clé API Google Places"
 
-#: includes/class-settings.php:597
+#: includes/class-settings.php:598
 msgid "Label for free shipping"
 msgstr "Libellé livraison gratuite"
 
-#: includes/class-settings.php:605
+#: includes/class-settings.php:606
 msgid "Button text - Address"
 msgstr "Texte bouton - Adresse"
 
-#: includes/class-settings.php:613
+#: includes/class-settings.php:614
 msgid "Button text - Shipping method"
 msgstr "Texte bouton - Mode de livraison"
 
-#: includes/class-settings.php:621
+#: includes/class-settings.php:622
 msgid "Delivery times"
 msgstr "Délais de livraison"
 
-#: includes/class-settings.php:634 includes/class-settings.php:2274
+#: includes/class-settings.php:635 includes/class-settings.php:2276
 msgid "Link text"
 msgstr "Texte du lien"
 
-#: includes/class-settings.php:642
+#: includes/class-settings.php:643
 msgid "Destination"
 msgstr "Destination"
 
-#: includes/class-settings.php:655
+#: includes/class-settings.php:656
 msgid "Intro title"
 msgstr "Titre d'introduction"
 
-#: includes/class-settings.php:663 includes/class-settings.php:777
+#: includes/class-settings.php:664 includes/class-settings.php:778
 msgid "Intro text"
 msgstr "Texte d'introduction"
 
-#: includes/class-settings.php:673
+#: includes/class-settings.php:674
 msgid "Button text - Check email"
 msgstr "Texte bouton - Vérifier l'email"
 
-#: includes/class-settings.php:681
+#: includes/class-settings.php:682
 msgid "Button text - Sign in"
 msgstr "Texte bouton - Connexion"
 
-#: includes/class-settings.php:689
+#: includes/class-settings.php:690
 msgid "Button text - Continue as guest"
 msgstr "Texte bouton - Continuer en invité"
 
-#: includes/class-settings.php:697
+#: includes/class-settings.php:698
 msgid "Button text - Create an account"
 msgstr "Texte bouton - Créer un compte"
 
-#: includes/class-settings.php:710
+#: includes/class-settings.php:711
 msgid "Style"
 msgstr "Style"
 
-#: includes/class-settings.php:720
+#: includes/class-settings.php:721
 msgid "Text / tooltip"
 msgstr "Texte / info-bulle"
 
-#: includes/class-settings.php:728
+#: includes/class-settings.php:729
 msgid "Popup title and text"
 msgstr "Titre et texte de la popin"
 
-#: includes/class-settings.php:736
+#: includes/class-settings.php:737
 msgid "Channels"
 msgstr "Canaux"
 
-#: includes/class-settings.php:747
+#: includes/class-settings.php:748
 msgid "Links"
 msgstr "Liens"
 
-#: includes/class-settings.php:755
+#: includes/class-settings.php:756
 msgid "High contrast toggle"
 msgstr "Toggle contraste élevé"
 
-#: includes/class-settings.php:766
+#: includes/class-settings.php:767
 msgid "Reassurance blocks"
 msgstr "Blocs de réassurance"
 
-#: includes/class-settings.php:785
+#: includes/class-settings.php:786
 msgid "Estimated delivery time"
 msgstr "Délai de livraison estimé"
 
-#: includes/class-settings.php:793
+#: includes/class-settings.php:794
 msgid "Back link text"
 msgstr "Texte du lien retour"
 
-#: includes/class-settings.php:801
+#: includes/class-settings.php:802
 msgid "Back link destination"
 msgstr "Destination du lien retour"
 
-#: includes/class-settings.php:817 includes/class-settings.php:2379
+#: includes/class-settings.php:818 includes/class-settings.php:2381
 msgid "Cart type"
 msgstr "Type de panier"
 
-#: includes/class-settings.php:825 includes/class-settings.php:2375
+#: includes/class-settings.php:826 includes/class-settings.php:2377
 msgid "Side panel"
 msgstr "Side panel"
 
-#: includes/class-settings.php:836
+#: includes/class-settings.php:837
 msgid "Back arrow"
 msgstr "Flèche retour"
 
-#: includes/class-settings.php:844
+#: includes/class-settings.php:845
 msgid "Empty cart"
 msgstr "Panier vide"
 
-#: includes/class-settings.php:866 src/components/cart/PromoCode.tsx:93
+#: includes/class-settings.php:867 src/components/cart/PromoCode.tsx:93
 #: src/components/cart/PromoCode.tsx:110 src/panel/CartPanel.tsx:348
 msgid "Promo code"
 msgstr "Code promo"
 
-#: includes/class-settings.php:876
+#: includes/class-settings.php:877
 msgid "Upsell carousel"
 msgstr "Carousel upsell"
 
-#: includes/class-settings.php:884
+#: includes/class-settings.php:885
 msgid "Payment methods below the button"
 msgstr "Moyens de paiement sous le bouton"
 
-#: includes/class-settings.php:907
+#: includes/class-settings.php:908
 msgid "Indexing"
 msgstr "Indexation"
 
-#: includes/class-settings.php:915
+#: includes/class-settings.php:916
 msgid "Page title"
 msgstr "Titre de la page"
 
-#: includes/class-settings.php:923
+#: includes/class-settings.php:924
 msgid "Meta description"
 msgstr "Meta description"
 
-#: includes/class-settings.php:934
+#: includes/class-settings.php:935
 msgid "Third-party integrations"
 msgstr "Intégrations tierces"
 
-#: includes/class-settings.php:942
+#: includes/class-settings.php:943
 msgid "Compatible payment methods"
 msgstr "Moyens de paiement compatibles"
 
-#: includes/class-settings.php:955
+#: includes/class-settings.php:956
 msgid "Release notes"
 msgstr "Notes de version"
 
-#: includes/class-settings.php:967
+#: includes/class-settings.php:968
 msgid "Get help"
 msgstr "Obtenir de l’aide"
 
-#: includes/class-settings.php:992
+#: includes/class-settings.php:993
 msgid "Debug mode"
 msgstr "Mode debug"
 
-#: includes/class-settings.php:1270 src/components/cart/CartItem.tsx:207
+#: includes/class-settings.php:1271 src/components/cart/CartItem.tsx:207
 msgid "Remove"
 msgstr "Retirer"
 
-#: includes/class-settings.php:1282 includes/class-settings.php:1283
+#: includes/class-settings.php:1283 includes/class-settings.php:1284
 msgid "Choose a logo"
 msgstr "Choisir un logo"
 
-#: includes/class-settings.php:1284
+#: includes/class-settings.php:1285
 msgid ""
 "Recommended format: PNG with a transparent background (or SVG if your site "
 "allows it), 64 px high, any width (displayed 32 px high, doubled for high-"
@@ -1503,7 +1713,7 @@ msgstr ""
 "écrans haute définition). Moins de 100 Ko. Un seul logo pour toutes les "
 "tailles d’écran."
 
-#: includes/class-settings.php:1299
+#: includes/class-settings.php:1300
 msgid ""
 "Used if no logo is chosen above. E.g. your brand name, or a message like "
 "\"Complete my order\". If left empty, the name or logo already set in "
@@ -1514,30 +1724,30 @@ msgstr ""
 "logo déjà configuré dans WordPress (Réglages > Général / Personnaliser) est "
 "utilisé automatiquement."
 
-#: includes/class-settings.php:1323
+#: includes/class-settings.php:1324
 msgid "Shown collapsed, before the customer expands the order details."
 msgstr ""
 "Affiché replié, avant que le client ne déplie le détail de sa commande."
 
-#: includes/class-settings.php:1338
+#: includes/class-settings.php:1339
 msgid "Show the progress bar (steps)"
 msgstr "Afficher la barre de progression (étapes)"
 
-#: includes/class-settings.php:1341
+#: includes/class-settings.php:1342
 msgid "Other stepper layouts (choice of templates) may be offered here later."
 msgstr ""
 "D'autres présentations du stepper (templates au choix) pourront être "
 "proposées ici plus tard."
 
-#: includes/class-settings.php:1356
+#: includes/class-settings.php:1357
 msgid "Number the steps (e.g. \"1 - Sign in\")"
 msgstr "Numéroter les étapes (ex : \"1 - Identification\")"
 
-#: includes/class-settings.php:1416
+#: includes/class-settings.php:1417
 msgid "Show a terms and conditions checkbox before the payment button"
 msgstr "Afficher une case à cocher CGV avant le bouton de paiement"
 
-#: includes/class-settings.php:1420
+#: includes/class-settings.php:1421
 msgid ""
 "The content expanded on click automatically uses the \"Terms and "
 "conditions\" page set in WooCommerce Settings > Advanced > Pages. If no page "
@@ -1547,23 +1757,23 @@ msgstr ""
 "générales de vente\" configurée dans Réglages WooCommerce > Avancé > Pages. "
 "Sans page configurée, la case n'est pas affichée."
 
-#: includes/class-settings.php:1435
+#: includes/class-settings.php:1436
 msgid "The terms checkbox is not showing at checkout:"
 msgstr "La case CGV ne s’affiche pas au checkout :"
 
-#: includes/class-settings.php:1438
+#: includes/class-settings.php:1439
 msgid "the terms page chosen in WooCommerce is not published or is empty."
 msgstr "la page CGV choisie dans WooCommerce n’est pas publiée ou est vide."
 
-#: includes/class-settings.php:1439
+#: includes/class-settings.php:1440
 msgid "no terms page is chosen in WooCommerce."
 msgstr "aucune page CGV n’est choisie dans WooCommerce."
 
-#: includes/class-settings.php:1441
+#: includes/class-settings.php:1442
 msgid "Choose the terms page (WooCommerce → Settings → Advanced)"
 msgstr "Choisir la page CGV (WooCommerce → Réglages → Avancé)"
 
-#: includes/class-settings.php:1464
+#: includes/class-settings.php:1465
 msgid ""
 "The text in square brackets becomes a clickable link that expands the terms "
 "page content below."
@@ -1571,7 +1781,7 @@ msgstr ""
 "Le texte entre crochets devient un lien cliquable qui déplie le contenu de "
 "la page CGV en dessous."
 
-#: includes/class-settings.php:1479
+#: includes/class-settings.php:1480
 msgid ""
 "This plugin automatically shows the pickup point selector in the checkout as "
 "soon as one of these plugins is installed, active, and its shipping method "
@@ -1581,15 +1791,15 @@ msgstr ""
 "checkout dès que l'un de ces plugins est installé, actif, et sa méthode de "
 "livraison activée sur une zone (Réglages WooCommerce > Livraison) :"
 
-#: includes/class-settings.php:1484
+#: includes/class-settings.php:1485
 msgid "Mondial Relay, Chronopost, UPS pickup points..."
 msgstr "points relais Mondial Relay, Chronopost, UPS..."
 
-#: includes/class-settings.php:1488
+#: includes/class-settings.php:1489
 msgid "La Poste / Colissimo pickup points"
 msgstr "points relais La Poste / Colissimo"
 
-#: includes/class-settings.php:1492
+#: includes/class-settings.php:1493
 msgid ""
 "Nothing to configure here: credentials, pickup point network, rates... are "
 "all set in these plugins themselves."
@@ -1597,11 +1807,11 @@ msgstr ""
 "Rien à configurer ici : identifiants, réseau de points relais, tarifs... se "
 "règlent entièrement dans ces plugins eux-mêmes."
 
-#: includes/class-settings.php:1507
+#: includes/class-settings.php:1509
 msgid "Only show first name, last name, country and address at first"
 msgstr "N'afficher que prénom, nom, pays et adresse au départ"
 
-#: includes/class-settings.php:1510
+#: includes/class-settings.php:1512
 msgid ""
 "Guides the customer step by step and reduces the risk of abandonment by only "
 "showing the essentials at first. The rest (address line 2, city, postcode, "
@@ -1613,7 +1823,7 @@ msgstr ""
 "téléphone) se déplie via un bouton \"Entrer mon adresse manuellement\", ou "
 "automatiquement si le client choisit une suggestion Google (voir ci-dessous)."
 
-#: includes/class-settings.php:1526
+#: includes/class-settings.php:1528
 msgid ""
 "Enables address autocomplete (progressive form mode only). Without a key, "
 "the address field stays a regular text field."
@@ -1621,7 +1831,7 @@ msgstr ""
 "Active l'autocomplétion d'adresse (uniquement en mode formulaire "
 "progressif). Sans clé, le champ adresse reste un champ texte classique."
 
-#: includes/class-settings.php:1528
+#: includes/class-settings.php:1530
 msgid ""
 "This key is meant to be visible on the client side (normal for this API) — "
 "restrict it by HTTP referrer in the Google Cloud Console."
@@ -1629,22 +1839,22 @@ msgstr ""
 "Cette clé est destinée à être visible côté client (normal pour cette API) — "
 "restreins-la par référent HTTP dans Google Cloud Console."
 
-#: includes/class-settings.php:1544
+#: includes/class-settings.php:1546
 msgid "Text shown instead of the price when a shipping method is free (0)."
 msgstr ""
 "Texte affiché à la place du prix quand un mode de livraison est gratuit (0€)."
 
-#: includes/class-settings.php:1564
+#: includes/class-settings.php:1566
 msgid "No active shipping method yet (WooCommerce Settings > Shipping)."
 msgstr ""
 "Aucune méthode de livraison active pour le moment (Réglages WooCommerce > "
 "Livraison)."
 
-#: includes/class-settings.php:1583
+#: includes/class-settings.php:1585
 msgid "e.g. 6-8 days"
 msgstr "ex : 6-8 jours"
 
-#: includes/class-settings.php:1590
+#: includes/class-settings.php:1592
 msgid ""
 "Free text shown as is below the shipping method name (no date calculation). "
 "Leave empty to show nothing."
@@ -1652,7 +1862,7 @@ msgstr ""
 "Texte libre affiché tel quel sous le nom du mode de livraison (aucun calcul "
 "de date). Laissez vide pour ne rien afficher."
 
-#: includes/class-settings.php:1608
+#: includes/class-settings.php:1610
 msgid ""
 "Side panel cart: unless a custom address is set, this button becomes "
 "“Continue shopping” and goes where the same cart button goes (Cart › "
@@ -1662,53 +1872,53 @@ msgstr ""
 "« Continuer mes achats » et mène où mène le même bouton du panier (Panier › "
 "Général › Flèche retour)."
 
-#: includes/class-settings.php:1623
+#: includes/class-settings.php:1625
 msgid "Default WooCommerce cart page"
 msgstr "Page panier WooCommerce par défaut"
 
-#: includes/class-settings.php:1632 includes/class-settings.php:2235
-#: includes/class-settings.php:2311
+#: includes/class-settings.php:1634 includes/class-settings.php:2237
+#: includes/class-settings.php:2313
 msgid "Custom URL:"
 msgstr "URL personnalisée :"
 
-#: includes/class-settings.php:1655
+#: includes/class-settings.php:1657
 msgid "Shown above the email field. Empty = \"Sign in\"."
 msgstr "Affiché au-dessus du champ email. Vide = \"Identification\"."
 
-#: includes/class-settings.php:1694
+#: includes/class-settings.php:1696
 msgid "Boxed: border all around the field"
 msgstr "Encadrés : bordure tout autour du champ"
 
-#: includes/class-settings.php:1695
+#: includes/class-settings.php:1697
 msgid "Underlined: a single line below the field, cleaner"
 msgstr "Soulignés : un simple trait sous le champ, plus épuré"
 
-#: includes/class-settings.php:1715
+#: includes/class-settings.php:1717
 msgid "Simple icon"
 msgstr "Icône simple"
 
-#: includes/class-settings.php:1716
+#: includes/class-settings.php:1718
 msgid "Icon with background"
 msgstr "Icône avec fond"
 
-#: includes/class-settings.php:1717
+#: includes/class-settings.php:1719
 msgid "Text spelled out"
 msgstr "Texte en toutes lettres"
 
-#: includes/class-settings.php:1747
+#: includes/class-settings.php:1749
 msgid "Shown as is in 'text' mode, used as a tooltip in icon mode."
 msgstr ""
 "Affiché tel quel en mode 'texte', utilisé comme info-bulle en mode icône."
 
-#: includes/class-settings.php:1757 includes/class-settings.php:2092
+#: includes/class-settings.php:1759 includes/class-settings.php:2094
 msgid "Title"
 msgstr "Titre"
 
-#: includes/class-settings.php:1769
+#: includes/class-settings.php:1771
 msgid "Text (optional)"
 msgstr "Texte (facultatif)"
 
-#: includes/class-settings.php:1774
+#: includes/class-settings.php:1776
 msgid ""
 "e.g. You can contact us via WhatsApp or by phone, and through the contact "
 "form"
@@ -1716,7 +1926,7 @@ msgstr ""
 "ex. Vous pouvez nous contacter par WhatsApp ou par téléphone, et via le "
 "formulaire de contact"
 
-#: includes/class-settings.php:1779
+#: includes/class-settings.php:1781
 msgid ""
 "Shown at the top of the contact window, if at least two channels are enabled "
 "below."
@@ -1724,25 +1934,15 @@ msgstr ""
 "Affichés en haut de la fenêtre de contact, si au moins deux canaux sont "
 "activés ci-dessous."
 
-#: includes/class-settings.php:1797
+#: includes/class-settings.php:1799
 msgid "Contact page"
 msgstr "Page de contact"
 
-#: includes/class-settings.php:1819 src/components/ContactBubble.tsx:23
-#: src/steps/LoginStep.tsx:375
-msgid "Email"
-msgstr "Email"
-
-#: includes/class-settings.php:1841 src/components/ContactBubble.tsx:24
+#: includes/class-settings.php:1843 src/components/ContactBubble.tsx:24
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: includes/class-settings.php:1863 src/components/ContactBubble.tsx:25
-#: src/steps/PaymentStep.tsx:1342 src/steps/ShippingStep.tsx:837
-msgid "Phone"
-msgstr "Téléphone"
-
-#: includes/class-settings.php:1875
+#: includes/class-settings.php:1877
 msgid ""
 "Availability days and hours (shown in the popup, with a green/red dot "
 "depending on availability when the customer opens the window):"
@@ -1750,15 +1950,15 @@ msgstr ""
 "Jours et horaires de disponibilité (affichés dans la popin, avec un point "
 "vert/rouge selon la disponibilité au moment où le client ouvre la fenêtre) :"
 
-#: includes/class-settings.php:1891
+#: includes/class-settings.php:1893
 msgid "From"
 msgstr "De"
 
-#: includes/class-settings.php:1899
+#: includes/class-settings.php:1901
 msgid "to"
 msgstr "à"
 
-#: includes/class-settings.php:1910
+#: includes/class-settings.php:1912
 msgid ""
 "If several channels are enabled, a window will let the customer choose. The "
 "chatbot will arrive in a future version."
@@ -1766,7 +1966,7 @@ msgstr ""
 "Si plusieurs canaux sont activés, une fenêtre proposera le choix au client. "
 "Le chatbot arrivera dans une prochaine version."
 
-#: includes/class-settings.php:1929
+#: includes/class-settings.php:1931
 msgid ""
 "Up to 5 links (terms and conditions, legal notice, privacy policy, returns "
 "policy...). A row with no page or link chosen is simply ignored. The footer "
@@ -1776,39 +1976,39 @@ msgstr ""
 "politique de retour...). Une ligne sans page ni lien choisi est simplement "
 "ignorée. Le footer ne s'affiche que si au moins un lien est configuré."
 
-#: includes/class-settings.php:1934
+#: includes/class-settings.php:1936
 msgid "Display name"
 msgstr "Nom affiché"
 
-#: includes/class-settings.php:1935
+#: includes/class-settings.php:1937
 msgid "Type"
 msgstr "Type"
 
-#: includes/class-settings.php:1936
+#: includes/class-settings.php:1938
 msgid "Page or link"
 msgstr "Page ou lien"
 
-#: includes/class-settings.php:1956
+#: includes/class-settings.php:1958
 msgid "e.g. Returns policy"
 msgstr "ex. Politique de retour"
 
-#: includes/class-settings.php:1961
+#: includes/class-settings.php:1963
 msgid "WordPress page"
 msgstr "Page WordPress"
 
-#: includes/class-settings.php:1962
+#: includes/class-settings.php:1964
 msgid "Custom link"
 msgstr "Lien personnalisé"
 
-#: includes/class-settings.php:1971
+#: includes/class-settings.php:1973
 msgid "Choose a page"
 msgstr "Choisir une page"
 
-#: includes/class-settings.php:2004
+#: includes/class-settings.php:2006
 msgid "Show the high contrast toggle in the footer"
 msgstr "Afficher le toggle contraste élevé dans le footer"
 
-#: includes/class-settings.php:2007
+#: includes/class-settings.php:2009
 msgid ""
 "Hiding it is not recommended: this toggle helps visually impaired customers, "
 "or those sensitive to strong contrast, use the checkout."
@@ -1816,12 +2016,12 @@ msgstr ""
 "Le masquer n'est pas recommandé : ce toggle aide les clients malvoyants ou "
 "sensibles aux forts contrastes à utiliser le checkout."
 
-#: includes/class-settings.php:2010
+#: includes/class-settings.php:2012
 msgid "Displayed text"
 msgstr "Texte affiché"
 
 #. translators: 1: max number of characters for the title, 2: for the text
-#: includes/class-settings.php:2035
+#: includes/class-settings.php:2037
 #, php-format
 msgid ""
 "Up to 4 blocks (e.g. Secure payment, Free shipping, Free returns, In-store "
@@ -1835,40 +2035,40 @@ msgstr ""
 "mise en page casse. Un bloc sans titre est ignoré."
 
 #. translators: %d: block position (1, 2, 3…)
-#: includes/class-settings.php:2059
+#: includes/class-settings.php:2061
 #, php-format
 msgid "Block %d"
 msgstr "Bloc %d"
 
-#: includes/class-settings.php:2062
+#: includes/class-settings.php:2064
 msgid "Move this block up"
 msgstr "Monter ce bloc"
 
-#: includes/class-settings.php:2063
+#: includes/class-settings.php:2065
 msgid "Move this block down"
 msgstr "Descendre ce bloc"
 
-#: includes/class-settings.php:2077
+#: includes/class-settings.php:2079
 msgid "Choose"
 msgstr "Choisir"
 
-#: includes/class-settings.php:2099
+#: includes/class-settings.php:2101
 msgid "e.g. Secure payment"
 msgstr "ex. Paiement sécurisé"
 
-#: includes/class-settings.php:2105
+#: includes/class-settings.php:2107
 msgid "Text"
 msgstr "Texte"
 
-#: includes/class-settings.php:2111
+#: includes/class-settings.php:2113
 msgid "e.g. Credit and debit card, PayPal and Apple Pay"
 msgstr "ex. Carte de crédit et de débit, PayPal et Apple Pay"
 
-#: includes/class-settings.php:2117
+#: includes/class-settings.php:2119
 msgid "Link (optional)"
 msgstr "Lien (facultatif)"
 
-#: includes/class-settings.php:2128
+#: includes/class-settings.php:2130
 msgid ""
 "If set, a button (chevron) appears on the block to open this link in a new "
 "tab."
@@ -1876,11 +2076,11 @@ msgstr ""
 "Si renseigné, un bouton (chevron) apparaît sur le bloc pour ouvrir ce lien "
 "dans un nouvel onglet."
 
-#: includes/class-settings.php:2138
+#: includes/class-settings.php:2140
 msgid "Show the logos of the available payment methods"
 msgstr "Afficher les logos des moyens de paiement disponibles"
 
-#: includes/class-settings.php:2142
+#: includes/class-settings.php:2144
 msgid ""
 "Below the block text, the same logos as below the cart button (those "
 "provided by each payment method enabled in WooCommerce)."
@@ -1888,14 +2088,14 @@ msgstr ""
 "Sous le texte du bloc, mêmes logos que sous le bouton du panier (ceux "
 "fournis par chaque moyen de paiement activé dans WooCommerce)."
 
-#: includes/class-settings.php:2156
+#: includes/class-settings.php:2158
 msgid ""
 "Also show on mobile (at the very bottom of the page, below the payment "
 "button)"
 msgstr ""
 "Afficher aussi sur mobile (tout en bas de page, sous le bouton de paiement)"
 
-#: includes/class-settings.php:2183
+#: includes/class-settings.php:2185
 msgid ""
 "Available tokens: {first_name} and {last_name}, replaced by the customer’s "
 "first/last name when displayed."
@@ -1903,24 +2103,24 @@ msgstr ""
 "Jetons disponibles : {prenom} et {nom}, remplacés par le prénom/nom du "
 "client à l'affichage."
 
-#: includes/class-settings.php:2198
+#: includes/class-settings.php:2200
 msgid ""
 "Show the estimated delivery time (already set per method in the Shipping tab)"
 msgstr ""
 "Afficher le délai de livraison estimé (déjà configuré par méthode dans "
 "l'onglet Livraison)"
 
-#: includes/class-settings.php:2226
+#: includes/class-settings.php:2228
 msgid "Default shop page"
 msgstr "Page boutique par défaut"
 
-#: includes/class-settings.php:2265
+#: includes/class-settings.php:2267
 msgid "Shown below “Your cart is empty”, above the back-to-shop button."
 msgstr ""
 "Affiché sous « Votre panier est vide », au-dessus du bouton de retour à la "
 "boutique."
 
-#: includes/class-settings.php:2293
+#: includes/class-settings.php:2295
 msgid ""
 "Last product page viewed (via WooCommerce’s \"recently viewed products\" "
 "tracking; falls back to the shop if none)"
@@ -1928,23 +2128,23 @@ msgstr ""
 "Dernière page produit consultée (via le suivi \"produits vus récemment\" de "
 "WooCommerce ; repli sur la boutique si aucune)"
 
-#: includes/class-settings.php:2302
+#: includes/class-settings.php:2304
 msgid "Shop page"
 msgstr "Page boutique"
 
-#: includes/class-settings.php:2362
+#: includes/class-settings.php:2364
 msgid "Show the promo code field on the cart"
 msgstr "Afficher le champ code promo sur le panier"
 
-#: includes/class-settings.php:2374
+#: includes/class-settings.php:2376
 msgid "Cart page"
 msgstr "Page panier"
 
-#: includes/class-settings.php:2374
+#: includes/class-settings.php:2376
 msgid "The Chic-checkout cart page, full page."
 msgstr "La page panier Chic-checkout, en pleine page."
 
-#: includes/class-settings.php:2375
+#: includes/class-settings.php:2377
 msgid ""
 "The cart opens over the shop, without changing pages. It replaces the cart "
 "page: visiting it takes the customer back to the shop, with the panel open. "
@@ -1955,63 +2155,63 @@ msgstr ""
 "ouvert. Les options du panier (emballage, message, upsell…) restent celles "
 "réglées ici."
 
-#: includes/class-settings.php:2445
+#: includes/class-settings.php:2447
 msgid "Standard"
 msgstr "Standard"
 
-#: includes/class-settings.php:2445
+#: includes/class-settings.php:2447
 msgid "Stuck to the edge of the screen."
 msgstr "Collé au bord de l’écran."
 
-#: includes/class-settings.php:2446
+#: includes/class-settings.php:2448
 msgid "Solid"
 msgstr "Uni"
 
-#: includes/class-settings.php:2446
+#: includes/class-settings.php:2448
 msgid "Floating, rounded corners, uppercase titles."
 msgstr "Flottant, coins arrondis, titres en capitales."
 
-#: includes/class-settings.php:2452
+#: includes/class-settings.php:2454
 msgid "Darken"
 msgstr "Assombrir"
 
-#: includes/class-settings.php:2452
+#: includes/class-settings.php:2454
 msgid "Dark overlay on the shop."
 msgstr "Voile sombre sur la boutique."
 
-#: includes/class-settings.php:2453
+#: includes/class-settings.php:2455
 msgid "Blur"
 msgstr "Flouter"
 
-#: includes/class-settings.php:2453
+#: includes/class-settings.php:2455
 msgid "The shop becomes blurred."
 msgstr "La boutique devient floue."
 
-#: includes/class-settings.php:2454
+#: includes/class-settings.php:2456
 msgid "Nothing"
 msgstr "Rien"
 
-#: includes/class-settings.php:2454
+#: includes/class-settings.php:2456
 msgid "The shop stays visible as is."
 msgstr "La boutique reste visible telle quelle."
 
-#: includes/class-settings.php:2458
+#: includes/class-settings.php:2460
 msgid "Carousel below the content"
 msgstr "Carrousel sous le contenu"
 
-#: includes/class-settings.php:2458
+#: includes/class-settings.php:2460
 msgid "On desktop and mobile."
 msgstr "Sur ordinateur comme sur mobile."
 
-#: includes/class-settings.php:2459
+#: includes/class-settings.php:2461
 msgid "Column on the left"
 msgstr "Colonne à gauche"
 
-#: includes/class-settings.php:2459
+#: includes/class-settings.php:2461
 msgid "Large photos, desktop only (carousel on mobile)."
 msgstr "Grandes photos, ordinateur uniquement (carrousel sur mobile)."
 
-#: includes/class-settings.php:2469
+#: includes/class-settings.php:2471
 msgid ""
 "A click on the theme’s cart icon or link opens the side panel. The cart page "
 "is no longer shown: its address takes the customer back to the shop, with "
@@ -2021,11 +2221,11 @@ msgstr ""
 "panier n’est plus affichée : son adresse ramène à la boutique, panneau "
 "ouvert."
 
-#: includes/class-settings.php:2474
+#: includes/class-settings.php:2476
 msgid "Panel style"
 msgstr "Style du panneau"
 
-#: includes/class-settings.php:2475
+#: includes/class-settings.php:2477
 msgid ""
 "Panel background and button color: those of the cart page (General › "
 "Appearance)."
@@ -2033,35 +2233,35 @@ msgstr ""
 "Fond du panneau et couleur des boutons : ceux de la page panier (Général › "
 "Apparence)."
 
-#: includes/class-settings.php:2477
+#: includes/class-settings.php:2479
 msgid "Page behind the panel"
 msgstr "Page derrière le panneau"
 
-#: includes/class-settings.php:2481
+#: includes/class-settings.php:2483
 msgid "Width on desktop"
 msgstr "Largeur sur ordinateur"
 
-#: includes/class-settings.php:2488
+#: includes/class-settings.php:2490
 msgid "On mobile, the panel takes up the whole screen."
 msgstr "Sur mobile, le panneau prend tout l’écran."
 
-#: includes/class-settings.php:2494
+#: includes/class-settings.php:2496
 msgid "Items as tiles"
 msgstr "Articles en tuiles"
 
-#: includes/class-settings.php:2495
+#: includes/class-settings.php:2497
 msgid "Each item (and each suggestion) in a frame."
 msgstr "Chaque article (et chaque suggestion) dans un cadre."
 
-#: includes/class-settings.php:2501
+#: includes/class-settings.php:2503
 msgid "Opening"
 msgstr "Ouverture"
 
-#: includes/class-settings.php:2505
+#: includes/class-settings.php:2507
 msgid "Open the panel after adding to cart"
 msgstr "Ouvrir le panneau après un ajout au panier"
 
-#: includes/class-settings.php:2506
+#: includes/class-settings.php:2508
 msgid ""
 "Instead of the theme’s notification, without reloading the page (product "
 "pages included)."
@@ -2069,7 +2269,7 @@ msgstr ""
 "À la place de la notification du thème, sans recharger la page (fiches "
 "produit comprises)."
 
-#: includes/class-settings.php:2512
+#: includes/class-settings.php:2514
 msgid ""
 "The WooCommerce setting “Redirect to the cart page after successful "
 "addition” is enabled: it takes precedence over the side panel."
@@ -2077,15 +2277,15 @@ msgstr ""
 "Le réglage WooCommerce « Rediriger vers la page panier après un ajout "
 "réussi » est activé : il passe avant le side panel."
 
-#: includes/class-settings.php:2513
+#: includes/class-settings.php:2515
 msgid "Disable it in WooCommerce"
 msgstr "Le désactiver dans WooCommerce"
 
-#: includes/class-settings.php:2520
+#: includes/class-settings.php:2522
 msgid "Scroll hint"
 msgstr "Indication de défilement"
 
-#: includes/class-settings.php:2521
+#: includes/class-settings.php:2523
 msgid ""
 "A badge invites the customer to scroll down to the options when some are "
 "below the screen. It disappears at the first scroll and does not come back."
@@ -2093,31 +2293,31 @@ msgstr ""
 "Une pastille invite à descendre vers les options quand il y en a sous "
 "l’écran. Elle disparaît au premier défilement et ne revient plus."
 
-#: includes/class-settings.php:2527
+#: includes/class-settings.php:2529
 msgid "Suggestions (upsell)"
 msgstr "Suggestions (upsell)"
 
-#: includes/class-settings.php:2528
+#: includes/class-settings.php:2530
 msgid "Position"
 msgstr "Emplacement"
 
-#: includes/class-settings.php:2534
+#: includes/class-settings.php:2536
 msgid "“+” icon"
 msgstr "Icône « + »"
 
-#: includes/class-settings.php:2535
+#: includes/class-settings.php:2537
 msgid "Bag icon"
 msgstr "Icône sac"
 
-#: includes/class-settings.php:2537
+#: includes/class-settings.php:2539
 msgid "Column: button placed on the photo"
 msgstr "Colonne : bouton posé sur la photo"
 
-#: includes/class-settings.php:2541
+#: includes/class-settings.php:2543
 msgid "Suggested products are set in Cart › Upsell."
 msgstr "Les produits suggérés se règlent dans Panier › Upsell."
 
-#: includes/class-settings.php:2572
+#: includes/class-settings.php:2574
 msgid ""
 "Show the icons of the enabled payment methods below the \"Proceed to "
 "payment\" button"
@@ -2125,7 +2325,7 @@ msgstr ""
 "Afficher les icônes des moyens de paiement activés sous le bouton \"Aller au "
 "paiement\""
 
-#: includes/class-settings.php:2574
+#: includes/class-settings.php:2576
 msgid ""
 "Cart page only: never shown in the side panel, where they take up too much "
 "height."
@@ -2133,19 +2333,19 @@ msgstr ""
 "Page panier uniquement : jamais affichées dans le side panel, où elles "
 "prennent trop de hauteur."
 
-#: includes/class-settings.php:2577
+#: includes/class-settings.php:2579
 msgid "Text shown above the icons:"
 msgstr "Texte affiché au-dessus des icônes :"
 
-#: includes/class-settings.php:2583
+#: includes/class-settings.php:2585
 msgid "e.g. 100% secure payment"
 msgstr "ex. Paiement 100% sécurisé"
 
-#: includes/class-settings.php:2587
+#: includes/class-settings.php:2589
 msgid "Leave empty to show only the icons, without text."
 msgstr "Laisser vide pour n'afficher que les icônes, sans texte."
 
-#: includes/class-settings.php:2588
+#: includes/class-settings.php:2590
 msgid ""
 "The icons come directly from the enabled WooCommerce payment methods "
 "(Settings > Payments) — nothing to upload here. A payment method without a "
@@ -2155,19 +2355,19 @@ msgstr ""
 "activés (Réglages > Paiements) — rien à téléverser ici. Un moyen de paiement "
 "sans icône configurée n'apparaît simplement pas."
 
-#: includes/class-settings.php:2604
+#: includes/class-settings.php:2606
 msgid "Show a carousel of recommended products on the cart"
 msgstr "Afficher un carousel de produits recommandés sur le panier"
 
-#: includes/class-settings.php:2608
+#: includes/class-settings.php:2610
 msgid "Block title:"
 msgstr "Titre du bloc :"
 
-#: includes/class-settings.php:2619
+#: includes/class-settings.php:2621
 msgid "Number of products shown:"
 msgstr "Nombre de produits affichés :"
 
-#: includes/class-settings.php:2630
+#: includes/class-settings.php:2632
 msgid ""
 "Between 3 and 5 — beyond that, the carousel becomes long to browse with "
 "horizontal scrolling."
@@ -2175,7 +2375,7 @@ msgstr ""
 "Entre 3 et 5 — au-delà, le carousel devient long à parcourir en défilement "
 "horizontal."
 
-#: includes/class-settings.php:2637
+#: includes/class-settings.php:2639
 msgid ""
 "Products offered: the cross-sells (Linked Products tab of the product page) "
 "of the cart items, then WooCommerce related products (same category or tag). "
@@ -2186,7 +2386,7 @@ msgstr ""
 "catégorie ou étiquette). Un produit déjà dans le panier n’est jamais "
 "reproposé."
 
-#: includes/class-settings.php:2655
+#: includes/class-settings.php:2657
 msgid ""
 "A question, a problem? Ask it on the plugin’s support forum: we answer "
 "there, and the answer can help other stores."
@@ -2194,19 +2394,19 @@ msgstr ""
 "Une question, un problème ? Posez-la sur le forum de support de "
 "l’extension : nous y répondons, et la réponse peut aider d’autres boutiques."
 
-#: includes/class-settings.php:2658
+#: includes/class-settings.php:2660
 msgid "WordPress.org support forum"
 msgstr "Forum de support WordPress.org"
 
-#: includes/class-settings.php:2660
+#: includes/class-settings.php:2662
 msgid "Suggest an idea"
 msgstr "Proposer une idée"
 
-#: includes/class-settings.php:2665
+#: includes/class-settings.php:2667
 msgid "Have you bought the Pro version? Install it in 4 steps"
 msgstr "Vous avez acheté la version Pro ? Installez-la en 4 étapes"
 
-#: includes/class-settings.php:2667
+#: includes/class-settings.php:2669
 msgid ""
 "Download the Pro version zip: link in the purchase confirmation email, or in "
 "your Freemius customer area (users.freemius.com)."
@@ -2214,7 +2414,7 @@ msgstr ""
 "Téléchargez le zip de la version Pro : lien dans l’e-mail de confirmation "
 "d’achat, ou dans votre espace client Freemius (users.freemius.com)."
 
-#: includes/class-settings.php:2668
+#: includes/class-settings.php:2670
 msgid ""
 "In Plugins → Add New Plugin → Upload Plugin, choose this zip, then “Install "
 "Now”."
@@ -2222,7 +2422,7 @@ msgstr ""
 "Dans Extensions → Ajouter une extension → Téléverser une extension, "
 "choisissez ce zip, puis « Installer maintenant »."
 
-#: includes/class-settings.php:2669
+#: includes/class-settings.php:2671
 msgid ""
 "Activate “Chic-checkout Pro”: the free version is deactivated automatically, "
 "your settings are kept as they are and the checkout stays online."
@@ -2231,7 +2431,7 @@ msgstr ""
 "automatiquement, vos réglages sont repris tels quels et le checkout reste en "
 "ligne."
 
-#: includes/class-settings.php:2670
+#: includes/class-settings.php:2672
 msgid ""
 "Enter your license key if asked (same email), then delete the free version "
 "from the Plugins page."
@@ -2239,15 +2439,15 @@ msgstr ""
 "Saisissez votre clé de licence si elle vous est demandée (même e-mail), puis "
 "supprimez la version gratuite depuis la page Extensions."
 
-#: includes/class-settings.php:2697
+#: includes/class-settings.php:2699
 msgid "Do not index this page (noindex)"
 msgstr "Ne pas indexer cette page (noindex)"
 
-#: includes/class-settings.php:2706
+#: includes/class-settings.php:2708
 msgid "Do not follow the links on this page (nofollow)"
 msgstr "Ne pas suivre les liens présents sur cette page (nofollow)"
 
-#: includes/class-settings.php:2709
+#: includes/class-settings.php:2711
 msgid ""
 "Recommended (ticked by default): the content of this page is specific to "
 "each customer and never belongs in search results."
@@ -2255,22 +2455,22 @@ msgstr ""
 "Recommandé (coché par défaut) : le contenu de cette page est propre à chaque "
 "client et n'a jamais rien à faire dans des résultats de recherche."
 
-#: includes/class-settings.php:2722
+#: includes/class-settings.php:2724
 msgid "Leave empty to keep the automatically generated title"
 msgstr "Laisser vide pour garder le titre généré automatiquement"
 
-#: includes/class-settings.php:2725
+#: includes/class-settings.php:2727
 msgid ""
 "Replaces the <title> tag (browser tab, search results) on this page only."
 msgstr ""
 "Remplace la balise <title> (onglet du navigateur, résultats de recherche) "
 "sur cette page uniquement."
 
-#: includes/class-settings.php:2737
+#: includes/class-settings.php:2739
 msgid "Leave empty to keep the automatically generated meta description"
 msgstr "Laisser vide pour garder la meta description générée automatiquement"
 
-#: includes/class-settings.php:2740
+#: includes/class-settings.php:2742
 msgid ""
 "No effect here if the page is set to noindex above: search engines ignore "
 "the meta description of non-indexed pages."
@@ -2278,11 +2478,11 @@ msgstr ""
 "Sans effet ici si la page est réglée en noindex ci-dessus : les moteurs de "
 "recherche ignorent la meta description des pages non indexées."
 
-#: includes/class-settings.php:2754
+#: includes/class-settings.php:2756
 msgid "Send checkout funnel events to Google Analytics 4"
 msgstr "Envoyer les événements du funnel de commande à Google Analytics 4"
 
-#: includes/class-settings.php:2758
+#: includes/class-settings.php:2760
 msgid ""
 "This plugin does not load GA4 itself: it pushes the events to "
 "window.dataLayer (Google Tag Manager) and also sends them directly to "
@@ -2295,7 +2495,7 @@ msgstr ""
 "configurer GA4 comme d'habitude, ces événements viennent simplement s'y "
 "brancher."
 
-#: includes/class-settings.php:2761
+#: includes/class-settings.php:2763
 msgid ""
 "These events are only sent for visitors who accepted statistics (WP Consent "
 "API \"statistics\" category). Without WP Consent API, no event is sent — see "
@@ -2305,32 +2505,32 @@ msgstr ""
 "statistiques (catégorie \"statistics\" de WP Consent API). Sans WP Consent "
 "API, aucun événement n'est envoyé — voir l'encart en haut de cet onglet."
 
-#: includes/class-settings.php:2766
+#: includes/class-settings.php:2768
 msgid "Event"
 msgstr "Événement"
 
-#: includes/class-settings.php:2767
+#: includes/class-settings.php:2769
 msgid "Triggered"
 msgstr "Déclenché"
 
-#: includes/class-settings.php:2773
+#: includes/class-settings.php:2775
 msgid "On arrival at the checkout, as soon as the cart is available"
 msgstr "À l'arrivée sur le checkout, dès que le panier est disponible"
 
-#: includes/class-settings.php:2777
+#: includes/class-settings.php:2779
 msgid "Successful sign-in or account creation (email/password, Google, Apple)"
 msgstr ""
 "Connexion ou création de compte réussie (email/mot de passe, Google, Apple)"
 
-#: includes/class-settings.php:2781
+#: includes/class-settings.php:2783
 msgid "Shipping method confirmed (end of the Shipping step)"
 msgstr "Mode de livraison confirmé (fin de l'étape Livraison)"
 
-#: includes/class-settings.php:2785
+#: includes/class-settings.php:2787
 msgid "Entering the Payment step, payment method selected"
 msgstr "Entrée dans l'étape Paiement, moyen de paiement sélectionné"
 
-#: includes/class-settings.php:2789
+#: includes/class-settings.php:2791
 msgid ""
 "Order placed — includes a custom checkout_duration_seconds parameter (time "
 "elapsed since begin_checkout)"
@@ -2338,11 +2538,11 @@ msgstr ""
 "Commande validée — inclut un paramètre personnalisé "
 "checkout_duration_seconds (temps écoulé depuis begin_checkout)"
 
-#: includes/class-settings.php:2806
+#: includes/class-settings.php:2808
 msgid "Show each event sent in the browser console"
 msgstr "Afficher chaque événement envoyé dans la console du navigateur"
 
-#: includes/class-settings.php:2809
+#: includes/class-settings.php:2811
 msgid ""
 "Useful to check the setup (GTM, gtag.js) without opening GA4 DebugView. "
 "Untick once the setup is done."
@@ -2350,19 +2550,19 @@ msgstr ""
 "Utile pour vérifier la configuration (GTM, gtag.js) sans avoir besoin "
 "d'ouvrir GA4 DebugView. À décocher une fois la mise en place terminée."
 
-#: includes/class-settings.php:2820
+#: includes/class-settings.php:2822
 msgid "enabled"
 msgstr "activée"
 
-#: includes/class-settings.php:2822
+#: includes/class-settings.php:2824
 msgid "disabled"
 msgstr "désactivée"
 
-#: includes/class-settings.php:2824
+#: includes/class-settings.php:2826
 msgid "Manage in the Integrations tab"
 msgstr "Gérer dans l'onglet Intégrations"
 
-#: includes/class-settings.php:2831
+#: includes/class-settings.php:2833
 msgid ""
 "An integration only works if its plugin is installed and active, and its "
 "switch is turned on here."
@@ -2370,19 +2570,19 @@ msgstr ""
 "Une intégration ne fonctionne que si son plugin est installé et activé, et "
 "que son interrupteur est activé ici."
 
-#: includes/class-settings.php:2852
+#: includes/class-settings.php:2854
 msgid "Plugin detected"
 msgstr "Plugin détecté"
 
-#: includes/class-settings.php:2856
+#: includes/class-settings.php:2858
 msgid "Plugin not installed"
 msgstr "Plugin non installé"
 
-#: includes/class-settings.php:2859
+#: includes/class-settings.php:2861
 msgid "No plugin required"
 msgstr "Aucun plugin requis"
 
-#: includes/class-settings.php:2884
+#: includes/class-settings.php:2886
 msgid ""
 "Supported: card, Apple Pay, Google Pay, Klarna, Wero and Alma (via "
 "“Universal Payment Method”, Alma ticked) from Payment Plugins for Stripe "
@@ -2397,7 +2597,7 @@ msgstr ""
 "chèque, paiement à la livraison, redirection vers la banque). Les autres "
 "sont masqués dans le checkout."
 
-#: includes/class-settings.php:2887
+#: includes/class-settings.php:2889
 msgid ""
 "Beware of similar names: the official “WooCommerce Stripe Gateway”, "
 "“WooPayments” and “WooCommerce PayPal Payments” plugins are not compatible. "
@@ -2407,41 +2607,41 @@ msgstr ""
 "Gateway », « WooPayments » et « WooCommerce PayPal Payments » ne sont pas "
 "compatibles. Installez celles de Payment Plugins ci-dessous."
 
-#: includes/class-settings.php:2893
+#: includes/class-settings.php:2895
 msgid "Card, Apple Pay, Google Pay, Klarna, Wero, Alma"
 msgstr "Carte bancaire, Apple Pay, Google Pay, Klarna, Wero, Alma"
 
-#: includes/class-settings.php:2894
+#: includes/class-settings.php:2896
 msgid "PayPal button"
 msgstr "Bouton PayPal"
 
-#: includes/class-settings.php:2908
+#: includes/class-settings.php:2910
 msgid "Payment methods enabled in WooCommerce"
 msgstr "Moyens de paiement activés dans WooCommerce"
 
-#: includes/class-settings.php:2910
+#: includes/class-settings.php:2912
 msgid "No payment method enabled in WooCommerce."
 msgstr "Aucun moyen de paiement activé dans WooCommerce."
 
-#: includes/class-settings.php:2923
+#: includes/class-settings.php:2925
 msgid "Compatible"
 msgstr "Compatible"
 
-#: includes/class-settings.php:2925
+#: includes/class-settings.php:2927
 msgid "Hidden in the checkout"
 msgstr "Masqué dans le checkout"
 
 #. translators: %s: plugin name
-#: includes/class-settings.php:2931
+#: includes/class-settings.php:2933
 #, php-format
 msgid "Install %s to offer this payment method."
 msgstr "Installez %s pour proposer ce moyen de paiement."
 
-#: includes/class-settings.php:2945
+#: includes/class-settings.php:2947
 msgid "Manage payment methods in WooCommerce"
 msgstr "Gérer les moyens de paiement dans WooCommerce"
 
-#: includes/class-settings.php:2967
+#: includes/class-settings.php:2969
 msgid ""
 "Chic-checkout improves every month. Find each version here, its date and "
 "what it brings."
@@ -2449,33 +2649,33 @@ msgstr ""
 "Chic-checkout s’améliore chaque mois. Retrouvez ici chaque version, sa date "
 "et ce qu’elle apporte."
 
-#: includes/class-settings.php:2970
+#: includes/class-settings.php:2972
 msgid "Release notes are not available at the moment."
 msgstr "Les notes de version ne sont pas disponibles pour le moment."
 
-#: includes/class-settings.php:2981
+#: includes/class-settings.php:2983
 msgid "Previous versions"
 msgstr "Versions précédentes"
 
 #. translators: %s: version number
-#: includes/class-settings.php:2989
+#: includes/class-settings.php:2991
 #, php-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: includes/class-settings.php:2996
+#: includes/class-settings.php:2998
 msgid "Installed"
 msgstr "Installée"
 
-#: includes/class-settings.php:2998
+#: includes/class-settings.php:3000
 msgid "Available"
 msgstr "Disponible"
 
-#: includes/class-settings.php:2999
+#: includes/class-settings.php:3001
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: includes/class-settings.php:3128
+#: includes/class-settings.php:3130
 msgid ""
 "The \"guest checkout\" (offering to continue without creating an account) is "
 "managed by the existing WooCommerce setting, not by this plugin."
@@ -2483,15 +2683,15 @@ msgstr ""
 "Le \"checkout invité\" (proposer de continuer sans créer de compte) est géré "
 "par le réglage WooCommerce existant, pas par ce plugin."
 
-#: includes/class-settings.php:3129
+#: includes/class-settings.php:3131
 msgid "To disable it, go to"
 msgstr "Pour le désactiver, rendez-vous dans"
 
-#: includes/class-settings.php:3131
+#: includes/class-settings.php:3133
 msgid "WooCommerce → Settings → Accounts & Privacy"
 msgstr "WooCommerce → Réglages → Comptes et confidentialité"
 
-#: includes/class-settings.php:3138
+#: includes/class-settings.php:3140
 msgid ""
 "The cart, the checkout and the confirmation page use the colors and fonts of "
 "your active theme (theme.json)."
@@ -2499,11 +2699,11 @@ msgstr ""
 "Le panier, le checkout et la page de confirmation reprennent les couleurs et "
 "les polices de votre thème actif (theme.json)."
 
-#: includes/class-settings.php:3142
+#: includes/class-settings.php:3144
 msgid "The reassurance blocks are shown on the cart and on the checkout."
 msgstr "Les blocs de réassurance s’affichent sur le panier et sur le checkout."
 
-#: includes/class-settings.php:3149
+#: includes/class-settings.php:3151
 msgid ""
 "Yoast SEO detected: the settings below replace, on this page only, what "
 "Yoast would have generated for it."
@@ -2511,7 +2711,7 @@ msgstr ""
 "Yoast SEO détecté : les réglages ci-dessous remplacent, sur cette page "
 "uniquement, ce que Yoast aurait généré pour elle."
 
-#: includes/class-settings.php:3151
+#: includes/class-settings.php:3153
 msgid ""
 "Rank Math detected: the settings below replace, on this page only, what Rank "
 "Math would have generated for it."
@@ -2519,7 +2719,7 @@ msgstr ""
 "Rank Math détecté : les réglages ci-dessous remplacent, sur cette page "
 "uniquement, ce que Rank Math aurait généré pour elle."
 
-#: includes/class-settings.php:3161
+#: includes/class-settings.php:3163
 msgid ""
 "WP Consent API detected: GA4, Google Places (address autocomplete) and "
 "social login (Google/Apple) will only load after the visitor’s consent "
@@ -2532,7 +2732,7 @@ msgstr ""
 "bandeau de consentement s'y branche (CookieYes le fait nativement)."
 
 #. translators: %s: link to the WP Consent API plugin install page
-#: includes/class-settings.php:3166
+#: includes/class-settings.php:3168
 #, php-format
 msgid ""
 "No consent API detected: no GA4 event is sent, since the visitor’s choice "
@@ -2548,11 +2748,11 @@ msgstr ""
 "plupart des bandeaux de consentement, dont CookieYes) pour activer GA4 et "
 "faire respecter le choix du visiteur à ces services."
 
-#: includes/class-settings.php:3198
+#: includes/class-settings.php:3200
 msgid "Chic-checkout settings"
 msgstr "Réglages Chic-checkout"
 
-#: includes/class-settings.php:3212
+#: includes/class-settings.php:3214
 msgid "New"
 msgstr "Nouveau"
 
@@ -3194,12 +3394,12 @@ msgid "New password"
 msgstr "Nouveau mot de passe"
 
 #: templates/reset-password-app.php:98 templates/reset-password-app.php:99
-#: src/steps/LoginStep.tsx:433 src/steps/LoginStep.tsx:547
+#: src/steps/LoginStep.tsx:455 src/steps/LoginStep.tsx:569
 msgid "Show password"
 msgstr "Afficher le mot de passe"
 
-#: templates/reset-password-app.php:100 src/steps/LoginStep.tsx:433
-#: src/steps/LoginStep.tsx:547
+#: templates/reset-password-app.php:100 src/steps/LoginStep.tsx:455
+#: src/steps/LoginStep.tsx:569
 msgid "Hide password"
 msgstr "Masquer le mot de passe"
 
@@ -3245,7 +3445,7 @@ msgstr ""
 "Il a peut-être déjà été utilisé. Saisissez votre e-mail pour en recevoir un "
 "nouveau."
 
-#: templates/reset-password-app.php:147 src/steps/LoginStep.tsx:462
+#: templates/reset-password-app.php:147 src/steps/LoginStep.tsx:484
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
 
@@ -3329,37 +3529,13 @@ msgstr "Total"
 msgid "estimated:"
 msgstr "estimée à :"
 
-#: templates/thankyou-app.php:317
+#: templates/thankyou-app.php:320
 msgid "Billing"
 msgstr "Facturation"
 
-#: templates/thankyou-app.php:339
+#: templates/thankyou-app.php:349
 msgid "Payment method"
 msgstr "Moyen de paiement"
-
-#: src/steps/PaymentStep.tsx:1245 src/steps/ShippingStep.tsx:706
-msgid "First name"
-msgstr "Prénom"
-
-#: src/steps/PaymentStep.tsx:1260 src/steps/ShippingStep.tsx:721
-msgid "Last name"
-msgstr "Nom"
-
-#: src/steps/PaymentStep.tsx:1277 src/steps/ShippingStep.tsx:761
-msgid "Address"
-msgstr "Adresse"
-
-#: src/steps/PaymentStep.tsx:1293 src/steps/ShippingStep.tsx:786
-msgid "Address (line 2)"
-msgstr "Adresse (ligne 2)"
-
-#: src/components/AddressLocalityFields.tsx:54
-msgid "City"
-msgstr "Ville"
-
-#: src/components/AddressLocalityFields.tsx:73
-msgid "Postcode"
-msgstr "Code postal"
 
 #: src/components/cart/PackagingSelector.tsx:56 src/panel/CartPanel.tsx:342
 msgid "Gift wrapping"
@@ -3380,7 +3556,8 @@ msgctxt "quoted text"
 msgid "“%s”"
 msgstr "« %s »"
 
-#: src/lib/validation.ts:26 src/lib/validation.ts:29
+#: src/hooks/useCustomFields.ts:116 src/lib/validation.ts:26
+#: src/lib/validation.ts:29
 msgid "This field is invalid."
 msgstr "Ce champ est invalide."
 
@@ -3394,30 +3571,21 @@ msgstr "Fermer"
 msgid "Free gift"
 msgstr "Cadeau offert"
 
-#: src/App.tsx:286
+#: src/App.tsx:291
 msgid "Sign out"
 msgstr "Déconnexion"
 
-#: src/App.tsx:286 src/components/StepSummary.tsx:11
-#: src/components/cart/GiftMessage.tsx:202 src/steps/LoginStep.tsx:318
-msgid "Edit"
-msgstr "Modifier"
-
-#: src/App.tsx:309
+#: src/App.tsx:314
 msgid "estimated delivery: %s"
 msgstr "livraison estimée : %s"
 
-#: src/components/AddressLocalityFields.tsx:90
-msgid "Region"
-msgstr "Région"
-
-#: src/components/AddressLocalityFields.tsx:106
-msgid "%s (optional)"
-msgstr "%s (facultatif)"
-
-#: src/components/AddressLocalityFields.tsx:119
+#: src/components/AddressFields.tsx:95 src/components/CustomFields.tsx:70
 msgid "Choose…"
 msgstr "Choisir…"
+
+#: src/components/AddressFields.tsx:124
+msgid "Enter my address manually"
+msgstr "Entrer mon adresse manuellement"
 
 #: src/components/BrandingNote.tsx:32
 msgid "Secure payment"
@@ -3426,6 +3594,10 @@ msgstr "Paiement sécurisé"
 #: src/components/ContactBubble.tsx:22
 msgid "Contact form"
 msgstr "Formulaire de contact"
+
+#: src/components/CustomFields.tsx:16 src/lib/fields.ts:195
+msgid "%s (optional)"
+msgstr "%s (facultatif)"
 
 #: src/components/ErrorBoundary.tsx:47
 msgid "An error occurred"
@@ -3560,13 +3732,13 @@ msgstr ""
 "email."
 
 #: src/components/cart/PaypalExpress.tsx:101
-#: src/components/cart/WalletExpress.tsx:168 src/steps/PaymentStep.tsx:506
-#: src/steps/PaymentStep.tsx:736
+#: src/components/cart/WalletExpress.tsx:168 src/steps/PaymentStep.tsx:515
+#: src/steps/PaymentStep.tsx:778
 msgid "The payment could not be completed, please try again."
 msgstr "Le paiement n'a pas pu être finalisé, merci de réessayer."
 
 #: src/components/cart/PaypalExpress.tsx:116
-#: src/components/cart/PaypalExpress.tsx:125 src/steps/PaymentStep.tsx:536
+#: src/components/cart/PaypalExpress.tsx:125 src/steps/PaymentStep.tsx:545
 msgid "PayPal payment failed, please try again."
 msgstr "Paiement PayPal impossible, merci de réessayer."
 
@@ -3603,9 +3775,18 @@ msgid "Added to cart"
 msgstr "Ajouté au panier"
 
 #: src/components/cart/WalletExpress.tsx:175
-#: src/components/cart/WalletExpress.tsx:188 src/steps/PaymentStep.tsx:789
+#: src/components/cart/WalletExpress.tsx:188 src/steps/PaymentStep.tsx:831
 msgid "The payment failed, please try again."
 msgstr "Le paiement a échoué, merci de réessayer."
+
+#: src/hooks/useCustomFields.ts:59 src/lib/fields.ts:235
+#: src/lib/validation.ts:10
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+#: src/hooks/useCustomFields.ts:61 src/lib/validation.ts:14
+msgid "Please enter a valid email address."
+msgstr "Merci d'indiquer une adresse email valide."
 
 #: src/lib/boot.ts:82
 msgid "The payment could not be displayed correctly."
@@ -3669,19 +3850,9 @@ msgstr "Impossible de charger le SDK PayPal"
 msgid "PayPal is unavailable at the moment, please try again."
 msgstr "PayPal est indisponible pour le moment, merci de réessayer."
 
-#: src/lib/paypal.ts:160
+#: src/lib/paypal.ts:161
 msgid "PayPal error"
 msgstr "Erreur PayPal"
-
-#: src/lib/validation.ts:13 src/steps/ShippingStep.tsx:394
-#: src/steps/ShippingStep.tsx:395 src/steps/ShippingStep.tsx:396
-#: src/steps/ShippingStep.tsx:397
-msgid "This field is required."
-msgstr "Ce champ est obligatoire."
-
-#: src/lib/validation.ts:17
-msgid "Please enter a valid email address."
-msgstr "Merci d'indiquer une adresse email valide."
 
 #: src/panel/CartPanel.tsx:55
 msgid "gift wrapping"
@@ -3765,41 +3936,41 @@ msgstr "Article ajouté au panier"
 msgid "Unable to add this product"
 msgstr "Impossible d’ajouter ce produit"
 
-#: src/steps/LoginStep.tsx:203 src/steps/LoginStep.tsx:205
+#: src/steps/LoginStep.tsx:210 src/steps/LoginStep.tsx:212
 msgid "Unable to send the link at the moment. Please try again."
 msgstr "Impossible d'envoyer le lien pour le moment. Merci de réessayer."
 
-#: src/steps/LoginStep.tsx:282
+#: src/steps/LoginStep.tsx:292
 msgid "Your password does not meet all the requirements below yet."
 msgstr ""
 "Votre mot de passe ne remplit pas encore toutes les conditions ci-dessous."
 
-#: src/steps/LoginStep.tsx:286
+#: src/steps/LoginStep.tsx:296
 msgid "The passwords do not match."
 msgstr "Les mots de passe ne correspondent pas."
 
-#: src/steps/LoginStep.tsx:309
+#: src/steps/LoginStep.tsx:319
 msgid "Unable to create the account."
 msgstr "Impossible de créer le compte."
 
-#: src/steps/LoginStep.tsx:355 src/steps/LoginStep.tsx:470
+#: src/steps/LoginStep.tsx:371 src/steps/LoginStep.tsx:492
 msgid "Signing in"
 msgstr "Connexion en cours"
 
-#: src/steps/LoginStep.tsx:395
+#: src/steps/LoginStep.tsx:417
 msgid "Checking"
 msgstr "Vérification en cours"
 
-#: src/steps/LoginStep.tsx:407 src/steps/LoginStep.tsx:509
+#: src/steps/LoginStep.tsx:429 src/steps/LoginStep.tsx:531
 msgid ""
 "This store only accepts orders from customers who already have an account."
 msgstr "Cette boutique réserve la commande aux clients qui ont déjà un compte."
 
-#: src/steps/LoginStep.tsx:414 src/steps/LoginStep.tsx:527
+#: src/steps/LoginStep.tsx:436 src/steps/LoginStep.tsx:549
 msgid "Password"
 msgstr "Mot de passe"
 
-#: src/steps/LoginStep.tsx:446
+#: src/steps/LoginStep.tsx:468
 msgid ""
 "If an account exists for this email, a link to reset your password has just "
 "been sent to you."
@@ -3807,95 +3978,91 @@ msgstr ""
 "Si un compte existe pour cet e-mail, un lien pour réinitialiser votre mot de "
 "passe vient de vous être envoyé."
 
-#: src/steps/LoginStep.tsx:459
+#: src/steps/LoginStep.tsx:481
 msgid "Sending the link…"
 msgstr "Envoi du lien…"
 
-#: src/steps/LoginStep.tsx:494
+#: src/steps/LoginStep.tsx:516
 msgid "How would you like to continue?"
 msgstr "Comment souhaitez-vous continuer ?"
 
-#: src/steps/LoginStep.tsx:496
+#: src/steps/LoginStep.tsx:518
 msgid "I already have an account"
 msgstr "J'ai déjà un compte"
 
-#: src/steps/LoginStep.tsx:502
+#: src/steps/LoginStep.tsx:524
 msgid "Create an account"
 msgstr "Créer un compte"
 
-#: src/steps/LoginStep.tsx:558
+#: src/steps/LoginStep.tsx:580
 msgid "(filled in)"
 msgstr "(rempli)"
 
-#: src/steps/LoginStep.tsx:565
+#: src/steps/LoginStep.tsx:587
 msgid "Confirm password"
 msgstr "Confirmer le mot de passe"
 
-#: src/steps/LoginStep.tsx:587
+#: src/steps/LoginStep.tsx:609
 msgid "Creating the account"
 msgstr "Création du compte en cours"
 
-#: src/steps/PaymentStep.tsx:484
+#: src/steps/PaymentStep.tsx:493
 msgid "PayPal is not configured correctly, please contact the site."
 msgstr "PayPal n'est pas configuré correctement, merci de contacter le site."
 
-#: src/steps/PaymentStep.tsx:530 src/steps/PaymentStep.tsx:638
-#: src/steps/PaymentStep.tsx:825 src/steps/PaymentStep.tsx:846
-#: src/steps/ShippingStep.tsx:441 src/steps/ShippingStep.tsx:466
-#: src/steps/ShippingStep.tsx:547
+#: src/steps/PaymentStep.tsx:539 src/steps/PaymentStep.tsx:679
+#: src/steps/PaymentStep.tsx:867 src/steps/PaymentStep.tsx:888
+#: src/steps/ShippingStep.tsx:466 src/steps/ShippingStep.tsx:491
+#: src/steps/ShippingStep.tsx:579
 msgid "An error occurred, please try again."
 msgstr "Une erreur est survenue, merci de réessayer."
 
-#: src/steps/PaymentStep.tsx:543
+#: src/steps/PaymentStep.tsx:552
 msgid "PayPal could not be loaded, please try again."
 msgstr "PayPal n'a pas pu être chargé, merci de réessayer."
 
-#: src/steps/PaymentStep.tsx:759 src/steps/PaymentStep.tsx:856
+#: src/steps/PaymentStep.tsx:801 src/steps/PaymentStep.tsx:898
 msgid "The card form is not ready yet, please wait and try again."
 msgstr ""
 "Le formulaire de carte n'est pas encore prêt, merci de patienter puis "
 "réessayer."
 
-#: src/steps/PaymentStep.tsx:796
+#: src/steps/PaymentStep.tsx:838
 msgid "The payment was cancelled or declined, please try again."
 msgstr "Le paiement a été annulé ou refusé, merci de réessayer."
 
-#: src/steps/PaymentStep.tsx:871
+#: src/steps/PaymentStep.tsx:913
 msgid "Card declined, please check the details entered."
 msgstr "Carte refusée, merci de vérifier les informations saisies."
 
-#: src/steps/PaymentStep.tsx:881
+#: src/steps/PaymentStep.tsx:923
 msgid "The payment method is not ready yet, please wait and try again."
 msgstr ""
 "Le moyen de paiement n'est pas encore prêt, merci de patienter puis "
 "réessayer."
 
-#: src/steps/PaymentStep.tsx:906
+#: src/steps/PaymentStep.tsx:948
 msgid "The payment was declined, please try again."
 msgstr "Le paiement a été refusé, merci de réessayer."
 
-#: src/steps/PaymentStep.tsx:934
+#: src/steps/PaymentStep.tsx:976
 msgid "Payment in progress…"
 msgstr "Paiement en cours…"
 
-#: src/steps/PaymentStep.tsx:939 src/steps/PaymentStep.tsx:1174
-msgid "Billing address"
-msgstr "Adresse de facturation"
-
-#: src/steps/PaymentStep.tsx:946 src/steps/PaymentStep.tsx:1177
-#: src/steps/ShippingStep.tsx:563
+#: src/steps/PaymentStep.tsx:988 src/steps/PaymentStep.tsx:1223
+#: src/steps/ShippingStep.tsx:593
 msgid "Change address"
 msgstr "Changer d'adresse"
 
-#: src/steps/PaymentStep.tsx:964
+#: src/steps/PaymentStep.tsx:1007
 msgid "Select a payment method"
 msgstr "Sélectionnez un mode de paiement"
 
-#: src/steps/PaymentStep.tsx:1025
+#: src/steps/PaymentStep.tsx:1068
 msgid "Balance remaining after order"
 msgstr "Solde restant après commande"
 
-#: src/steps/PaymentStep.tsx:1033
+#: src/steps/PaymentStep.tsx:1076
 msgid ""
 "This payment method cannot be used for this order because your balance is "
 "insufficient."
@@ -3903,77 +4070,64 @@ msgstr ""
 "Cette méthode de paiement n'est pas utilisable sur cette commande car votre "
 "solde est insuffisant."
 
-#: src/steps/PaymentStep.tsx:1045
+#: src/steps/PaymentStep.tsx:1088
 msgid "Card number"
 msgstr "Numéro de carte"
 
-#: src/steps/PaymentStep.tsx:1053
+#: src/steps/PaymentStep.tsx:1096
 msgid "Expiry date"
 msgstr "Date d'expiration"
 
-#: src/steps/PaymentStep.tsx:1092
+#: src/steps/PaymentStep.tsx:1135
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: src/steps/PaymentStep.tsx:1092
+#: src/steps/PaymentStep.tsx:1135
 msgid "No payment method available."
 msgstr "Aucun moyen de paiement disponible."
 
-#: src/steps/PaymentStep.tsx:1147
+#: src/steps/PaymentStep.tsx:1190
 msgid "Apple Pay is not available on this device or browser."
 msgstr "Apple Pay n'est pas disponible sur cet appareil ou ce navigateur."
 
-#: src/steps/PaymentStep.tsx:1148
+#: src/steps/PaymentStep.tsx:1191
 msgid "Google Pay is not available on this device or browser."
 msgstr "Google Pay n'est pas disponible sur cet appareil ou ce navigateur."
 
-#: src/steps/PaymentStep.tsx:1156
+#: src/steps/PaymentStep.tsx:1199
 msgid "Payment in progress"
 msgstr "Paiement en cours"
 
-#: src/steps/PaymentStep.tsx:1198
+#: src/steps/PaymentStep.tsx:1244
 msgid "Use my personal address"
 msgstr "Utiliser mon adresse personnelle"
 
-#: src/steps/PaymentStep.tsx:1209
+#: src/steps/PaymentStep.tsx:1255
 msgid "Billing address same as shipping address"
 msgstr "Adresse de facturation identique à l'adresse de livraison"
 
-#: src/steps/PaymentStep.tsx:1231 src/steps/ShippingStep.tsx:692
+#: src/steps/PaymentStep.tsx:1277 src/steps/ShippingStep.tsx:727
 msgctxt "address"
 msgid "Edit"
 msgstr "Éditer"
 
-#: src/steps/PaymentStep.tsx:1236 src/steps/ShippingStep.tsx:697
+#: src/steps/PaymentStep.tsx:1282 src/steps/ShippingStep.tsx:732
 msgid "Use a different address"
 msgstr "Utiliser une autre adresse"
 
-#: src/steps/PaymentStep.tsx:1319 src/steps/ShippingStep.tsx:739
-#: src/steps/ShippingStep.tsx:813
-msgid "Country"
-msgstr "Pays"
-
-#: src/steps/PaymentStep.tsx:1363 src/steps/ShippingStep.tsx:665
-#: src/steps/ShippingStep.tsx:860
+#: src/steps/PaymentStep.tsx:1305 src/steps/ShippingStep.tsx:698
+#: src/steps/ShippingStep.tsx:759
 msgid "Saving"
 msgstr "Enregistrement en cours"
 
-#: src/steps/ShippingStep.tsx:561
-msgid "Shipping address"
-msgstr "Adresse de livraison"
-
-#: src/steps/ShippingStep.tsx:581
+#: src/steps/ShippingStep.tsx:612
 msgid "Select a shipping method"
 msgstr "Sélectionnez un mode d'expédition"
 
-#: src/steps/ShippingStep.tsx:613
+#: src/steps/ShippingStep.tsx:644
 msgid "Estimated delivery:"
 msgstr "Livraison estimée :"
 
-#: src/steps/ShippingStep.tsx:659
+#: src/steps/ShippingStep.tsx:690
 msgid "No shipping method available for this address."
 msgstr "Aucun mode de livraison disponible pour cette adresse."
-
-#: src/steps/ShippingStep.tsx:779
-msgid "Enter my address manually"
-msgstr "Entrer mon adresse manuellement"

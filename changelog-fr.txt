@@ -5,6 +5,19 @@ pour WordPress.org. Une ligne « * … » par amélioration, en langage marchand
 
 == Changelog ==
 
+= 1.20.0 =
+* Nouveau : champs du checkout (Checkout → Champs du checkout). Affichez ou masquez la société, l'adresse (ligne 2) et le téléphone, rendez-les obligatoires ou facultatifs, et changez le libellé et le texte d'exemple de chaque champ. Les champs nécessaires à WooCommerce, aux taxes ou au paiement restent verrouillés, avec la raison. Un bouton rétablit le formulaire d'origine.
+* Pro : ordre des champs par glisser-déposer, et largeur au choix (ligne entière, 1/2 ou 1/3).
+* Pro : champs personnalisés (texte court ou long, e-mail, téléphone, nombre, date, liste, boutons radio, case à cocher). Les réponses sont enregistrées sur la commande et peuvent s'afficher sur la page de confirmation et dans les e-mails.
+* Pro : champs conditionnels, selon un autre champ, les catégories du panier, le mode de livraison ou le pays.
+* Pro : la validation par expression régulière (onglet Avancé) s'applique aussi aux champs personnalisés.
+* Correction (Pro) : les navigateurs récents ignoraient sans prévenir certaines expressions régulières, par exemple avec un tiret non protégé. Elles s'appliquent désormais : relisez celles de l'onglet Avancé, surtout pour le téléphone si vous livrez à l'étranger.
+* Correction (Pro) : le message cadeau est bien enregistré sur les commandes payées avec PayPal.
+* Rien ne change sur votre checkout tant que vous ne modifiez pas un champ.
+
+= 1.19.1 =
+* Correctif : avec Loco Translate actif, le site pouvait tomber en erreur (mémoire épuisée) depuis la 1.19.0. C'est réglé.
+
 = 1.19.0 =
 * Nouveau : Chic-checkout parle anglais. L'administration et le parcours d'achat (panier, side panel, checkout, confirmation) suivent la langue du site : anglais, ou français grâce à la traduction fournie. Rien ne change pour une boutique en français.
 * Les textes saisis dans les réglages restent inchangés et toujours traduisibles avec Polylang.

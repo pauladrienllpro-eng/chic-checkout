@@ -67,7 +67,11 @@ class Translations {
 	 * @param string $mofile Fichier chargé.
 	 */
 	public static function complete_with_bundled( $domain, $mofile ): void {
-		if ( self::DOMAIN !== $domain || ! is_string( $mofile ) ) {
+		// Garde anti-réentrance : notre load_textdomain() relance l'action load_textdomain.
+		// Une extension qui redirige elle-même les fichiers (Loco Translate : copie dans
+		// languages/loco/) relancerait alors ce chargement sans fin (mémoire épuisée, 1.19.0).
+		static $loading = false;
+		if ( $loading || self::DOMAIN !== $domain || ! is_string( $mofile ) ) {
 			return;
 		}
 		if ( 0 === strpos( wp_normalize_path( $mofile ), wp_normalize_path( self::dir() ) ) ) {
@@ -78,7 +82,12 @@ class Translations {
 		}
 		$bundled = self::dir() . self::DOMAIN . '-' . $match[1] . '.mo';
 		if ( is_readable( $bundled ) ) {
-			load_textdomain( self::DOMAIN, $bundled, $match[1] );
+			$loading = true;
+			try {
+				load_textdomain( self::DOMAIN, $bundled, $match[1] );
+			} finally {
+				$loading = false;
+			}
 		}
 	}
 }

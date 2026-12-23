@@ -44,6 +44,7 @@ function classicAddressFields(prefix, address) {
   return {
     [`${prefix}_first_name`]: address.first_name,
     [`${prefix}_last_name`]: address.last_name,
+    ...address.company ? { [`${prefix}_company`]: address.company } : {},
     [`${prefix}_address_1`]: address.address_1,
     [`${prefix}_address_2`]: address.address_2,
     [`${prefix}_city`]: address.city,
@@ -73,6 +74,8 @@ function createPaypalOrder(billing, shipping) {
   return ppcpRequest("cart/order", {
     payment_method: "ppcp",
     context: "checkout",
+    // Signale au serveur le formulaire Chic-checkout (voir Checkout_Fields).
+    chic_checkout: true,
     ship_to_different_address: true,
     ...classicAddressFields("billing", billing),
     billing_email: billing.email ?? "",
@@ -83,6 +86,8 @@ function submitPaypalCheckout(orderId, billing, shipping) {
   return ppcpRequest("cart/checkout", {
     payment_method: "ppcp",
     context: "checkout",
+    // Signale au serveur le formulaire Chic-checkout (voir Checkout_Fields).
+    chic_checkout: true,
     ship_to_different_address: true,
     ppcp_paypal_order_id: orderId,
     ...classicAddressFields("billing", billing),

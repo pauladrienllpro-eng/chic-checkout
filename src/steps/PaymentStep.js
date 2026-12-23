@@ -1,7 +1,8 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useState, useRef, useEffect } from "react";
 import { storeApi } from "../lib/store-api-client.js";
-import { getFieldPattern, validateForm } from "../lib/validation.js";
+import { validateForm } from "../lib/validation.js";
+import { emptyAddress, fromAddressForm, companyLine, missingEnforcedFields, toAddressForm } from "../lib/fields.js";
 import { toSentenceCase } from "../lib/text.js";
 import { fetchPaymentMethods } from "../lib/payment-methods-api.js";
 import { MYCRED_GATEWAY_ID } from "../lib/mycred.js";
@@ -18,7 +19,9 @@ import { resolveDefaultCountry } from "../lib/country.js";
 import { paymentErrorMessage, paypalErrorMessage } from "../lib/payment-errors.js";
 import { applePayPossible } from "../lib/apple-pay.js";
 import { stateLabel } from "../lib/address-locale.js";
-import { AddressLocalityFields } from "../components/AddressLocalityFields.js";
+import { customFieldNodes } from "../components/CustomFields.js";
+import { AddressFields } from "../components/AddressFields.js";
+import { focusFirstError } from "../components/FieldError.js";
 const STRIPE_CARD_GATEWAY_ID = "stripe_cc";
 const STRIPE_APPLE_PAY_GATEWAY_ID = "stripe_applepay";
 const STRIPE_GOOGLE_PAY_GATEWAY_ID = "stripe_googlepay";
@@ -50,6 +53,7 @@ function isLocalPaymentGateway(gateway) {
   return gateway.id in STRIPE_LOCAL_PAYMENT_TYPES;
 }
 function PaymentStep({
+  customFields,
   stepName,
   shippingAddress,
   email,
@@ -69,6 +73,7 @@ function PaymentStep({
   const defaultBillingAddress = !shippingAddress ? null : shippingAddress.pickupPoint ? { ...shippingAddress.customerAddress, email } : {
     first_name: shippingAddress.firstName,
     last_name: shippingAddress.lastName,
+    company: shippingAddress.company,
     address_1: shippingAddress.address1,
     address_2: shippingAddress.address2,
     city: shippingAddress.city,
@@ -83,15 +88,9 @@ function PaymentStep({
   const savedBillingAddress = isAccount && cart?.billing_address?.address_1 ? cart.billing_address : null;
   const [manualBillingEntry, setManualBillingEntry] = useState(false);
   const useSavedBilling = Boolean(savedBillingAddress) && !manualBillingEntry;
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [address1, setAddress1] = useState("");
-  const [address2, setAddress2] = useState("");
-  const [city, setCity] = useState("");
-  const [postcode, setPostcode] = useState("");
-  const [country, setCountry] = useState(() => resolveDefaultCountry(cart?.billing_address?.country, shippingCountries));
-  const [state, setState] = useState("");
-  const [phone, setPhone] = useState("");
+  const [form, setForm] = useState(
+    () => emptyAddress(resolveDefaultCountry(cart?.billing_address?.country, shippingCountries))
+  );
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -324,6 +323,9 @@ function PaymentStep({
       paypalButtonsRef.current = null;
     };
   }, [isPaypalSelected, subStep, cart, canPay, paymentMethods]);
+  function setField(key, value) {
+    setForm((current) => ({ ...current, [key]: value }));
+  }
   function clearError(field) {
     setErrors((current) => current[field] ? { ...current, [field]: "" } : current);
   }
@@ -331,54 +333,64 @@ function PaymentStep({
     if (!savedBillingAddress) {
       return;
     }
-    setFirstName(savedBillingAddress.first_name);
-    setLastName(savedBillingAddress.last_name);
-    setAddress1(savedBillingAddress.address_1);
-    setAddress2(savedBillingAddress.address_2);
-    setCity(savedBillingAddress.city);
-    setPostcode(savedBillingAddress.postcode);
-    setCountry(savedBillingAddress.country);
-    setState(savedBillingAddress.state ?? "");
-    setPhone(savedBillingAddress.phone);
+    setForm(toAddressForm(savedBillingAddress));
     setManualBillingEntry(true);
   }
   function handleUseNewBilling() {
-    setFirstName("");
-    setLastName("");
-    setAddress1("");
-    setAddress2("");
-    setCity("");
-    setPostcode("");
-    setCountry(resolveDefaultCountry(cart?.billing_address?.country, shippingCountries));
-    setState("");
-    setPhone("");
+    setForm(emptyAddress(resolveDefaultCountry(cart?.billing_address?.country, shippingCountries)));
     setManualBillingEntry(true);
   }
+  function fieldContext(billing) {
+    const billingCompany = companyLine("billing", billing);
+    return {
+      country: shippingAddress?.country ?? billing.country,
+      company: {
+        shipping: shippingAddress ? companyLine("shipping", shippingAddress.customerAddress) : billingCompany,
+        billing: billingCompany
+      }
+    };
+  }
+  const billingContext = fieldContext(
+    sameAsShipping && defaultBillingAddress ? defaultBillingAddress : useSavedBilling && savedBillingAddress ? savedBillingAddress : fromAddressForm(form, "billing")
+  );
+  const billingFieldsMissing = subStep === "payment" && !submitting && confirmedBillingAddress !== null && customFields?.isValid("billing", fieldContext(confirmedBillingAddress)) === false;
+  useEffect(() => {
+    if (billingFieldsMissing) {
+      setSubStep("billing");
+    }
+  }, [billingFieldsMissing]);
   async function handleBillingSubmit(event) {
     event.preventDefault();
+    const customFieldsValid = customFields?.validate("billing", billingContext) ?? true;
     if (!sameAsShipping && !useSavedBilling) {
       const formErrors = validateForm(event.currentTarget);
       setErrors(formErrors);
       if (Object.keys(formErrors).length > 0) {
+        focusFirstError(stepRootRef.current);
+        return;
+      }
+    }
+    if (!customFieldsValid) {
+      focusFirstError(stepRootRef.current);
+      return;
+    }
+    const billingAddress = sameAsShipping ? defaultBillingAddress : useSavedBilling && savedBillingAddress ? { ...savedBillingAddress, email } : { ...fromAddressForm(form, "billing"), email };
+    if (sameAsShipping || useSavedBilling) {
+      const missing = missingEnforcedFields("billing", billingAddress);
+      if (Object.keys(missing).length > 0) {
+        setForm(toAddressForm(billingAddress));
+        setSameAsShipping(false);
+        setManualBillingEntry(true);
+        setErrors(missing);
+        focusFirstError(stepRootRef.current);
         return;
       }
     }
     setSubmitting(true);
     setServerError("");
-    const billingAddress = sameAsShipping ? defaultBillingAddress : useSavedBilling && savedBillingAddress ? { ...savedBillingAddress, email } : {
-      first_name: firstName,
-      last_name: lastName,
-      address_1: address1,
-      address_2: address2,
-      city,
-      postcode,
-      country,
-      state,
-      phone,
-      email
-    };
     try {
       await storeApi.updateCustomer({ billing_address: { ...billingAddress } });
+      await customFields?.save("billing", billingContext);
       await onRefreshCart();
       setConfirmedBillingAddress(billingAddress);
       setSubStep("payment");
@@ -407,6 +419,7 @@ function PaymentStep({
     return {
       first_name: shippingAddress.firstName,
       last_name: shippingAddress.lastName,
+      company: shippingAddress.company,
       address_1: shippingAddress.address1,
       address_2: shippingAddress.address2,
       city: shippingAddress.city,
@@ -586,6 +599,7 @@ function PaymentStep({
           " ",
           confirmedBillingAddress.last_name
         ] }),
+        companyLine("billing", confirmedBillingAddress) && /* @__PURE__ */ jsx("span", { children: companyLine("billing", confirmedBillingAddress) }),
         /* @__PURE__ */ jsx("span", { children: [confirmedBillingAddress.address_1, confirmedBillingAddress.address_2].filter(Boolean).join(", ") }),
         /* @__PURE__ */ jsxs("span", { children: [
           confirmedBillingAddress.postcode,
@@ -734,6 +748,8 @@ function PaymentStep({
       /* @__PURE__ */ jsx(BrandingNote, { place: "checkout" })
     ] });
   }
+  const billingCustomFields = customFieldNodes(customFields, customFields?.list("billing", billingContext) ?? []);
+  const billingFormShown = !sameAsShipping && !useSavedBilling;
   return /* @__PURE__ */ jsxs("form", { ref: stepRootRef, className: "chic-step", onSubmit: handleBillingSubmit, noValidate: true, children: [
     /* @__PURE__ */ jsx("h2", { children: stepName }),
     shippingAddress && (shippingAddress.pickupPoint ? /* @__PURE__ */ jsxs(Fragment, { children: [
@@ -797,132 +813,19 @@ function PaymentStep({
       ] }),
       /* @__PURE__ */ jsx("button", { type: "button", className: "chic-address-choice__other", onClick: handleUseNewBilling, children: __("Use a different address") })
     ] }),
-    !sameAsShipping && !useSavedBilling && /* @__PURE__ */ jsxs(Fragment, { children: [
-      /* @__PURE__ */ jsxs("div", { ref: billingFormRef, className: "chic-field-row", children: [
-        /* @__PURE__ */ jsxs("label", { children: [
-          __("First name"),
-          /* @__PURE__ */ jsx(
-            "input",
-            {
-              name: "firstName",
-              required: true,
-              pattern: getFieldPattern(),
-              value: firstName,
-              "aria-invalid": Boolean(errors.firstName),
-              onChange: (event) => {
-                setFirstName(event.target.value);
-                clearError("firstName");
-              }
-            }
-          ),
-          errors.firstName && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.firstName })
-        ] }),
-        /* @__PURE__ */ jsxs("label", { children: [
-          __("Last name"),
-          /* @__PURE__ */ jsx(
-            "input",
-            {
-              name: "lastName",
-              required: true,
-              pattern: getFieldPattern(),
-              value: lastName,
-              "aria-invalid": Boolean(errors.lastName),
-              onChange: (event) => {
-                setLastName(event.target.value);
-                clearError("lastName");
-              }
-            }
-          ),
-          errors.lastName && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.lastName })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs("label", { children: [
-        __("Address"),
-        /* @__PURE__ */ jsx(
-          "input",
-          {
-            name: "address1",
-            required: true,
-            pattern: getFieldPattern(),
-            value: address1,
-            "aria-invalid": Boolean(errors.address1),
-            onChange: (event) => {
-              setAddress1(event.target.value);
-              clearError("address1");
-            }
-          }
-        ),
-        errors.address1 && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.address1 })
-      ] }),
-      /* @__PURE__ */ jsxs("label", { children: [
-        __("Address (line 2)"),
-        /* @__PURE__ */ jsx(
-          "input",
-          {
-            name: "address2",
-            pattern: getFieldPattern(),
-            value: address2,
-            "aria-invalid": Boolean(errors.address2),
-            onChange: (event) => {
-              setAddress2(event.target.value);
-              clearError("address2");
-            }
-          }
-        ),
-        errors.address2 && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.address2 })
-      ] }),
-      /* @__PURE__ */ jsx(
-        AddressLocalityFields,
-        {
-          country,
-          city,
-          postcode,
-          state,
-          errors,
-          onCity: setCity,
-          onPostcode: setPostcode,
-          onState: setState,
-          clearError,
-          countryField: /* @__PURE__ */ jsxs("label", { children: [
-            __("Country"),
-            /* @__PURE__ */ jsx(
-              "select",
-              {
-                name: "country",
-                required: true,
-                value: country,
-                "aria-invalid": Boolean(errors.country),
-                onChange: (event) => {
-                  setCountry(event.target.value);
-                  clearError("country");
-                },
-                children: Object.entries(shippingCountries).map(([code, name]) => /* @__PURE__ */ jsx("option", { value: code, children: name }, code))
-              }
-            ),
-            errors.country && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.country })
-          ] })
-        }
-      ),
-      /* @__PURE__ */ jsxs("label", { children: [
-        __("Phone"),
-        /* @__PURE__ */ jsx(
-          "input",
-          {
-            type: "tel",
-            name: "phone",
-            required: true,
-            pattern: getFieldPattern(),
-            value: phone,
-            "aria-invalid": Boolean(errors.phone),
-            onChange: (event) => {
-              setPhone(event.target.value);
-              clearError("phone");
-            }
-          }
-        ),
-        errors.phone && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: errors.phone })
-      ] })
-    ] }),
+    billingFormShown && /* @__PURE__ */ jsx("div", { ref: billingFormRef, className: "chic-address-fields", children: /* @__PURE__ */ jsx(
+      AddressFields,
+      {
+        scope: "billing",
+        form,
+        errors,
+        countries: shippingCountries,
+        onChange: setField,
+        clearError,
+        customFields: billingCustomFields
+      }
+    ) }),
+    !billingFormShown && Object.values(billingCustomFields),
     serverError && /* @__PURE__ */ jsx("p", { className: "chic-field-error", children: serverError }),
     /* @__PURE__ */ jsx("button", { type: "submit", disabled: submitting, children: submitting ? /* @__PURE__ */ jsx(ButtonSpinner, { label: __("Saving") }) : toSentenceCase(ctaLabels.billing) })
   ] });
