@@ -29,7 +29,7 @@ function Header({
   return /* @__PURE__ */ jsxs("header", { className: "chic-header", children: [
     /* @__PURE__ */ jsxs("a", { className: "chic-header__back", href: backUrl, children: [
       /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "m15 6-6 6 6 6", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" }) }),
-      backLabel
+      /* @__PURE__ */ jsx("span", { className: "chic-header__back-label", children: backLabel })
     ] }),
     /* @__PURE__ */ jsx(Logo, { logoUrl, logoText, homeUrl }),
     accountSlot ? /* @__PURE__ */ jsxs("div", { className: "chic-header__actions", children: [

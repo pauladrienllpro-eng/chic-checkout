@@ -42,6 +42,7 @@ final class Plugin {
         require_once CHIC_CHECKOUT_DIR . 'includes/class-ship-icons.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-mycred-helper.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-mycred-balance-api.php';
+        require_once CHIC_CHECKOUT_DIR . 'includes/class-tax-display.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-rate-limiter.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-auth-api.php';
         require_once CHIC_CHECKOUT_DIR . 'includes/class-shipping-lead-time.php';
@@ -81,6 +82,7 @@ final class Plugin {
         $cart_assets = new Cart_Assets();
         new Cart_Panel($cart_assets);
         new Mycred_Balance_Api();
+        new Tax_Display();
         new Auth_Api();
         new Shipping_Lead_Time();
         new Payment_Support();

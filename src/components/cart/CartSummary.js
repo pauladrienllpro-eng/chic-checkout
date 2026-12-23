@@ -1,6 +1,9 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState } from "react";
 import { formatMoney } from "../../lib/money.js";
+import { itemSubtotal, subtotal, feeRows, taxRows, PENDING_AMOUNT, totalUpdating, includedTaxNote } from "../../lib/taxes.js";
+import { TotalsRows } from "../TotalsRows.js";
+import { PriceLabel } from "../PriceLabel.js";
 import { PromoCode } from "./PromoCode.js";
 import { ButtonSpinner } from "../ButtonSpinner.js";
 import { PointsBalanceCard } from "./PointsBalanceCard.js";
@@ -22,21 +25,27 @@ function CartSummary({
   onChange
 }) {
   const [isNavigating, setIsNavigating] = useState(false);
-  const packagingMinor = packagingItem ? Number(packagingItem.totals.line_subtotal ?? packagingItem.totals.line_total) : 0;
-  const subtotalMinor = Number(cart.totals.total_items) - packagingMinor;
+  const packagingMinor = packagingItem ? Number(itemSubtotal(cart, packagingItem)) : 0;
+  const subtotalMinor = Number(subtotal(cart)) - packagingMinor;
   const totalExcludingShippingMinor = Number(cart.totals.total_price) - Number(cart.totals.total_shipping || 0) - Number(cart.totals.total_shipping_tax || 0);
   return /* @__PURE__ */ jsxs("div", { className: "chic-cart-card", children: [
     /* @__PURE__ */ jsx("div", { className: "chic-cart-card__head", children: /* @__PURE__ */ jsx("h2", { children: __("Summary") }) }),
     /* @__PURE__ */ jsxs("div", { className: "chic-summary-row", children: [
       /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
-      /* @__PURE__ */ jsx("span", { children: formatMoney(String(subtotalMinor), cart.totals) })
+      /* @__PURE__ */ jsxs("span", { children: [
+        formatMoney(String(subtotalMinor), cart.totals),
+        /* @__PURE__ */ jsx(PriceLabel, { cart, tax: cart.totals.total_items_tax })
+      ] })
     ] }),
     false,
     promoCodeEnabled && /* @__PURE__ */ jsx(PromoCode, { cart, onChange }),
+    /* @__PURE__ */ jsx(TotalsRows, { rows: feeRows(cart), className: "chic-summary-row" }),
+    /* @__PURE__ */ jsx(TotalsRows, { rows: taxRows(cart, false), className: "chic-summary-row" }),
     /* @__PURE__ */ jsxs("div", { className: "chic-summary-row is-total", children: [
       /* @__PURE__ */ jsx("span", { children: __("Total") }),
-      /* @__PURE__ */ jsx("span", { children: formatMoney(String(totalExcludingShippingMinor), cart.totals) })
+      /* @__PURE__ */ jsx("span", { children: totalUpdating(cart) ? PENDING_AMOUNT : formatMoney(String(totalExcludingShippingMinor), cart.totals) })
     ] }),
+    includedTaxNote(cart, false) && /* @__PURE__ */ jsx("p", { className: "chic-included-tax", children: includedTaxNote(cart, false) }),
     cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Shipping costs calculated at the next step, based on your address.") }),
     /* @__PURE__ */ jsx(
       "a",

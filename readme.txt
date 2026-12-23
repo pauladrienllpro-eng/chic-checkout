@@ -4,7 +4,7 @@ Tags: woocommerce, checkout, cart, one page checkout, conversion
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.20.0
+Stable tag: 1.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,17 @@ The plugin connects to an external service only when the matching feature is set
 * **Boxtal** and **La Poste**, on the Shipping step, when their plugins and the matching integration are active: pickup point map, loaded by the carrier's plugin.
 
 == Changelog ==
+
+= 1.21.0 =
+* Important: prices in the cart, side panel and checkout now follow the WooCommerce setting "Display prices during cart and checkout". If your store is set to include tax, lines, subtotal, shipping and discounts, which were shown excluding tax until now, are shown including tax, with "includes X VAT" under the total. The amount paid does not change.
+* New: taxes appear in the order summary as in WooCommerce, itemized or as a single total, along with fees added by the store or an extension.
+* New: the WooCommerce price suffix is shown on the products offered in the cart.
+* Addresses: field labels and order follow the country (City, State, ZIP Code in the United States). The order also changes in other countries where WooCommerce puts the region before the postcode, such as the United Kingdom. A label you customized now applies in every country.
+* Apple Pay and Google Pay: the payment sheet details shipping and taxes. If the final address changes the total, nothing is charged and the customer must approve the new amount.
+* Fix: Apple Pay and Google Pay failed from the cart when the wallet only shared part of the postcode.
+* Fix: the free shipping bar compares its threshold with the displayed amount, as WooCommerce does.
+* Fix: on mobile, a long back link no longer overflows the header.
+* Not tested: PayPal sandbox, WooCommerce Tax, TaxJar, Avalara and orders split into several packages.
 
 = 1.20.0 =
 * New: Checkout fields (Checkout → Checkout fields). Show or hide the company, address line 2 and phone fields, make them required or optional, and change the label and example text of every field. Fields needed by WooCommerce, taxes or payment stay locked, with the reason. One button restores the original form.

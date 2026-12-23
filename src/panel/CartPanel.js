@@ -5,6 +5,9 @@ import "../lib/optimistic-cart.js";
 import { useCart } from "../hooks/useCart.js";
 import { useSheetTransition, trapFocus } from "../hooks/useSheetTransition.js";
 import { toNumericAmount, formatMoney } from "../lib/money.js";
+import { itemTotal, itemSubtotal, subtotal, couponDiscount, feeRows, taxRows, PENDING_AMOUNT, totalUpdating, includedTaxNote } from "../lib/taxes.js";
+import { TotalsRows } from "../components/TotalsRows.js";
+import { PriceLabel } from "../components/PriceLabel.js";
 import { safeGetItem, safeSetItem } from "../lib/storage.js";
 import { initStats } from "../lib/stats.js";
 import { __, _x, sprintf } from "../lib/i18n.js";
@@ -184,6 +187,7 @@ function CartPanel({ cartVersion, visible }) {
   }, [packagingExtension?.removed]);
   const merchandiseSubtotalMinor = regularItems.reduce((sum, item) => sum + Number(item.totals.line_total), 0);
   const merchandiseSubtotal = cart ? toNumericAmount(String(merchandiseSubtotalMinor), cart.totals.currency_minor_unit) : 0;
+  cart ? toNumericAmount(String(regularItems.reduce((sum, item) => sum + Number(itemTotal(cart, item)), 0)), cart.totals.currency_minor_unit) : 0;
   const [giftMessage, setGiftMessage] = useState(null);
   const giftState = giftMessage ?? {
     enabled: false,
@@ -248,7 +252,7 @@ function CartPanel({ cartVersion, visible }) {
         if (!packagingItem) {
           return __("Choose a packaging");
         }
-        const price = Number(packagingItem.totals.line_subtotal ?? packagingItem.totals.line_total);
+        const price = Number(itemSubtotal(cart, packagingItem));
         return `${packagingItem.name} · ${price === 0 ? __("Free") : formatMoney(String(price), cart.totals)}`;
       }
       case "gift_message":
@@ -276,12 +280,9 @@ function CartPanel({ cartVersion, visible }) {
         return __("See all");
     }
   }
-  const packagingMinor = packagingItem ? Number(packagingItem.totals.line_subtotal ?? packagingItem.totals.line_total) : 0;
-  const subtotalMinor = cart ? Number(cart.totals.total_items) - packagingMinor : 0;
-  const discountMinor = cart ? cart.coupons.reduce((sum, coupon) => {
-    const totals = coupon.totals;
-    return sum + Number(totals.total_discount || 0) + (config.pricesIncludeTax ? Number(totals.total_discount_tax || 0) : 0);
-  }, 0) : 0;
+  const packagingMinor = cart && packagingItem ? Number(itemSubtotal(cart, packagingItem)) : 0;
+  const subtotalMinor = cart ? Number(subtotal(cart)) - packagingMinor : 0;
+  const discountMinor = cart ? cart.coupons.reduce((sum, coupon) => sum + Number(couponDiscount(cart, coupon)), 0) : 0;
   const totalMinor = cart ? Number(cart.totals.total_price) - Number(cart.totals.total_shipping || 0) - Number(cart.totals.total_shipping_tax || 0) : 0;
   const express = void 0;
   const hasExpress = Boolean(express);
@@ -553,7 +554,10 @@ function CartPanel({ cartVersion, visible }) {
                         /* @__PURE__ */ jsxs("section", { className: "chic-cart-panel__summary", "aria-label": __("Summary"), children: [
                           /* @__PURE__ */ jsxs("div", { className: "chic-summary-row", children: [
                             /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
-                            /* @__PURE__ */ jsx("span", { children: formatMoney(String(subtotalMinor), cart.totals) })
+                            /* @__PURE__ */ jsxs("span", { children: [
+                              formatMoney(String(subtotalMinor), cart.totals),
+                              /* @__PURE__ */ jsx(PriceLabel, { cart, tax: cart.totals.total_items_tax })
+                            ] })
                           ] }),
                           false,
                           discountMinor > 0 && /* @__PURE__ */ jsxs("div", { className: "chic-summary-row is-discount", children: [
@@ -563,6 +567,8 @@ function CartPanel({ cartVersion, visible }) {
                               formatMoney(String(discountMinor), cart.totals)
                             ] })
                           ] }),
+                          /* @__PURE__ */ jsx(TotalsRows, { rows: feeRows(cart), className: "chic-summary-row" }),
+                          /* @__PURE__ */ jsx(TotalsRows, { rows: taxRows(cart, false), className: "chic-summary-row" }),
                           cart.needs_shipping && /* @__PURE__ */ jsx("p", { className: "chic-summary-note", children: __("Shipping calculated at the next step.") }),
                           false
                         ] }),
@@ -607,8 +613,9 @@ function CartPanel({ cartVersion, visible }) {
               /* @__PURE__ */ jsxs("footer", { className: "chic-cart-panel__foot", children: [
                 /* @__PURE__ */ jsxs("div", { className: "chic-summary-row is-total", children: [
                   /* @__PURE__ */ jsx("span", { children: __("Total") }),
-                  /* @__PURE__ */ jsx("span", { children: formatMoney(String(totalMinor), cart.totals) })
+                  /* @__PURE__ */ jsx("span", { children: totalUpdating(cart) ? PENDING_AMOUNT : formatMoney(String(totalMinor), cart.totals) })
                 ] }),
+                includedTaxNote(cart, false) && /* @__PURE__ */ jsx("p", { className: "chic-included-tax", children: includedTaxNote(cart, false) }),
                 /* @__PURE__ */ jsx("div", { className: "chic-cart-panel__actions", children: /* @__PURE__ */ jsx(
                   "a",
                   {

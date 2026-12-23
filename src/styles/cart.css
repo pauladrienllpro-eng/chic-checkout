@@ -134,6 +134,31 @@ html:not(.chic-cart-panel-page) body:not(#_never) {
   color: var(--chic-text);
 }
 
+/* Mobile : un libellé trop long pour la place à gauche du logo passe à la ligne, hors du
+   cadre ; seule la flèche reste visible (le lien garde son nom pour les lecteurs d'écran). */
+@media (max-width: 1023px) {
+  #chic-checkout-root .chic-header__back {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: stretch;
+    row-gap: 3rem;
+    max-width: 100%;
+    height: 44px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #chic-checkout-root .chic-header__back svg,
+  #chic-checkout-root .chic-header__back-label {
+    height: 44px;
+    line-height: 44px;
+  }
+
+  #chic-checkout-root .chic-header__back-label {
+    white-space: nowrap;
+  }
+}
+
 #chic-checkout-root .chic-logo {
   grid-column: 2;
   display: flex;
@@ -1694,4 +1719,19 @@ html:not(.chic-cart-panel-page) body:not(#_never) {
 #chic-checkout-root .chic-footer__contrast-toggle[aria-pressed='true'] {
   color: var(--chic-text);
   font-weight: 600;
+}
+
+/* Taxes (page panier et side panel ; checkout.css a les siennes) : « (TTC) » / « (HT) » après un prix, « (dont … TVA) » sous le total. */
+#chic-checkout-root .chic-price-label {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--chic-text-muted);
+}
+
+#chic-checkout-root .chic-included-tax {
+  margin: -0.2rem 0 0.6rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--chic-text-muted);
 }

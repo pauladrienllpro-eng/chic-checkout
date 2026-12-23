@@ -6,6 +6,8 @@ import { emptyAddress, fromAddressForm, companyLine, missingFields, missingEnfor
 import { loadGooglePlaces, parseAddressComponents } from "../lib/google-places.js";
 import { useConsent } from "../lib/consent.js";
 import { formatMoney } from "../lib/money.js";
+import { ratePrice } from "../lib/taxes.js";
+import { PriceLabel } from "../components/PriceLabel.js";
 import { toSentenceCase } from "../lib/text.js";
 import { useScrollIntoViewOnChange } from "../hooks/useScrollIntoViewOnChange.js";
 import { ButtonSpinner } from "../components/ButtonSpinner.js";
@@ -419,7 +421,10 @@ function ShippingStep({
                 rate.delivery_time
               ] })
             ] }),
-            /* @__PURE__ */ jsx("span", { className: "chic-shipping-rate__price", children: isFree ? freeShippingLabel : cart ? formatMoney(rate.price, cart.totals) : rate.price }),
+            /* @__PURE__ */ jsxs("span", { className: "chic-shipping-rate__price", children: [
+              isFree ? freeShippingLabel : cart ? formatMoney(ratePrice(cart, rate), cart.totals) : rate.price,
+              cart && /* @__PURE__ */ jsx(PriceLabel, { cart, tax: rate.taxes })
+            ] }),
             rate.description && /* @__PURE__ */ jsx("span", { className: "chic-shipping-rate__info", title: rate.description, children: /* @__PURE__ */ jsx(InfoIcon, {}) })
           ] }),
           isThisRateBoxtal && isSelected && boxtalLabelHtml && // HTML fourni par le plugin Boxtal Connect lui-même (point relais le

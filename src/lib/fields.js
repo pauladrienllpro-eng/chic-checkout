@@ -39,9 +39,21 @@ const PROGRESSIVE_ORDER = [
 ];
 const PROGRESSIVE_KEYS = ["first_name", "last_name", "country", "address_1"];
 const HALF_KEYS = ["first_name", "last_name", "city", "postcode"];
-function fieldWidth(scope, key) {
-  const custom = void 0;
-  return custom ?? (HALF_KEYS.includes(key) ? "half" : "full");
+function stateBetween(scope, country) {
+  const locale = addressLocale(country);
+  const customOrder = false;
+  return locale.stateBetween && !locale.state.hidden && !customOrder;
+}
+function fieldWidth(scope, key, country) {
+  if (stateBetween(scope, country) && true && true && true) {
+    if (key === "city") {
+      return "full";
+    }
+    if (key === "state") {
+      return "half";
+    }
+  }
+  return HALF_KEYS.includes(key) ? "half" : "full";
 }
 function emptyAddress(country) {
   return {
@@ -106,12 +118,11 @@ const DEFAULT_RULE = { visible: true, required: true, label: "", placeholder: ""
 function fieldRule(scope, key, country) {
   const configured = fieldsConfig()?.[scope]?.[key];
   const base = configured ?? (key === "company" ? { ...DEFAULT_RULE, visible: false, required: false } : key === "address_2" ? { ...DEFAULT_RULE, required: false } : DEFAULT_RULE);
-  const label = base.label || defaultLabel(key);
   if (key === "city" || key === "postcode" || key === "state") {
     const locale = addressLocale(country)[key];
-    return { ...base, visible: !locale.hidden, required: locale.required && !locale.hidden, label: locale.label || label };
+    return { ...base, visible: !locale.hidden, required: locale.required && !locale.hidden, label: base.label || locale.label || defaultLabel(key) };
   }
-  return { ...base, required: base.visible && base.required, label };
+  return { ...base, required: base.visible && base.required, label: base.label || defaultLabel(key) };
 }
 function displayLabel(key, rule) {
   return rule.required || key === "address_2" ? rule.label : sprintf(__("%s (optional)"), rule.label);
@@ -136,6 +147,10 @@ function fieldOrder(scope, country, progressive, extra = []) {
     const first = Math.min(city, postcode);
     const pair = addressLocale(country).postcodeFirst ? ["postcode", "city"] : ["city", "postcode"];
     order.splice(first, 2, ...pair);
+  }
+  if (stateBetween(scope, country)) {
+    order.splice(order.indexOf("state"), 1);
+    order.splice(order.indexOf("city") + 1, 0, "state");
   }
   return order;
 }

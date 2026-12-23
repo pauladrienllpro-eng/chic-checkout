@@ -2,13 +2,15 @@ import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { formatMoney } from "../lib/money.js";
+import { itemTotal, taxRows, feeRows, subtotal, couponDiscount, shippingTotal, includedTaxNote } from "../lib/taxes.js";
+import { TotalsRows } from "./TotalsRows.js";
+import { PriceLabel } from "./PriceLabel.js";
 import { __ } from "../lib/i18n.js";
 import { decodeHtmlEntities } from "../lib/text.js";
 function OrderSummary({
   cart,
   label,
   freeShippingLabel,
-  pricesIncludeTax,
   variant = "collapsible",
   packagingProductIds = [],
   giftProductIds = [],
@@ -38,44 +40,51 @@ function OrderSummary({
       " ",
       item.quantity
     ] }),
-    /* @__PURE__ */ jsx("span", { className: "chic-order-summary__item-price", children: formatMoney(item.totals.line_total, cart.totals) })
+    /* @__PURE__ */ jsxs("span", { className: "chic-order-summary__item-price", children: [
+      formatMoney(itemTotal(cart, item), cart.totals),
+      /* @__PURE__ */ jsx(PriceLabel, { cart, tax: item.totals.line_subtotal_tax })
+    ] })
   ] }, item.key)) });
   const showShipping = cart.needs_shipping && shippingRateChosen;
   const hiddenShipping = showShipping ? 0 : Number(cart.totals.total_shipping || 0) + Number(cart.totals.total_shipping_tax || 0);
   const displayedTotal = String(Number(cart.totals.total_price) - hiddenShipping);
-  const displayedTax = String(
-    Number(cart.totals.total_tax) - (showShipping ? 0 : Number(cart.totals.total_shipping_tax || 0))
-  );
-  const showTaxBreakdown = !pricesIncludeTax && Number(displayedTax) > 0;
+  const taxes = taxRows(cart, showShipping);
+  const fees = feeRows(cart);
+  const showSubtotal = taxes.length > 0 || fees.length > 0;
   const shippingIsFree = Number(cart.totals.total_shipping) === 0;
   const giftDetails = false;
-  const hasTotalsRows = showTaxBreakdown || cart.coupons.length > 0 || showShipping;
+  const hasTotalsRows = showSubtotal || cart.coupons.length > 0 || showShipping;
   const totalRow = /* @__PURE__ */ jsxs(Fragment, { children: [
     hasTotalsRows && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals", children: [
-      showTaxBreakdown && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
+      showSubtotal && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
         /* @__PURE__ */ jsx("span", { children: __("Subtotal") }),
-        /* @__PURE__ */ jsx("span", { children: formatMoney(cart.totals.total_items, cart.totals) })
+        /* @__PURE__ */ jsxs("span", { children: [
+          formatMoney(subtotal(cart), cart.totals),
+          /* @__PURE__ */ jsx(PriceLabel, { cart, tax: cart.totals.total_items_tax })
+        ] })
       ] }),
       cart.coupons.map((coupon) => /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row chic-order-summary__totals-row--coupon", children: [
         /* @__PURE__ */ jsx("span", { children: coupon.code }),
         /* @__PURE__ */ jsxs("span", { children: [
           "-",
-          formatMoney(coupon.totals.total_discount, coupon.totals)
+          formatMoney(couponDiscount(cart, coupon), coupon.totals)
         ] })
       ] }, coupon.code)),
-      showTaxBreakdown && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
-        /* @__PURE__ */ jsx("span", { children: __("Taxes") }),
-        /* @__PURE__ */ jsx("span", { children: formatMoney(displayedTax, cart.totals) })
-      ] }),
+      /* @__PURE__ */ jsx(TotalsRows, { rows: fees, className: "chic-order-summary__totals-row" }),
       showShipping && /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__totals-row", children: [
         /* @__PURE__ */ jsx("span", { children: __("Shipping") }),
-        /* @__PURE__ */ jsx("span", { children: shippingIsFree ? freeShippingLabel : formatMoney(cart.totals.total_shipping, cart.totals) })
-      ] })
+        /* @__PURE__ */ jsxs("span", { children: [
+          shippingIsFree ? freeShippingLabel : formatMoney(shippingTotal(cart), cart.totals),
+          /* @__PURE__ */ jsx(PriceLabel, { cart, tax: cart.totals.total_shipping_tax })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx(TotalsRows, { rows: taxes, className: "chic-order-summary__totals-row" })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "chic-order-summary__total-row", children: [
       /* @__PURE__ */ jsx("span", { children: __("Total") }),
       /* @__PURE__ */ jsx("span", { children: formatMoney(displayedTotal, cart.totals) })
     ] }),
+    includedTaxNote(cart, showShipping) && /* @__PURE__ */ jsx("p", { className: "chic-included-tax", children: includedTaxNote(cart, showShipping) }),
     false
   ] });
   if (variant === "sidebar") {

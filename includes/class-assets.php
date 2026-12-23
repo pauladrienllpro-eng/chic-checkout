@@ -435,7 +435,6 @@ class Assets {
             'checkoutFields'              => Checkout_Fields::front_config(),
             'storeCountry'                => WC()->countries->get_base_country(),
             'freeShippingLabel'           => Polylang_Strings::translate( $settings['free_shipping_label'] ),
-            'pricesIncludeTax'            => 'incl' === get_option( 'woocommerce_tax_display_cart' ),
             'ctaLabels'                   => array(
                 'loginEmail'      => Polylang_Strings::translate( $settings['cta_login_email_label'] ),
                 'loginPassword'   => Polylang_Strings::translate( $settings['cta_login_password_label'] ),
@@ -697,7 +696,7 @@ class Assets {
      * @return array<string, array<string, mixed>>
      */
     public static function resolve_address_locales( array $countries ) : array {
-        $locales = WC()->countries->get_country_locale();
+        $locales = self::with_english_source_labels( WC()->countries->get_country_locale(), $countries );
         $defaults = $locales['default'] ?? array();
         $result = array();
         foreach ( $countries as $country ) {
@@ -725,6 +724,7 @@ class Assets {
                     'label'    => ( isset( $own['city']['label'] ) ? (string) $own['city']['label'] : '' ),
                 ),
                 'postcodeFirst' => (int) ($field( 'postcode' )['priority'] ?? 90) < (int) ($field( 'city' )['priority'] ?? 70),
+                'stateBetween'  => (int) ($field( 'city' )['priority'] ?? 70) < (int) ($state['priority'] ?? 80) && (int) ($state['priority'] ?? 80) < (int) ($field( 'postcode' )['priority'] ?? 90),
             );
             if ( $entry['state']['hidden'] ) {
                 $entry['state']['required'] = false;
@@ -733,6 +733,49 @@ class Assets {
             $result[$country] = $entry;
         }
         return $result;
+    }
+
+    /**
+     * Site en anglais autre qu'américain (en_GB…) : WooCommerce y traduit « ZIP Code »
+     * (États-Unis) et « Postal code » (Canada) par « Postcode », inconnu des clients de ces
+     * deux pays. On reprend pour eux les libellés d'origine de WooCommerce ; tous les autres
+     * pays, et toutes les autres langues, gardent les libellés traduits.
+     *
+     * @param array<string, array<string, mixed>> $locales   Règles de tous les pays.
+     * @param string[]                            $countries Pays demandés.
+     * @return array<string, array<string, mixed>>
+     */
+    private static function with_english_source_labels( array $locales, array $countries ) : array {
+        $language = determine_locale();
+        $targets = array_intersect( array('US', 'CA'), $countries );
+        if ( !$targets || 0 !== strpos( $language, 'en' ) || 'en_US' === $language ) {
+            return $locales;
+        }
+        // Priorité minimale : une personnalisation du marchand par le filtre gettext, ou par
+        // woocommerce_get_country_locale, s'applique ensuite normalement.
+        $source = static function ( $translation, $text, $domain ) {
+            return ( 'woocommerce' === $domain ? $text : $translation );
+        };
+        add_filter(
+            'gettext',
+            $source,
+            PHP_INT_MIN,
+            3
+        );
+        try {
+            // Nouvelle instance : WC()->countries garde ses règles déjà traduites en mémoire.
+            $originals = ( new \WC_Countries() )->get_country_locale();
+        } finally {
+            remove_filter( 'gettext', $source, PHP_INT_MIN );
+        }
+        foreach ( $targets as $country ) {
+            foreach ( array('postcode', 'city', 'state') as $key ) {
+                if ( isset( $originals[$country][$key]['label'] ) ) {
+                    $locales[$country][$key]['label'] = $originals[$country][$key]['label'];
+                }
+            }
+        }
+        return $locales;
     }
 
 }

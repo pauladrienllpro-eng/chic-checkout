@@ -324,7 +324,27 @@ if ( $chic_checkout_needs_login ) {
 								<?php 
     ?>
 
+								<?php 
+    // Taxes et frais : mêmes lignes que dans le récapitulatif du checkout et les e-mails.
+    $chic_checkout_tax_lines = \ChicCheckout\Tax_Display::order_lines( $chic_checkout_order );
+    $chic_checkout_tax_mode = get_option( 'woocommerce_tax_display_cart' );
+    $chic_checkout_fees = array_filter( $chic_checkout_order->get_fees(), static fn( $chic_checkout_fee ) => 0.0 !== (float) $chic_checkout_fee->get_total() );
+    ?>
 								<div class="chic-thankyou-totals">
+									<?php 
+    if ( $chic_checkout_tax_lines || $chic_checkout_fees ) {
+        ?>
+										<div class="chic-thankyou-totals__row">
+											<span><?php 
+        esc_html_e( 'Subtotal', 'chic-checkout' );
+        ?></span>
+											<span><?php 
+        echo wp_kses_post( $chic_checkout_order->get_subtotal_to_display( false, $chic_checkout_tax_mode ) );
+        ?></span>
+										</div>
+									<?php 
+    }
+    ?>
 									<?php 
     foreach ( $chic_checkout_order->get_items( 'coupon' ) as $chic_checkout_coupon_item ) {
         ?>
@@ -333,7 +353,22 @@ if ( $chic_checkout_needs_login ) {
         echo esc_html( $chic_checkout_coupon_item->get_code() );
         ?></span>
 											<span>-<?php 
-        echo wp_kses_post( wc_price( $chic_checkout_coupon_item->get_discount() ) );
+        echo wp_kses_post( \ChicCheckout\Tax_Display::order_amount( $chic_checkout_order, (float) $chic_checkout_coupon_item->get_discount(), (float) $chic_checkout_coupon_item->get_discount_tax() ) );
+        ?></span>
+										</div>
+									<?php 
+    }
+    ?>
+
+									<?php 
+    foreach ( $chic_checkout_fees as $chic_checkout_fee ) {
+        ?>
+										<div class="chic-thankyou-totals__row">
+											<span><?php 
+        echo esc_html( $chic_checkout_fee->get_name() );
+        ?></span>
+											<span><?php 
+        echo wp_kses_post( \ChicCheckout\Tax_Display::order_amount( $chic_checkout_order, (float) $chic_checkout_fee->get_total(), (float) $chic_checkout_fee->get_total_tax() ) );
         ?></span>
 										</div>
 									<?php 
@@ -347,17 +382,36 @@ if ( $chic_checkout_needs_login ) {
 										<span>
 											<?php 
     $chic_checkout_shipping_total = (float) $chic_checkout_order->get_shipping_total();
-    echo ( $chic_checkout_shipping_total > 0 ? wp_kses_post( wc_price( $chic_checkout_shipping_total ) ) : esc_html( Polylang_Strings::translate( $chic_checkout_settings['free_shipping_label'] ) ) );
+    echo ( $chic_checkout_shipping_total > 0 ? wp_kses_post( \ChicCheckout\Tax_Display::order_amount( $chic_checkout_order, $chic_checkout_shipping_total, (float) $chic_checkout_order->get_shipping_tax() ) ) : esc_html( Polylang_Strings::translate( $chic_checkout_settings['free_shipping_label'] ) ) );
+    $chic_checkout_shipping_label = \ChicCheckout\Tax_Display::order_shipping_label( $chic_checkout_order );
+    if ( '' !== $chic_checkout_shipping_label ) {
+        echo ' <small class="tax_label">' . esc_html( $chic_checkout_shipping_label ) . '</small>';
+    }
     ?>
 										</span>
 									</div>
+
+									<?php 
+    foreach ( $chic_checkout_tax_lines as $chic_checkout_tax_line ) {
+        ?>
+										<div class="chic-thankyou-totals__row">
+											<span><?php 
+        echo esc_html( $chic_checkout_tax_line['label'] );
+        ?></span>
+											<span><?php 
+        echo wp_kses_post( $chic_checkout_tax_line['value'] );
+        ?></span>
+										</div>
+									<?php 
+    }
+    ?>
 
 									<div class="chic-thankyou-totals__row is-total">
 										<span><?php 
     esc_html_e( 'Total', 'chic-checkout' );
     ?></span>
 										<span><?php 
-    echo wp_kses_post( $chic_checkout_order->get_formatted_order_total() );
+    echo wp_kses_post( $chic_checkout_order->get_formatted_order_total( $chic_checkout_tax_mode ) );
     ?></span>
 									</div>
 								</div>
@@ -449,7 +503,12 @@ if ( $chic_checkout_needs_login ) {
 										</span>
 										<span>
 											<?php 
-        echo esc_html( $chic_checkout_order->get_shipping_postcode() . ', ' . $chic_checkout_order->get_shipping_city() . ', ' . $chic_checkout_order->get_shipping_country() );
+        echo esc_html( implode( ', ', array_filter( array(
+            $chic_checkout_order->get_shipping_postcode(),
+            $chic_checkout_order->get_shipping_city(),
+            WC()->countries->get_states( $chic_checkout_order->get_shipping_country() )[$chic_checkout_order->get_shipping_state()] ?? $chic_checkout_order->get_shipping_state(),
+            $chic_checkout_order->get_shipping_country()
+        ) ) ) );
         ?>
 										</span>
 										<?php 
@@ -491,7 +550,12 @@ if ( $chic_checkout_needs_login ) {
 									</span>
 									<span>
 										<?php 
-    echo esc_html( $chic_checkout_order->get_billing_postcode() . ', ' . $chic_checkout_order->get_billing_city() . ', ' . $chic_checkout_order->get_billing_country() );
+    echo esc_html( implode( ', ', array_filter( array(
+        $chic_checkout_order->get_billing_postcode(),
+        $chic_checkout_order->get_billing_city(),
+        WC()->countries->get_states( $chic_checkout_order->get_billing_country() )[$chic_checkout_order->get_billing_state()] ?? $chic_checkout_order->get_billing_state(),
+        $chic_checkout_order->get_billing_country()
+    ) ) ) );
     ?>
 									</span>
 									<?php 

@@ -3,7 +3,8 @@ const FALLBACK = {
   state: { hidden: true, required: false, label: "", options: null },
   postcode: { hidden: false, required: true, label: "" },
   city: { hidden: false, required: true, label: "" },
-  postcodeFirst: false
+  postcodeFirst: false,
+  stateBetween: false
 };
 function addressLocale(country) {
   const locales = getConfig()?.addressLocales;

@@ -219,7 +219,6 @@ class Cart_Assets {
             'contactPopupText'            => Polylang_Strings::translate( $settings['contact_popup_text'] ),
             'contactChannels'             => $this->resolve_contact_channels( $settings ),
             'reassuranceItems'            => $this->resolve_reassurance_items( $settings ),
-            'pricesIncludeTax'            => 'incl' === get_option( 'woocommerce_tax_display_cart' ),
             'initialCart'                 => $initial_cart,
             'cartPromoCodeEnabled'        => $settings['cart_promo_code_enabled'],
             'account'                     => $this->resolve_account(),
@@ -318,7 +317,7 @@ class Cart_Assets {
                 'description' => html_entity_decode( wp_strip_all_tags( $display_product->get_short_description() ), ENT_QUOTES, 'UTF-8' ),
                 'image'       => ( wp_get_attachment_image_url( ( $product->get_image_id() ?: $display_product->get_image_id() ), $image_size ) ?: wc_placeholder_img_src( $image_size ) ),
                 'url'         => (string) get_permalink( $display_product->get_id() ),
-                'price'       => ( $price_numeric > 0 ? html_entity_decode( wp_strip_all_tags( wc_price( $price_numeric ) ), ENT_QUOTES, 'UTF-8' ) : __( 'Free', 'chic-checkout' ) ),
+                'price'       => ( $price_numeric > 0 ? Tax_Display::product_price( $product ) : __( 'Free', 'chic-checkout' ) ),
             );
         }
         return $products;

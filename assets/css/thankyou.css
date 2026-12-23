@@ -554,6 +554,21 @@
   color: var(--chic-text);
 }
 
+#chic-checkout-root .chic-thankyou-totals__row .includes_tax,
+#chic-checkout-root .chic-thankyou-totals__row .tax_label {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--chic-text-muted);
+}
+
+#chic-checkout-root .chic-thankyou-totals__row > span:last-child {
+  text-align: right;
+}
+
+#chic-checkout-root .chic-thankyou-totals__row .includes_tax {
+  display: block;
+}
+
 /* ---------- Page "commande introuvable" (order_id/order_key invalide, ou en attente
    de connexion) — volontairement minimale, jamais de détails de commande. ---------- */
 #chic-checkout-root .chic-thankyou-fallback {

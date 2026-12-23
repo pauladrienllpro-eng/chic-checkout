@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chic-checkout\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chic-checkout\n"
-"POT-Creation-Date: 2026-12-23T13:22:31+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:45:23+00:00\n"
 "PO-Revision-Date: 2026-12-18 12:00+0100\n"
 "Last-Translator: Paul-Adrien\n"
 "Language-Team: French\n"
@@ -60,14 +60,14 @@ msgstr ""
 msgid "Chic-checkout requires WooCommerce to work."
 msgstr "Chic-checkout requiert WooCommerce pour fonctionner."
 
-#: includes/class-assets.php:429 includes/class-cart-assets.php:240
+#: includes/class-assets.php:428 includes/class-cart-assets.php:239
 #: includes/class-settings.php:67 includes/class-settings.php:274
 #: includes/class-settings.php:505 includes/class-settings.php:1012
 #: includes/class-settings.php:1654
 msgid "Sign-in"
 msgstr "Identification"
 
-#: includes/class-assets.php:430 includes/class-settings.php:1669
+#: includes/class-assets.php:429 includes/class-settings.php:1669
 msgid "Sign in to continue with your order."
 msgstr "Connectez-vous pour continuer votre commande."
 
@@ -122,8 +122,8 @@ msgstr ""
 "sous le bouton de paiement, pour faire connaître l’extension. Jamais dans "
 "les e-mails ni à côté des moyens de paiement."
 
-#: includes/class-cart-assets.php:360 src/components/OrderSummary.tsx:110
-#: src/components/cart/CartSummary.tsx:77 src/panel/CartPanel.tsx:367
+#: includes/class-cart-assets.php:359 src/components/OrderSummary.tsx:111
+#: src/components/cart/CartSummary.tsx:82 src/panel/CartPanel.tsx:374
 #: src/panel/CartPanel.tsx:823
 msgid "Free"
 msgstr "Offert"
@@ -174,7 +174,7 @@ msgstr "Affiché"
 msgid "Required"
 msgstr "Obligatoire"
 
-#: includes/class-checkout-fields-admin.php:177 src/App.tsx:291
+#: includes/class-checkout-fields-admin.php:177 src/App.tsx:290
 #: src/components/StepSummary.tsx:11 src/components/cart/GiftMessage.tsx:202
 #: src/steps/LoginStep.tsx:328
 msgid "Edit"
@@ -190,11 +190,11 @@ msgstr "Texte d’exemple (placeholder)"
 
 #: includes/class-checkout-fields-admin.php:192
 msgid ""
-"In some countries, WooCommerce uses the local name instead (“ZIP Code” in "
-"the United States)."
+"Leave empty to show the name used in each country (“ZIP Code” in the United "
+"States). A label entered here replaces it for all countries."
 msgstr ""
-"Dans certains pays, WooCommerce utilise le nom local à la place (« ZIP "
-"Code » aux États-Unis)."
+"Laissez vide pour afficher le nom utilisé dans chaque pays (« ZIP Code » aux "
+"États-Unis). Un libellé saisi ici le remplace dans tous les pays."
 
 #: includes/class-checkout-fields.php:117
 msgid ""
@@ -236,48 +236,48 @@ msgid "Checkout field - %s - Placeholder"
 msgstr "Champ du checkout - %s - Texte d’exemple"
 
 #: includes/class-checkout-fields.php:214 includes/class-settings.php:1821
-#: src/components/ContactBubble.tsx:23 src/lib/fields.ts:200
+#: src/components/ContactBubble.tsx:23 src/lib/fields.ts:221
 msgid "Email"
 msgstr "Email"
 
-#: includes/class-checkout-fields.php:215 src/lib/fields.ts:146
+#: includes/class-checkout-fields.php:215 src/lib/fields.ts:168
 msgid "First name"
 msgstr "Prénom"
 
-#: includes/class-checkout-fields.php:216 src/lib/fields.ts:148
+#: includes/class-checkout-fields.php:216 src/lib/fields.ts:170
 msgid "Last name"
 msgstr "Nom"
 
-#: includes/class-checkout-fields.php:217 src/lib/fields.ts:150
+#: includes/class-checkout-fields.php:217 src/lib/fields.ts:172
 msgid "Company"
 msgstr "Société"
 
-#: includes/class-checkout-fields.php:218 src/lib/fields.ts:154
+#: includes/class-checkout-fields.php:218 src/lib/fields.ts:176
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-checkout-fields.php:219 src/lib/fields.ts:156
+#: includes/class-checkout-fields.php:219 src/lib/fields.ts:178
 msgid "Address (line 2)"
 msgstr "Adresse (ligne 2)"
 
-#: includes/class-checkout-fields.php:220 src/lib/fields.ts:158
+#: includes/class-checkout-fields.php:220 src/lib/fields.ts:180
 msgid "City"
 msgstr "Ville"
 
-#: includes/class-checkout-fields.php:221 src/lib/fields.ts:160
+#: includes/class-checkout-fields.php:221 src/lib/fields.ts:182
 msgid "Postcode"
 msgstr "Code postal"
 
-#: includes/class-checkout-fields.php:222 src/lib/fields.ts:152
+#: includes/class-checkout-fields.php:222 src/lib/fields.ts:174
 msgid "Country"
 msgstr "Pays"
 
-#: includes/class-checkout-fields.php:223 src/lib/fields.ts:162
+#: includes/class-checkout-fields.php:223 src/lib/fields.ts:184
 msgid "Region"
 msgstr "Région"
 
 #: includes/class-checkout-fields.php:224 includes/class-settings.php:1865
-#: src/components/ContactBubble.tsx:25 src/lib/fields.ts:164
+#: src/components/ContactBubble.tsx:25 src/lib/fields.ts:186
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -287,7 +287,7 @@ msgstr "Téléphone"
 msgid "Contact"
 msgstr "Contact"
 
-#: includes/class-checkout-fields.php:235 src/steps/ShippingStep.tsx:591
+#: includes/class-checkout-fields.php:235 src/steps/ShippingStep.tsx:593
 msgid "Shipping address"
 msgstr "Adresse de livraison"
 
@@ -1299,8 +1299,9 @@ msgstr "Checkout"
 
 #: includes/class-settings.php:68 includes/class-settings.php:187
 #: includes/class-settings.php:275 includes/class-settings.php:517
-#: includes/class-settings.php:1013 templates/thankyou-app.php:239
-#: templates/thankyou-app.php:262 src/components/OrderSummary.tsx:165
+#: includes/class-settings.php:1013 templates/thankyou-app.php:258
+#: templates/thankyou-app.php:292 src/components/OrderSummary.tsx:164
+#: src/lib/taxes.ts:123
 msgid "Shipping"
 msgstr "Livraison"
 
@@ -1458,13 +1459,13 @@ msgstr "Merci pour votre commande, {prenom} !"
 #: includes/class-settings.php:1070 includes/class-settings.php:1080
 #: includes/class-settings.php:2213 includes/class-settings.php:2284
 #: templates/reset-password-app.php:134 src/components/cart/EmptyCart.tsx:22
-#: src/panel/CartPanel.tsx:762
+#: src/panel/CartPanel.tsx:759
 msgid "Continue shopping"
 msgstr "Continuer mes achats"
 
 #: includes/class-settings.php:335 includes/class-settings.php:1081
 #: includes/class-settings.php:2265 src/components/cart/EmptyCart.tsx:20
-#: src/panel/CartPanel.tsx:760
+#: src/panel/CartPanel.tsx:757
 msgid "Your cart is currently empty."
 msgstr "Votre panier est vide pour le moment."
 
@@ -1473,7 +1474,7 @@ msgid "100% secure payment"
 msgstr "Paiement 100% sécurisé"
 
 #: includes/class-settings.php:356 includes/class-settings.php:1101
-#: src/panel/CartPanel.tsx:350
+#: src/panel/CartPanel.tsx:357
 msgid "You may also like"
 msgstr "Vous aimerez aussi"
 
@@ -1649,8 +1650,8 @@ msgstr "Flèche retour"
 msgid "Empty cart"
 msgstr "Panier vide"
 
-#: includes/class-settings.php:867 src/components/cart/PromoCode.tsx:93
-#: src/components/cart/PromoCode.tsx:110 src/panel/CartPanel.tsx:348
+#: includes/class-settings.php:867 src/components/cart/PromoCode.tsx:94
+#: src/components/cart/PromoCode.tsx:111 src/panel/CartPanel.tsx:355
 msgid "Promo code"
 msgstr "Code promo"
 
@@ -1694,7 +1695,7 @@ msgstr "Obtenir de l’aide"
 msgid "Debug mode"
 msgstr "Mode debug"
 
-#: includes/class-settings.php:1271 src/components/cart/CartItem.tsx:207
+#: includes/class-settings.php:1271 src/components/cart/CartItem.tsx:212
 msgid "Remove"
 msgstr "Retirer"
 
@@ -3520,38 +3521,44 @@ msgstr "Un e-mail de confirmation a été envoyé à %s."
 msgid "Qty: %d"
 msgstr "Qté : %d"
 
-#: templates/thankyou-app.php:251 src/components/OrderSummary.tsx:172
-#: src/components/cart/CartSummary.tsx:85 src/panel/CartPanel.tsx:914
+#: templates/thankyou-app.php:239 src/components/OrderSummary.tsx:148
+#: src/components/cart/CartSummary.tsx:71 src/lib/taxes.ts:118
+#: src/panel/CartPanel.tsx:813
+msgid "Subtotal"
+msgstr "Sous-total"
+
+#: templates/thankyou-app.php:281 src/components/OrderSummary.tsx:175
+#: src/components/cart/CartSummary.tsx:93 src/panel/CartPanel.tsx:916
 msgid "Total"
 msgstr "Total"
 
-#: templates/thankyou-app.php:265
+#: templates/thankyou-app.php:295
 msgid "estimated:"
 msgstr "estimée à :"
 
-#: templates/thankyou-app.php:320
+#: templates/thankyou-app.php:350
 msgid "Billing"
 msgstr "Facturation"
 
-#: templates/thankyou-app.php:349
+#: templates/thankyou-app.php:379
 msgid "Payment method"
 msgstr "Moyen de paiement"
 
-#: src/components/cart/PackagingSelector.tsx:56 src/panel/CartPanel.tsx:342
+#: src/components/cart/PackagingSelector.tsx:56 src/panel/CartPanel.tsx:349
 msgid "Gift wrapping"
 msgstr "Emballage cadeau"
 
-#: src/components/OrderSummary.tsx:127 src/panel/CartPanel.tsx:344
+#: src/components/OrderSummary.tsx:128 src/panel/CartPanel.tsx:351
 msgid "Gift message"
 msgstr "Message cadeau"
 
-#: src/panel/CartPanel.tsx:543 src/panel/CartPanel.tsx:840
-#: src/panel/CartPanel.tsx:949
+#: src/panel/CartPanel.tsx:540 src/panel/CartPanel.tsx:842
+#: src/panel/CartPanel.tsx:952
 msgid "Express checkout"
 msgstr "Paiement express"
 
-#: src/components/OrderSummary.tsx:129 src/components/cart/GiftMessage.tsx:199
-#: src/panel/CartPanel.tsx:373
+#: src/components/OrderSummary.tsx:130 src/components/cart/GiftMessage.tsx:199
+#: src/panel/CartPanel.tsx:380
 msgctxt "quoted text"
 msgid "“%s”"
 msgstr "« %s »"
@@ -3567,15 +3574,15 @@ msgstr "Ce champ est invalide."
 msgid "Close"
 msgstr "Fermer"
 
-#: src/components/OrderSummary.tsx:118 src/panel/CartPanel.tsx:346
+#: src/components/OrderSummary.tsx:119 src/panel/CartPanel.tsx:353
 msgid "Free gift"
 msgstr "Cadeau offert"
 
-#: src/App.tsx:291
+#: src/App.tsx:290
 msgid "Sign out"
 msgstr "Déconnexion"
 
-#: src/App.tsx:314
+#: src/App.tsx:313
 msgid "estimated delivery: %s"
 msgstr "livraison estimée : %s"
 
@@ -3595,7 +3602,7 @@ msgstr "Paiement sécurisé"
 msgid "Contact form"
 msgstr "Formulaire de contact"
 
-#: src/components/CustomFields.tsx:16 src/lib/fields.ts:195
+#: src/components/CustomFields.tsx:16 src/lib/fields.ts:216
 msgid "%s (optional)"
 msgstr "%s (facultatif)"
 
@@ -3615,22 +3622,13 @@ msgstr ""
 msgid "Reload the page"
 msgstr "Recharger la page"
 
-#: src/components/ErrorBoundary.tsx:61 src/panel/CartPanel.tsx:993
+#: src/components/ErrorBoundary.tsx:61 src/panel/CartPanel.tsx:996
 msgid "Back to cart"
 msgstr "Retour au panier"
 
-#: src/components/OrderSummary.tsx:74
+#: src/components/OrderSummary.tsx:75
 msgid "Qty:"
 msgstr "Qté :"
-
-#: src/components/OrderSummary.tsx:147 src/components/cart/CartSummary.tsx:69
-#: src/panel/CartPanel.tsx:816
-msgid "Subtotal"
-msgstr "Sous-total"
-
-#: src/components/OrderSummary.tsx:159
-msgid "Taxes"
-msgstr "Taxes"
 
 #: src/components/cart/AccountChip.tsx:40
 msgid "Hello %s"
@@ -3644,23 +3642,23 @@ msgstr "Mon compte"
 msgid "Signed in · %s"
 msgstr "Connecté · %s"
 
-#: src/components/cart/CartItem.tsx:89
+#: src/components/cart/CartItem.tsx:91
 msgid "Unable to change the quantity. Check your connection."
 msgstr "Impossible de modifier la quantité. Vérifiez votre connexion."
 
-#: src/components/cart/CartItem.tsx:142
+#: src/components/cart/CartItem.tsx:144
 msgid "Unable to remove this item. Check your connection."
 msgstr "Impossible de retirer cet article. Vérifiez votre connexion."
 
-#: src/components/cart/CartItem.tsx:171
+#: src/components/cart/CartItem.tsx:176
 msgid "Decrease quantity"
 msgstr "Diminuer la quantité"
 
-#: src/components/cart/CartItem.tsx:180
+#: src/components/cart/CartItem.tsx:185
 msgid "Increase quantity"
 msgstr "Augmenter la quantité"
 
-#: src/components/cart/CartItemsList.tsx:21 src/panel/CartPanel.tsx:679
+#: src/components/cart/CartItemsList.tsx:21 src/panel/CartPanel.tsx:676
 #: src/panel/PanelHost.tsx:48 src/panel/PanelHost.tsx:50
 msgid "Your cart"
 msgstr "Votre panier"
@@ -3671,23 +3669,23 @@ msgid_plural "%d items"
 msgstr[0] "%d article"
 msgstr[1] "%d articles"
 
-#: src/components/cart/CartSummary.tsx:65 src/panel/CartPanel.tsx:814
+#: src/components/cart/CartSummary.tsx:67 src/panel/CartPanel.tsx:811
 msgid "Summary"
 msgstr "Résumé"
 
-#: src/components/cart/CartSummary.tsx:91
+#: src/components/cart/CartSummary.tsx:100
 msgid "Shipping costs calculated at the next step, based on your address."
 msgstr "Frais de livraison calculés à l'étape suivante, selon votre adresse."
 
-#: src/components/cart/CartSummary.tsx:112 src/panel/CartPanel.tsx:930
+#: src/components/cart/CartSummary.tsx:121 src/panel/CartPanel.tsx:933
 msgid "Proceed to payment"
 msgstr "Aller au paiement"
 
-#: src/components/cart/EmptyCart.tsx:19 src/panel/CartPanel.tsx:759
+#: src/components/cart/EmptyCart.tsx:19 src/panel/CartPanel.tsx:756
 msgid "Your cart is empty"
 msgstr "Votre panier est vide"
 
-#: src/components/cart/GiftMessage.tsx:199 src/panel/CartPanel.tsx:373
+#: src/components/cart/GiftMessage.tsx:199 src/panel/CartPanel.tsx:380
 msgid "Blank card"
 msgstr "Carte vierge"
 
@@ -3695,7 +3693,7 @@ msgstr "Carte vierge"
 msgid "Confirm"
 msgstr "Confirmer"
 
-#: src/components/cart/LoginSheet.tsx:48 src/panel/CartPanel.tsx:546
+#: src/components/cart/LoginSheet.tsx:48 src/panel/CartPanel.tsx:543
 msgctxt "sign-in window title"
 msgid "Sign in"
 msgstr "Connexion"
@@ -3732,7 +3730,7 @@ msgstr ""
 "email."
 
 #: src/components/cart/PaypalExpress.tsx:101
-#: src/components/cart/WalletExpress.tsx:168 src/steps/PaymentStep.tsx:515
+#: src/components/cart/WalletExpress.tsx:230 src/steps/PaymentStep.tsx:515
 #: src/steps/PaymentStep.tsx:778
 msgid "The payment could not be completed, please try again."
 msgstr "Le paiement n'a pas pu être finalisé, merci de réessayer."
@@ -3742,23 +3740,23 @@ msgstr "Le paiement n'a pas pu être finalisé, merci de réessayer."
 msgid "PayPal payment failed, please try again."
 msgstr "Paiement PayPal impossible, merci de réessayer."
 
-#: src/components/cart/PromoCode.tsx:43
+#: src/components/cart/PromoCode.tsx:44
 msgid "This promo code is not valid."
 msgstr "Ce code promo n’est pas valide."
 
-#: src/components/cart/PromoCode.tsx:79
+#: src/components/cart/PromoCode.tsx:80
 msgid "Remove the promo code"
 msgstr "Retirer le code promo"
 
-#: src/components/cart/PromoCode.tsx:125
+#: src/components/cart/PromoCode.tsx:126
 msgid "Checking the code"
 msgstr "Vérification du code"
 
-#: src/components/cart/PromoCode.tsx:125
+#: src/components/cart/PromoCode.tsx:126
 msgid "Apply"
 msgstr "Appliquer"
 
-#: src/components/cart/PromoCode.tsx:139
+#: src/components/cart/PromoCode.tsx:140
 msgid "Add a promo code"
 msgstr "Ajouter un code promo"
 
@@ -3774,12 +3772,12 @@ msgstr "Ajouter au panier : %s"
 msgid "Added to cart"
 msgstr "Ajouté au panier"
 
-#: src/components/cart/WalletExpress.tsx:175
-#: src/components/cart/WalletExpress.tsx:188 src/steps/PaymentStep.tsx:831
+#: src/components/cart/WalletExpress.tsx:237
+#: src/components/cart/WalletExpress.tsx:251 src/steps/PaymentStep.tsx:831
 msgid "The payment failed, please try again."
 msgstr "Le paiement a échoué, merci de réessayer."
 
-#: src/hooks/useCustomFields.ts:59 src/lib/fields.ts:235
+#: src/hooks/useCustomFields.ts:59 src/lib/fields.ts:260
 #: src/lib/validation.ts:10
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
@@ -3854,64 +3852,80 @@ msgstr "PayPal est indisponible pour le moment, merci de réessayer."
 msgid "PayPal error"
 msgstr "Erreur PayPal"
 
-#: src/panel/CartPanel.tsx:55
+#: src/lib/taxes.ts:35 src/lib/taxes.ts:127
+msgid "%s (estimated)"
+msgstr "%s (estimation)"
+
+#: src/lib/taxes.ts:39
+msgid "Calculated at the next step"
+msgstr "Calcul à l’étape suivante"
+
+#: src/lib/taxes.ts:57
+msgid "(includes %s)"
+msgstr "(dont %s)"
+
+#: src/lib/taxes.ts:57
+msgid "(includes %s, estimated)"
+msgstr "(dont %s, estimation)"
+
+#: src/panel/CartPanel.tsx:58
 msgid "gift wrapping"
 msgstr "emballage cadeau"
 
-#: src/panel/CartPanel.tsx:56
+#: src/panel/CartPanel.tsx:59
 msgid "gift message"
 msgstr "message cadeau"
 
-#: src/panel/CartPanel.tsx:57
+#: src/panel/CartPanel.tsx:60
 msgid "free gift"
 msgstr "cadeau offert"
 
-#: src/panel/CartPanel.tsx:58
+#: src/panel/CartPanel.tsx:61
 msgid "promo code"
 msgstr "code promo"
 
-#: src/panel/CartPanel.tsx:59
+#: src/panel/CartPanel.tsx:62
 msgid "suggestions"
 msgstr "suggestions"
 
-#: src/panel/CartPanel.tsx:364
+#: src/panel/CartPanel.tsx:371
 msgid "Choose a packaging"
 msgstr "Choisir un emballage"
 
-#: src/panel/CartPanel.tsx:371
+#: src/panel/CartPanel.tsx:378
 msgid "Add a message"
 msgstr "Ajouter un message"
 
-#: src/panel/CartPanel.tsx:380
+#: src/panel/CartPanel.tsx:387
 msgid "Choose your gift"
 msgstr "Choisissez votre cadeau"
 
-#: src/panel/CartPanel.tsx:386
+#: src/panel/CartPanel.tsx:393
 msgid "%s more to unlock it"
 msgstr "Encore %s pour le débloquer"
 
-#: src/panel/CartPanel.tsx:391
+#: src/panel/CartPanel.tsx:398
 msgid "Add a code"
 msgstr "Ajouter un code"
 
-#: src/panel/CartPanel.tsx:393
+#: src/panel/CartPanel.tsx:400
 msgid "See all"
 msgstr "Tout voir"
 
-#: src/panel/CartPanel.tsx:520
+#: src/panel/CartPanel.tsx:517
 msgid "Further down: %s"
 msgstr "Plus bas : %s"
 
-#: src/panel/CartPanel.tsx:704 src/panel/CartPanel.tsx:1002
+#: src/panel/CartPanel.tsx:701 src/panel/CartPanel.tsx:1005
 #: src/panel/PanelHost.tsx:51
 msgid "Close the cart"
 msgstr "Fermer le panier"
 
-#: src/panel/CartPanel.tsx:753 src/panel/PanelHost.tsx:57
+#: src/panel/CartPanel.tsx:750 src/panel/PanelHost.tsx:57
 msgid "Loading the cart"
 msgstr "Chargement du panier"
 
-#: src/panel/CartPanel.tsx:779
+#: src/panel/CartPanel.tsx:776
 msgid "Options"
 msgstr "Options"
 
@@ -3919,11 +3933,11 @@ msgstr "Options"
 msgid "Discount"
 msgstr "Réduction"
 
-#: src/panel/CartPanel.tsx:834
+#: src/panel/CartPanel.tsx:836
 msgid "Shipping calculated at the next step."
 msgstr "Livraison calculée à l’étape suivante."
 
-#: src/panel/CartPanel.tsx:1013
+#: src/panel/CartPanel.tsx:1016
 msgctxt "side panel"
 msgid "Confirm"
 msgstr "Valider"
@@ -4012,8 +4026,8 @@ msgstr "PayPal n'est pas configuré correctement, merci de contacter le site."
 
 #: src/steps/PaymentStep.tsx:539 src/steps/PaymentStep.tsx:679
 #: src/steps/PaymentStep.tsx:867 src/steps/PaymentStep.tsx:888
-#: src/steps/ShippingStep.tsx:466 src/steps/ShippingStep.tsx:491
-#: src/steps/ShippingStep.tsx:579
+#: src/steps/ShippingStep.tsx:468 src/steps/ShippingStep.tsx:493
+#: src/steps/ShippingStep.tsx:581
 msgid "An error occurred, please try again."
 msgstr "Une erreur est survenue, merci de réessayer."
 
@@ -4050,7 +4064,7 @@ msgid "Payment in progress…"
 msgstr "Paiement en cours…"
 
 #: src/steps/PaymentStep.tsx:988 src/steps/PaymentStep.tsx:1223
-#: src/steps/ShippingStep.tsx:593
+#: src/steps/ShippingStep.tsx:595
 msgid "Change address"
 msgstr "Changer d'adresse"
 
@@ -4106,28 +4120,28 @@ msgstr "Utiliser mon adresse personnelle"
 msgid "Billing address same as shipping address"
 msgstr "Adresse de facturation identique à l'adresse de livraison"
 
-#: src/steps/PaymentStep.tsx:1277 src/steps/ShippingStep.tsx:727
+#: src/steps/PaymentStep.tsx:1277 src/steps/ShippingStep.tsx:730
 msgctxt "address"
 msgid "Edit"
 msgstr "Éditer"
 
-#: src/steps/PaymentStep.tsx:1282 src/steps/ShippingStep.tsx:732
+#: src/steps/PaymentStep.tsx:1282 src/steps/ShippingStep.tsx:735
 msgid "Use a different address"
 msgstr "Utiliser une autre adresse"
 
-#: src/steps/PaymentStep.tsx:1305 src/steps/ShippingStep.tsx:698
-#: src/steps/ShippingStep.tsx:759
+#: src/steps/PaymentStep.tsx:1305 src/steps/ShippingStep.tsx:701
+#: src/steps/ShippingStep.tsx:762
 msgid "Saving"
 msgstr "Enregistrement en cours"
 
-#: src/steps/ShippingStep.tsx:612
+#: src/steps/ShippingStep.tsx:614
 msgid "Select a shipping method"
 msgstr "Sélectionnez un mode d'expédition"
 
-#: src/steps/ShippingStep.tsx:644
+#: src/steps/ShippingStep.tsx:646
 msgid "Estimated delivery:"
 msgstr "Livraison estimée :"
 
-#: src/steps/ShippingStep.tsx:690
+#: src/steps/ShippingStep.tsx:693
 msgid "No shipping method available for this address."
 msgstr "Aucun mode de livraison disponible pour cette adresse."

@@ -50,7 +50,7 @@ function AddressFields({
       }
     };
     const options = key === "country" ? countries : key === "state" ? locale.state.options : null;
-    return /* @__PURE__ */ jsxs("label", { "data-width": fieldWidth(scope, key), children: [
+    return /* @__PURE__ */ jsxs("label", { "data-width": fieldWidth(scope, key, form.country), children: [
       displayLabel(key, rule),
       options ? /* @__PURE__ */ jsxs("select", { ...shared, children: [
         key === "state" && /* @__PURE__ */ jsx("option", { value: "", children: __("Choose…") }),

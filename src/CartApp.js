@@ -13,6 +13,7 @@ import "react-dom";
 import { toNumericAmount } from "./lib/money.js";
 import { UpsellCarousel } from "./components/cart/UpsellCarousel.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
+import { itemTotal } from "./lib/taxes.js";
 import { CartExpirationBanner } from "./components/cart/CartExpirationBanner.js";
 import { safeGetItem, safeSetItem } from "./lib/storage.js";
 import { CartSummary } from "./components/cart/CartSummary.js";
@@ -73,6 +74,7 @@ function CartApp() {
     0
   );
   cart ? toNumericAmount(String(merchandiseSubtotalMinor), cart.totals.currency_minor_unit) : 0;
+  cart ? toNumericAmount(String(regularItems.reduce((sum, item) => sum + Number(itemTotal(cart, item)), 0)), cart.totals.currency_minor_unit) : 0;
   const isDesktop = useMediaQuery("(min-width: 900px)");
   const blocksOrder = DEFAULT_CART_BLOCKS_ORDER;
   const summaryIndex = blocksOrder.mobile.indexOf("summary");

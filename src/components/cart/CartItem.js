@@ -1,6 +1,8 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useRef, useEffect } from "react";
 import { formatMoney } from "../../lib/money.js";
+import { itemTotal } from "../../lib/taxes.js";
+import { PriceLabel } from "../PriceLabel.js";
 import { decodeHtmlEntities } from "../../lib/text.js";
 import { storeApi } from "../../lib/store-api-client.js";
 import { withQuantity, withoutItem, isLatestMutation, startMutation } from "../../lib/optimistic-cart.js";
@@ -110,7 +112,10 @@ function CartItem({ item, cart, onChange }) {
             (attribute) => `${decodeHtmlEntities(attribute.attribute)}: ${decodeHtmlEntities(attribute.value)}`
           ).join(", ") })
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "chic-cart-item__price", children: formatMoney(item.totals.line_total, cart.totals) })
+        /* @__PURE__ */ jsxs("p", { className: "chic-cart-item__price", children: [
+          formatMoney(itemTotal(cart, item), cart.totals),
+          /* @__PURE__ */ jsx(PriceLabel, { cart, tax: item.totals.line_subtotal_tax })
+        ] })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "chic-cart-item__bottom", children: [
         /* @__PURE__ */ jsxs("div", { className: "chic-qty-stepper", children: [

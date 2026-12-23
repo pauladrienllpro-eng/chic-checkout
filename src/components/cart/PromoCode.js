@@ -1,6 +1,7 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useState } from "react";
 import { formatMoney } from "../../lib/money.js";
+import { couponDiscount } from "../../lib/taxes.js";
 import { storeApi } from "../../lib/store-api-client.js";
 import { __ } from "../../lib/i18n.js";
 import { countBrowser } from "../../lib/stats.js";
@@ -50,7 +51,7 @@ function PromoCode({ cart, onChange, startEditing = false }) {
         /* @__PURE__ */ jsxs("span", { children: [
           coupon.code,
           " (-",
-          formatMoney(coupon.totals.total_discount, coupon.totals),
+          formatMoney(couponDiscount(cart, coupon), coupon.totals),
           ")"
         ] })
       ] }),

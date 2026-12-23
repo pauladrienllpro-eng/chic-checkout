@@ -4,7 +4,7 @@
  * Plugin Name:       Chic-checkout
  * Plugin URI:        https://pauladrien.fr/chic-checkout/
  * Description:       Replaces the WooCommerce cart, checkout and confirmation page with a 3-step journey (Sign-in, Shipping, Payment), built on the Store API.
- * Version:           1.20.0
+ * Version:           1.21.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
@@ -49,7 +49,7 @@ if ( defined( 'CHIC_CHECKOUT_VERSION' ) ) {
     } );
     return;
 }
-define( 'CHIC_CHECKOUT_VERSION', '1.20.0' );
+define( 'CHIC_CHECKOUT_VERSION', '1.21.0' );
 define( 'CHIC_CHECKOUT_FILE', __FILE__ );
 define( 'CHIC_CHECKOUT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CHIC_CHECKOUT_URL', plugin_dir_url( __FILE__ ) );

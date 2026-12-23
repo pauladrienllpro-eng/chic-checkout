@@ -5,6 +5,17 @@ pour WordPress.org. Une ligne « * … » par amélioration, en langage marchand
 
 == Changelog ==
 
+= 1.21.0 =
+* Important : les prix du panier, du side panel et du checkout suivent maintenant le réglage WooCommerce « Afficher les prix dans le panier et la commande ». Si votre boutique est réglée en TTC, les lignes, le sous-total, la livraison et les remises, jusqu'ici affichés hors taxes, sont affichés TTC, avec « dont X € TVA » sous le total. Le montant payé ne change pas.
+* Nouveau : les taxes apparaissent dans le récapitulatif comme dans WooCommerce, une ligne par taxe ou un total unique, ainsi que les frais ajoutés par la boutique ou une extension.
+* Nouveau : le suffixe de prix de WooCommerce s'affiche sur les produits proposés dans le panier.
+* Adresses : libellés et ordre des champs selon le pays (City, State, ZIP Code aux États-Unis). L'ordre change aussi dans les autres pays où WooCommerce place la région avant le code postal, comme le Royaume-Uni. Un libellé que vous avez personnalisé s'applique désormais dans tous les pays.
+* Apple Pay et Google Pay : la fenêtre détaille la livraison et les taxes. Si l'adresse finale change le total, rien n'est débité et le client doit approuver le nouveau montant.
+* Correction : Apple Pay et Google Pay échouaient depuis le panier quand le portefeuille ne donnait qu'une partie du code postal.
+* Correction : la barre de livraison gratuite se compare au montant affiché, comme WooCommerce.
+* Correction : sur mobile, un lien de retour trop long ne déborde plus de l'en-tête.
+* Non testé : PayPal en mode test, WooCommerce Tax, TaxJar, Avalara et les commandes en plusieurs colis.
+
 = 1.20.0 =
 * Nouveau : champs du checkout (Checkout → Champs du checkout). Affichez ou masquez la société, l'adresse (ligne 2) et le téléphone, rendez-les obligatoires ou facultatifs, et changez le libellé et le texte d'exemple de chaque champ. Les champs nécessaires à WooCommerce, aux taxes ou au paiement restent verrouillés, avec la raison. Un bouton rétablit le formulaire d'origine.
 * Pro : ordre des champs par glisser-déposer, et largeur au choix (ligne entière, 1/2 ou 1/3).

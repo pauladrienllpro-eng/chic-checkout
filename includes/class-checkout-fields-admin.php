@@ -293,7 +293,7 @@ class Checkout_Fields_Admin {
         if ( in_array( $key, array('city', 'postcode', 'state'), true ) ) {
             ?>
 					<p class="description"><?php 
-            esc_html_e( 'In some countries, WooCommerce uses the local name instead (“ZIP Code” in the United States).', 'chic-checkout' );
+            esc_html_e( 'Leave empty to show the name used in each country (“ZIP Code” in the United States). A label entered here replaces it for all countries.', 'chic-checkout' );
             ?></p>
 				<?php 
         }
